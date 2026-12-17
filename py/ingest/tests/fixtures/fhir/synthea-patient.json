@@ -1,0 +1,3919 @@
+{
+ "resourceType": "Bundle",
+ "type": "transaction",
+ "entry": [
+  {
+   "fullUrl": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "ccba4037-790f-5203-9578-d6cfd5f909d5",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient"
+     ]
+    },
+    "name": [
+     {
+      "use": "official",
+      "family": "Hayes766",
+      "given": [
+       "Robin46"
+      ],
+      "prefix": [
+       "Mx."
+      ]
+     }
+    ],
+    "gender": "other",
+    "birthDate": "1981-04-12",
+    "address": [
+     {
+      "city": "Somerville",
+      "state": "MA",
+      "country": "US"
+     }
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "Patient"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "d41e74a9-4117-5a9e-8b82-0a4e9fe36632",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "162673000",
+        "display": "General examination of patient (procedure)"
+       }
+      ],
+      "text": "General examination of patient (procedure)"
+     }
+    ],
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5",
+     "display": "Mx. Robin46 Hayes766"
+    },
+    "period": {
+     "start": "2023-03-14T09:12:31-04:00",
+     "end": "2023-03-14T09:27:31-04:00"
+    },
+    "serviceProvider": {
+     "reference": "Organization?identifier=https://github.com/synthetichealth/synthea|ef58ea08-d883-3957-8300-150554edc8fb",
+     "display": "HALLMARK HEALTH SYSTEM"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Encounter"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:e3d374e2-2bc6-5144-8397-36b5bd0d420b",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "e3d374e2-2bc6-5144-8397-36b5bd0d420b",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8302-2",
+       "display": "Body Height"
+      }
+     ],
+     "text": "Body Height"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "valueQuantity": {
+     "value": 171.2,
+     "unit": "cm",
+     "system": "http://unitsofmeasure.org",
+     "code": "cm"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:07506759-5162-5cc6-9e17-0cd475aba194",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "07506759-5162-5cc6-9e17-0cd475aba194",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "72514-3",
+       "display": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+      }
+     ],
+     "text": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "valueQuantity": {
+     "value": 1,
+     "unit": "{score}",
+     "system": "http://unitsofmeasure.org",
+     "code": "{score}"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:6d6eaabb-f093-5d79-97e4-3bc8c0adedb0",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "6d6eaabb-f093-5d79-97e4-3bc8c0adedb0",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "29463-7",
+       "display": "Body Weight"
+      }
+     ],
+     "text": "Body Weight"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "valueQuantity": {
+     "value": 82.3,
+     "unit": "kg",
+     "system": "http://unitsofmeasure.org",
+     "code": "kg"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:17791c62-2a5e-587f-8eec-9cd45f29f53c",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "17791c62-2a5e-587f-8eec-9cd45f29f53c",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "39156-5",
+       "display": "Body mass index (BMI) [Ratio]"
+      }
+     ],
+     "text": "Body mass index (BMI) [Ratio]"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "valueQuantity": {
+     "value": 28.1,
+     "unit": "kg/m2",
+     "system": "http://unitsofmeasure.org",
+     "code": "kg/m2"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:4a1dff0b-2c6f-516f-a4c0-1f0d3a12dc52",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "4a1dff0b-2c6f-516f-a4c0-1f0d3a12dc52",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ],
+     "text": "Blood pressure panel with all children optional"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic Blood Pressure"
+        }
+       ],
+       "text": "Diastolic Blood Pressure"
+      },
+      "valueQuantity": {
+       "value": 84,
+       "unit": "mm[Hg]",
+       "system": "http://unitsofmeasure.org",
+       "code": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic Blood Pressure"
+        }
+       ],
+       "text": "Systolic Blood Pressure"
+      },
+      "valueQuantity": {
+       "value": 131,
+       "unit": "mm[Hg]",
+       "system": "http://unitsofmeasure.org",
+       "code": "mm[Hg]"
+      }
+     }
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:a7ef7701-6a95-50d0-a7e5-f0431ec33e62",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "a7ef7701-6a95-50d0-a7e5-f0431ec33e62",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8867-4",
+       "display": "Heart rate"
+      }
+     ],
+     "text": "Heart rate"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "valueQuantity": {
+     "value": 72,
+     "unit": "/min",
+     "system": "http://unitsofmeasure.org",
+     "code": "/min"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:2d4882de-8063-5c93-9608-537f7017add9",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "2d4882de-8063-5c93-9608-537f7017add9",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "9279-1",
+       "display": "Respiratory rate"
+      }
+     ],
+     "text": "Respiratory rate"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "valueQuantity": {
+     "value": 14,
+     "unit": "/min",
+     "system": "http://unitsofmeasure.org",
+     "code": "/min"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:cf568197-c31e-52ca-bd6a-3ba287b03739",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "cf568197-c31e-52ca-bd6a-3ba287b03739",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8310-5",
+       "display": "Body temperature"
+      }
+     ],
+     "text": "Body temperature"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "valueQuantity": {
+     "value": 36.8,
+     "unit": "Cel",
+     "system": "http://unitsofmeasure.org",
+     "code": "Cel"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:16516d03-b2c7-5c52-ae05-3f845048583f",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "16516d03-b2c7-5c52-ae05-3f845048583f",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2339-0",
+       "display": "Glucose [Mass/volume] in Blood"
+      }
+     ],
+     "text": "Glucose [Mass/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "valueQuantity": {
+     "value": 97,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:483207b4-9892-5eb2-a839-871065790e1c",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "483207b4-9892-5eb2-a839-871065790e1c",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6299-2",
+       "display": "Urea nitrogen [Mass/volume] in Blood"
+      }
+     ],
+     "text": "Urea nitrogen [Mass/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "valueQuantity": {
+     "value": 14.2,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:dfcfae30-1c66-5d16-b898-14576999c4d1",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "dfcfae30-1c66-5d16-b898-14576999c4d1",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "38483-4",
+       "display": "Creatinine [Mass/volume] in Blood"
+      }
+     ],
+     "text": "Creatinine [Mass/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "valueQuantity": {
+     "value": 0.91,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:25c4162b-8344-5096-8039-7603945a9576",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "25c4162b-8344-5096-8039-7603945a9576",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "49765-1",
+       "display": "Calcium [Mass/volume] in Blood"
+      }
+     ],
+     "text": "Calcium [Mass/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "valueQuantity": {
+     "value": 9.4,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:4b671234-eb6f-54a6-9539-712d7e7bb703",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "4b671234-eb6f-54a6-9539-712d7e7bb703",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2947-0",
+       "display": "Sodium [Moles/volume] in Blood"
+      }
+     ],
+     "text": "Sodium [Moles/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "valueQuantity": {
+     "value": 140.1,
+     "unit": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "code": "mmol/L"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:85c984c0-ae2b-5ac6-9d5d-1e9c921887c4",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "85c984c0-ae2b-5ac6-9d5d-1e9c921887c4",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6298-4",
+       "display": "Potassium [Moles/volume] in Blood"
+      }
+     ],
+     "text": "Potassium [Moles/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "valueQuantity": {
+     "value": 4.2,
+     "unit": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "code": "mmol/L"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:b4a9aa7b-1b66-5c31-9432-551db2706d50",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "b4a9aa7b-1b66-5c31-9432-551db2706d50",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2069-3",
+       "display": "Chloride [Moles/volume] in Blood"
+      }
+     ],
+     "text": "Chloride [Moles/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "valueQuantity": {
+     "value": 104.3,
+     "unit": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "code": "mmol/L"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:52c034bc-2668-5541-ac06-813b8d84d41d",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "52c034bc-2668-5541-ac06-813b8d84d41d",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "20565-8",
+       "display": "Carbon dioxide, total [Moles/volume] in Blood"
+      }
+     ],
+     "text": "Carbon dioxide, total [Moles/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "valueQuantity": {
+     "value": 26.0,
+     "unit": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "code": "mmol/L"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:9e7e6c10-0721-5db1-bace-a4cc2f273c51",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "9e7e6c10-0721-5db1-bace-a4cc2f273c51",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2093-3",
+       "display": "Cholesterol [Mass/volume] in Serum or Plasma"
+      }
+     ],
+     "text": "Cholesterol [Mass/volume] in Serum or Plasma"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "valueQuantity": {
+     "value": 212,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:d7793c2b-acec-5bc8-9bdd-76c20e3de519",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "d7793c2b-acec-5bc8-9bdd-76c20e3de519",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2571-8",
+       "display": "Triglycerides"
+      }
+     ],
+     "text": "Triglycerides"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "valueQuantity": {
+     "value": 141.0,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:0c97c0ed-f3d8-5964-9052-b0e0faa40198",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "0c97c0ed-f3d8-5964-9052-b0e0faa40198",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "18262-6",
+       "display": "Low Density Lipoprotein Cholesterol"
+      }
+     ],
+     "text": "Low Density Lipoprotein Cholesterol"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "valueQuantity": {
+     "value": 128,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:25b92090-9eb4-58c4-b642-2b2b5ace74c5",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "25b92090-9eb4-58c4-b642-2b2b5ace74c5",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2085-9",
+       "display": "High Density Lipoprotein Cholesterol"
+      }
+     ],
+     "text": "High Density Lipoprotein Cholesterol"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "valueQuantity": {
+     "value": 56.0,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:5a48f798-9904-53d9-9581-9a461ae88cae",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "5a48f798-9904-53d9-9581-9a461ae88cae",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4",
+       "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      }
+     ],
+     "text": "Hemoglobin A1c/Hemoglobin.total in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "valueQuantity": {
+     "value": 5.4,
+     "unit": "%",
+     "system": "http://unitsofmeasure.org",
+     "code": "%"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:f673b303-8619-5543-bd26-8cf20d533d84",
+   "resource": {
+    "resourceType": "DiagnosticReport",
+    "id": "f673b303-8619-5543-bd26-8cf20d533d84",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB",
+        "display": "Laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "51990-0",
+       "display": "Basic metabolic panel - Blood"
+      }
+     ],
+     "text": "Basic metabolic panel - Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "result": [
+     {
+      "reference": "urn:uuid:16516d03-b2c7-5c52-ae05-3f845048583f",
+      "display": "Glucose [Mass/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:483207b4-9892-5eb2-a839-871065790e1c",
+      "display": "Urea nitrogen [Mass/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:dfcfae30-1c66-5d16-b898-14576999c4d1",
+      "display": "Creatinine [Mass/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:25c4162b-8344-5096-8039-7603945a9576",
+      "display": "Calcium [Mass/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:4b671234-eb6f-54a6-9539-712d7e7bb703",
+      "display": "Sodium [Moles/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:85c984c0-ae2b-5ac6-9d5d-1e9c921887c4",
+      "display": "Potassium [Moles/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:b4a9aa7b-1b66-5c31-9432-551db2706d50",
+      "display": "Chloride [Moles/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:52c034bc-2668-5541-ac06-813b8d84d41d",
+      "display": "Carbon dioxide, total [Moles/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:9e7e6c10-0721-5db1-bace-a4cc2f273c51",
+      "display": "Cholesterol [Mass/volume] in Serum or Plasma"
+     },
+     {
+      "reference": "urn:uuid:d7793c2b-acec-5bc8-9bdd-76c20e3de519",
+      "display": "Triglycerides"
+     },
+     {
+      "reference": "urn:uuid:0c97c0ed-f3d8-5964-9052-b0e0faa40198",
+      "display": "Low Density Lipoprotein Cholesterol"
+     },
+     {
+      "reference": "urn:uuid:25b92090-9eb4-58c4-b642-2b2b5ace74c5",
+      "display": "High Density Lipoprotein Cholesterol"
+     },
+     {
+      "reference": "urn:uuid:5a48f798-9904-53d9-9581-9a461ae88cae",
+      "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+     }
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "DiagnosticReport"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:45eb9de2-9f54-5ad8-95e2-d20ce54de283",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "45eb9de2-9f54-5ad8-95e2-d20ce54de283",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "social-history",
+        "display": "social-history"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "72166-2",
+       "display": "Tobacco smoking status"
+      }
+     ],
+     "text": "Tobacco smoking status"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "effectiveDateTime": "2023-03-14T09:12:31-04:00",
+    "issued": "2023-03-14T09:12:31.000-04:00",
+    "valueCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "266919005",
+       "display": "Never smoked tobacco (finding)"
+      }
+     ],
+     "text": "Never smoked tobacco (finding)"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:c293efe9-457d-5da0-b9c1-4548bbd6b2ad",
+   "resource": {
+    "resourceType": "Immunization",
+    "id": "c293efe9-457d-5da0-b9c1-4548bbd6b2ad",
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "system": "http://hl7.org/fhir/sid/cvx",
+       "code": "140",
+       "display": "Influenza, seasonal, injectable, preservative free"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:d41e74a9-4117-5a9e-8b82-0a4e9fe36632"
+    },
+    "occurrenceDateTime": "2023-03-14T09:12:31-04:00",
+    "primarySource": true
+   },
+   "request": {
+    "method": "POST",
+    "url": "Immunization"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:e93ad5c5-884e-55e1-a381-25b6604a4e85",
+   "resource": {
+    "resourceType": "Claim",
+    "id": "e93ad5c5-884e-55e1-a381-25b6604a4e85",
+    "status": "active",
+    "use": "claim",
+    "patient": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "billablePeriod": {
+     "start": "2023-03-14T09:12:31-04:00",
+     "end": "2023-03-14T09:27:31-04:00"
+    },
+    "total": {
+     "value": 136.8,
+     "currency": "USD"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Claim"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "a1d30bfe-0cba-59cb-9094-395996272fa1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "162673000",
+        "display": "General examination of patient (procedure)"
+       }
+      ],
+      "text": "General examination of patient (procedure)"
+     }
+    ],
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5",
+     "display": "Mx. Robin46 Hayes766"
+    },
+    "period": {
+     "start": "2024-03-19T10:02:05-04:00",
+     "end": "2024-03-19T10:17:05-04:00"
+    },
+    "serviceProvider": {
+     "reference": "Organization?identifier=https://github.com/synthetichealth/synthea|ef58ea08-d883-3957-8300-150554edc8fb",
+     "display": "HALLMARK HEALTH SYSTEM"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Encounter"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:d7977a02-23af-56c7-aad7-21c42b68e4d2",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "d7977a02-23af-56c7-aad7-21c42b68e4d2",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8302-2",
+       "display": "Body Height"
+      }
+     ],
+     "text": "Body Height"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "valueQuantity": {
+     "value": 171.2,
+     "unit": "cm",
+     "system": "http://unitsofmeasure.org",
+     "code": "cm"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:95d7cff5-0f21-5d45-b479-47527b355237",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "95d7cff5-0f21-5d45-b479-47527b355237",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "72514-3",
+       "display": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+      }
+     ],
+     "text": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "valueQuantity": {
+     "value": 2,
+     "unit": "{score}",
+     "system": "http://unitsofmeasure.org",
+     "code": "{score}"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:8697f68d-0839-52a0-9f66-449ba3b741e2",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "8697f68d-0839-52a0-9f66-449ba3b741e2",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "29463-7",
+       "display": "Body Weight"
+      }
+     ],
+     "text": "Body Weight"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "valueQuantity": {
+     "value": 80.9,
+     "unit": "kg",
+     "system": "http://unitsofmeasure.org",
+     "code": "kg"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:358bf033-6d0f-5f86-827f-c0871e31f111",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "358bf033-6d0f-5f86-827f-c0871e31f111",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "39156-5",
+       "display": "Body mass index (BMI) [Ratio]"
+      }
+     ],
+     "text": "Body mass index (BMI) [Ratio]"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "valueQuantity": {
+     "value": 27.6,
+     "unit": "kg/m2",
+     "system": "http://unitsofmeasure.org",
+     "code": "kg/m2"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:edb067c5-fc89-52d7-8f1e-d4ee3f511fa7",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "edb067c5-fc89-52d7-8f1e-d4ee3f511fa7",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ],
+     "text": "Blood pressure panel with all children optional"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic Blood Pressure"
+        }
+       ],
+       "text": "Diastolic Blood Pressure"
+      },
+      "valueQuantity": {
+       "value": 81,
+       "unit": "mm[Hg]",
+       "system": "http://unitsofmeasure.org",
+       "code": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic Blood Pressure"
+        }
+       ],
+       "text": "Systolic Blood Pressure"
+      },
+      "valueQuantity": {
+       "value": 127,
+       "unit": "mm[Hg]",
+       "system": "http://unitsofmeasure.org",
+       "code": "mm[Hg]"
+      }
+     }
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:b2aa3b2a-6454-52fe-a2d6-63fee3a7c45c",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "b2aa3b2a-6454-52fe-a2d6-63fee3a7c45c",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8867-4",
+       "display": "Heart rate"
+      }
+     ],
+     "text": "Heart rate"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "valueQuantity": {
+     "value": 68,
+     "unit": "/min",
+     "system": "http://unitsofmeasure.org",
+     "code": "/min"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:74aab8c6-2351-551c-9dcf-588186daba30",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "74aab8c6-2351-551c-9dcf-588186daba30",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "9279-1",
+       "display": "Respiratory rate"
+      }
+     ],
+     "text": "Respiratory rate"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "valueQuantity": {
+     "value": 14,
+     "unit": "/min",
+     "system": "http://unitsofmeasure.org",
+     "code": "/min"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:bce21879-6ef1-5727-b833-e784359a4ea5",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "bce21879-6ef1-5727-b833-e784359a4ea5",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8310-5",
+       "display": "Body temperature"
+      }
+     ],
+     "text": "Body temperature"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "valueQuantity": {
+     "value": 36.8,
+     "unit": "Cel",
+     "system": "http://unitsofmeasure.org",
+     "code": "Cel"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:483a3d89-1b29-5706-8e61-3a69902dbba0",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "483a3d89-1b29-5706-8e61-3a69902dbba0",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2339-0",
+       "display": "Glucose [Mass/volume] in Blood"
+      }
+     ],
+     "text": "Glucose [Mass/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "valueQuantity": {
+     "value": 102,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:482b3017-91dd-5391-8a6e-fe2a720a559f",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "482b3017-91dd-5391-8a6e-fe2a720a559f",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6299-2",
+       "display": "Urea nitrogen [Mass/volume] in Blood"
+      }
+     ],
+     "text": "Urea nitrogen [Mass/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "valueQuantity": {
+     "value": 14.2,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:75f1c0dd-f860-5496-ae0a-22df50f4e904",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "75f1c0dd-f860-5496-ae0a-22df50f4e904",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "38483-4",
+       "display": "Creatinine [Mass/volume] in Blood"
+      }
+     ],
+     "text": "Creatinine [Mass/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "valueQuantity": {
+     "value": 0.91,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:23aa1af2-4d7c-5d46-a18a-653039fd9102",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "23aa1af2-4d7c-5d46-a18a-653039fd9102",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "49765-1",
+       "display": "Calcium [Mass/volume] in Blood"
+      }
+     ],
+     "text": "Calcium [Mass/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "valueQuantity": {
+     "value": 9.4,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:cdf16cfd-f222-501b-be7e-85584ad8b56f",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "cdf16cfd-f222-501b-be7e-85584ad8b56f",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2947-0",
+       "display": "Sodium [Moles/volume] in Blood"
+      }
+     ],
+     "text": "Sodium [Moles/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "valueQuantity": {
+     "value": 140.1,
+     "unit": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "code": "mmol/L"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:6e294033-5116-55fc-b2e6-17d866961130",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "6e294033-5116-55fc-b2e6-17d866961130",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6298-4",
+       "display": "Potassium [Moles/volume] in Blood"
+      }
+     ],
+     "text": "Potassium [Moles/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "valueQuantity": {
+     "value": 4.2,
+     "unit": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "code": "mmol/L"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:577dc59e-0266-59ca-ac45-e64df6bfd70a",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "577dc59e-0266-59ca-ac45-e64df6bfd70a",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2069-3",
+       "display": "Chloride [Moles/volume] in Blood"
+      }
+     ],
+     "text": "Chloride [Moles/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "valueQuantity": {
+     "value": 104.3,
+     "unit": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "code": "mmol/L"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:8a2c644c-173c-55ce-99b1-bdd254b9ad3f",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "8a2c644c-173c-55ce-99b1-bdd254b9ad3f",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "20565-8",
+       "display": "Carbon dioxide, total [Moles/volume] in Blood"
+      }
+     ],
+     "text": "Carbon dioxide, total [Moles/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "valueQuantity": {
+     "value": 26.0,
+     "unit": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "code": "mmol/L"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:06d746aa-086f-5025-83c1-5f57707068d3",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "06d746aa-086f-5025-83c1-5f57707068d3",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2093-3",
+       "display": "Cholesterol [Mass/volume] in Serum or Plasma"
+      }
+     ],
+     "text": "Cholesterol [Mass/volume] in Serum or Plasma"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "valueQuantity": {
+     "value": 198,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:3ff5f7f0-5445-5a3b-8484-4afb3f7e6b42",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "3ff5f7f0-5445-5a3b-8484-4afb3f7e6b42",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2571-8",
+       "display": "Triglycerides"
+      }
+     ],
+     "text": "Triglycerides"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "valueQuantity": {
+     "value": 141.0,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:0969c157-bbde-5b72-9ad1-874e7e7b1f78",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "0969c157-bbde-5b72-9ad1-874e7e7b1f78",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "18262-6",
+       "display": "Low Density Lipoprotein Cholesterol"
+      }
+     ],
+     "text": "Low Density Lipoprotein Cholesterol"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "valueQuantity": {
+     "value": 117,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:f915b19f-bc5a-56ba-8e30-ffc1c420b82d",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "f915b19f-bc5a-56ba-8e30-ffc1c420b82d",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2085-9",
+       "display": "High Density Lipoprotein Cholesterol"
+      }
+     ],
+     "text": "High Density Lipoprotein Cholesterol"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "valueQuantity": {
+     "value": 56.0,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:cb656e83-6bfe-5129-bff7-2c006aaf775a",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "cb656e83-6bfe-5129-bff7-2c006aaf775a",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4",
+       "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      }
+     ],
+     "text": "Hemoglobin A1c/Hemoglobin.total in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "valueQuantity": {
+     "value": 5.4,
+     "unit": "%",
+     "system": "http://unitsofmeasure.org",
+     "code": "%"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:5c2121eb-2007-5c2e-9c6c-101085b1042a",
+   "resource": {
+    "resourceType": "DiagnosticReport",
+    "id": "5c2121eb-2007-5c2e-9c6c-101085b1042a",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB",
+        "display": "Laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "51990-0",
+       "display": "Basic metabolic panel - Blood"
+      }
+     ],
+     "text": "Basic metabolic panel - Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "result": [
+     {
+      "reference": "urn:uuid:483a3d89-1b29-5706-8e61-3a69902dbba0",
+      "display": "Glucose [Mass/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:482b3017-91dd-5391-8a6e-fe2a720a559f",
+      "display": "Urea nitrogen [Mass/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:75f1c0dd-f860-5496-ae0a-22df50f4e904",
+      "display": "Creatinine [Mass/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:23aa1af2-4d7c-5d46-a18a-653039fd9102",
+      "display": "Calcium [Mass/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:cdf16cfd-f222-501b-be7e-85584ad8b56f",
+      "display": "Sodium [Moles/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:6e294033-5116-55fc-b2e6-17d866961130",
+      "display": "Potassium [Moles/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:577dc59e-0266-59ca-ac45-e64df6bfd70a",
+      "display": "Chloride [Moles/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:8a2c644c-173c-55ce-99b1-bdd254b9ad3f",
+      "display": "Carbon dioxide, total [Moles/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:06d746aa-086f-5025-83c1-5f57707068d3",
+      "display": "Cholesterol [Mass/volume] in Serum or Plasma"
+     },
+     {
+      "reference": "urn:uuid:3ff5f7f0-5445-5a3b-8484-4afb3f7e6b42",
+      "display": "Triglycerides"
+     },
+     {
+      "reference": "urn:uuid:0969c157-bbde-5b72-9ad1-874e7e7b1f78",
+      "display": "Low Density Lipoprotein Cholesterol"
+     },
+     {
+      "reference": "urn:uuid:f915b19f-bc5a-56ba-8e30-ffc1c420b82d",
+      "display": "High Density Lipoprotein Cholesterol"
+     },
+     {
+      "reference": "urn:uuid:cb656e83-6bfe-5129-bff7-2c006aaf775a",
+      "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+     }
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "DiagnosticReport"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:313e6900-38ca-5ee1-b304-c4b38fd28fe6",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "313e6900-38ca-5ee1-b304-c4b38fd28fe6",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "social-history",
+        "display": "social-history"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "72166-2",
+       "display": "Tobacco smoking status"
+      }
+     ],
+     "text": "Tobacco smoking status"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "effectiveDateTime": "2024-03-19T10:02:05-04:00",
+    "issued": "2024-03-19T10:02:05.000-04:00",
+    "valueCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "266919005",
+       "display": "Never smoked tobacco (finding)"
+      }
+     ],
+     "text": "Never smoked tobacco (finding)"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:34eb6499-8911-5e1a-91ee-1449700e47b8",
+   "resource": {
+    "resourceType": "Immunization",
+    "id": "34eb6499-8911-5e1a-91ee-1449700e47b8",
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "system": "http://hl7.org/fhir/sid/cvx",
+       "code": "140",
+       "display": "Influenza, seasonal, injectable, preservative free"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:a1d30bfe-0cba-59cb-9094-395996272fa1"
+    },
+    "occurrenceDateTime": "2024-03-19T10:02:05-04:00",
+    "primarySource": true
+   },
+   "request": {
+    "method": "POST",
+    "url": "Immunization"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:a90b4ef6-e82e-5fde-ae98-08bef81c2ebf",
+   "resource": {
+    "resourceType": "Claim",
+    "id": "a90b4ef6-e82e-5fde-ae98-08bef81c2ebf",
+    "status": "active",
+    "use": "claim",
+    "patient": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "billablePeriod": {
+     "start": "2024-03-19T10:02:05-04:00",
+     "end": "2024-03-19T10:17:05-04:00"
+    },
+    "total": {
+     "value": 136.8,
+     "currency": "USD"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Claim"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "6bb85ca8-5d55-5780-9d10-a82998189382",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "162673000",
+        "display": "General examination of patient (procedure)"
+       }
+      ],
+      "text": "General examination of patient (procedure)"
+     }
+    ],
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5",
+     "display": "Mx. Robin46 Hayes766"
+    },
+    "period": {
+     "start": "2025-03-25T08:45:40-04:00",
+     "end": "2025-03-25T09:00:40-04:00"
+    },
+    "serviceProvider": {
+     "reference": "Organization?identifier=https://github.com/synthetichealth/synthea|ef58ea08-d883-3957-8300-150554edc8fb",
+     "display": "HALLMARK HEALTH SYSTEM"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Encounter"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:da3ac78e-090c-5a32-a3f6-de9e2767e1c6",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "da3ac78e-090c-5a32-a3f6-de9e2767e1c6",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8302-2",
+       "display": "Body Height"
+      }
+     ],
+     "text": "Body Height"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "valueQuantity": {
+     "value": 171.2,
+     "unit": "cm",
+     "system": "http://unitsofmeasure.org",
+     "code": "cm"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:7743e773-263e-5aa1-b0e3-dbd62ba7859d",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "7743e773-263e-5aa1-b0e3-dbd62ba7859d",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "72514-3",
+       "display": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+      }
+     ],
+     "text": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "valueQuantity": {
+     "value": 3,
+     "unit": "{score}",
+     "system": "http://unitsofmeasure.org",
+     "code": "{score}"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:87c4493f-50f5-5112-bda6-1954fba591cc",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "87c4493f-50f5-5112-bda6-1954fba591cc",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "29463-7",
+       "display": "Body Weight"
+      }
+     ],
+     "text": "Body Weight"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "valueQuantity": {
+     "value": 79.4,
+     "unit": "kg",
+     "system": "http://unitsofmeasure.org",
+     "code": "kg"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:20dca725-371a-51b0-8693-622b1020af19",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "20dca725-371a-51b0-8693-622b1020af19",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "39156-5",
+       "display": "Body mass index (BMI) [Ratio]"
+      }
+     ],
+     "text": "Body mass index (BMI) [Ratio]"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "valueQuantity": {
+     "value": 27.1,
+     "unit": "kg/m2",
+     "system": "http://unitsofmeasure.org",
+     "code": "kg/m2"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:c620143d-637c-5104-ae94-1f2bb6695d6f",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "c620143d-637c-5104-ae94-1f2bb6695d6f",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ],
+     "text": "Blood pressure panel with all children optional"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic Blood Pressure"
+        }
+       ],
+       "text": "Diastolic Blood Pressure"
+      },
+      "valueQuantity": {
+       "value": 78,
+       "unit": "mm[Hg]",
+       "system": "http://unitsofmeasure.org",
+       "code": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic Blood Pressure"
+        }
+       ],
+       "text": "Systolic Blood Pressure"
+      },
+      "valueQuantity": {
+       "value": 122,
+       "unit": "mm[Hg]",
+       "system": "http://unitsofmeasure.org",
+       "code": "mm[Hg]"
+      }
+     }
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:8be41c76-5f5b-5276-837a-f38db580cb22",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "8be41c76-5f5b-5276-837a-f38db580cb22",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8867-4",
+       "display": "Heart rate"
+      }
+     ],
+     "text": "Heart rate"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "valueQuantity": {
+     "value": 64,
+     "unit": "/min",
+     "system": "http://unitsofmeasure.org",
+     "code": "/min"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:4f05ea95-f0cc-5d64-9e94-5ac1b4cfbd55",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "4f05ea95-f0cc-5d64-9e94-5ac1b4cfbd55",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "9279-1",
+       "display": "Respiratory rate"
+      }
+     ],
+     "text": "Respiratory rate"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "valueQuantity": {
+     "value": 14,
+     "unit": "/min",
+     "system": "http://unitsofmeasure.org",
+     "code": "/min"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:ba06f1ac-a79b-56f1-827e-015ab33901ca",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "ba06f1ac-a79b-56f1-827e-015ab33901ca",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8310-5",
+       "display": "Body temperature"
+      }
+     ],
+     "text": "Body temperature"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "valueQuantity": {
+     "value": 36.8,
+     "unit": "Cel",
+     "system": "http://unitsofmeasure.org",
+     "code": "Cel"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:523bfd0a-af07-5e8a-a2e9-962a24db2ee9",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "523bfd0a-af07-5e8a-a2e9-962a24db2ee9",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2339-0",
+       "display": "Glucose [Mass/volume] in Blood"
+      }
+     ],
+     "text": "Glucose [Mass/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "valueQuantity": {
+     "value": 94,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:b8f5c2ec-86f4-58ee-b017-13f6b7bdf452",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "b8f5c2ec-86f4-58ee-b017-13f6b7bdf452",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6299-2",
+       "display": "Urea nitrogen [Mass/volume] in Blood"
+      }
+     ],
+     "text": "Urea nitrogen [Mass/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "valueQuantity": {
+     "value": 14.2,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:acc358e2-e8cd-5f40-8e33-d2369ba64a46",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "acc358e2-e8cd-5f40-8e33-d2369ba64a46",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "38483-4",
+       "display": "Creatinine [Mass/volume] in Blood"
+      }
+     ],
+     "text": "Creatinine [Mass/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "valueQuantity": {
+     "value": 0.91,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:f59a4f0a-2480-59e8-9cfc-f3cca6210d21",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "f59a4f0a-2480-59e8-9cfc-f3cca6210d21",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "49765-1",
+       "display": "Calcium [Mass/volume] in Blood"
+      }
+     ],
+     "text": "Calcium [Mass/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "valueQuantity": {
+     "value": 9.4,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:1b1081f1-895b-544e-8a36-9067ec2cb483",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "1b1081f1-895b-544e-8a36-9067ec2cb483",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2947-0",
+       "display": "Sodium [Moles/volume] in Blood"
+      }
+     ],
+     "text": "Sodium [Moles/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "valueQuantity": {
+     "value": 140.1,
+     "unit": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "code": "mmol/L"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:80d74faa-f5e1-5d6d-8670-c6c92e28857a",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "80d74faa-f5e1-5d6d-8670-c6c92e28857a",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6298-4",
+       "display": "Potassium [Moles/volume] in Blood"
+      }
+     ],
+     "text": "Potassium [Moles/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "valueQuantity": {
+     "value": 4.2,
+     "unit": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "code": "mmol/L"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:b574f487-bf77-5087-872d-e98ad69e690a",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "b574f487-bf77-5087-872d-e98ad69e690a",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2069-3",
+       "display": "Chloride [Moles/volume] in Blood"
+      }
+     ],
+     "text": "Chloride [Moles/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "valueQuantity": {
+     "value": 104.3,
+     "unit": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "code": "mmol/L"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:c5784d64-3500-5393-8852-3b87d474c34a",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "c5784d64-3500-5393-8852-3b87d474c34a",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "20565-8",
+       "display": "Carbon dioxide, total [Moles/volume] in Blood"
+      }
+     ],
+     "text": "Carbon dioxide, total [Moles/volume] in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "valueQuantity": {
+     "value": 26.0,
+     "unit": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "code": "mmol/L"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:cdc9dbf1-5daf-5fb6-b538-65b6982a7cc1",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "cdc9dbf1-5daf-5fb6-b538-65b6982a7cc1",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2093-3",
+       "display": "Cholesterol [Mass/volume] in Serum or Plasma"
+      }
+     ],
+     "text": "Cholesterol [Mass/volume] in Serum or Plasma"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "valueQuantity": {
+     "value": 185,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:4ab900e2-008f-58d7-980b-dc384ba8ddaf",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "4ab900e2-008f-58d7-980b-dc384ba8ddaf",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2571-8",
+       "display": "Triglycerides"
+      }
+     ],
+     "text": "Triglycerides"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "valueQuantity": {
+     "value": 141.0,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:144f9097-c128-537e-9add-69376c78f423",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "144f9097-c128-537e-9add-69376c78f423",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "18262-6",
+       "display": "Low Density Lipoprotein Cholesterol"
+      }
+     ],
+     "text": "Low Density Lipoprotein Cholesterol"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "valueQuantity": {
+     "value": 106,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:08d24649-56c8-52fb-b754-c34a16946913",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "08d24649-56c8-52fb-b754-c34a16946913",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2085-9",
+       "display": "High Density Lipoprotein Cholesterol"
+      }
+     ],
+     "text": "High Density Lipoprotein Cholesterol"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "valueQuantity": {
+     "value": 56.0,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:01792388-bd1d-56a2-bfa2-a06b646efc9d",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "01792388-bd1d-56a2-bfa2-a06b646efc9d",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4",
+       "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      }
+     ],
+     "text": "Hemoglobin A1c/Hemoglobin.total in Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "valueQuantity": {
+     "value": 5.4,
+     "unit": "%",
+     "system": "http://unitsofmeasure.org",
+     "code": "%"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:f86bbad0-cee9-57e5-a371-a20d59082fc2",
+   "resource": {
+    "resourceType": "DiagnosticReport",
+    "id": "f86bbad0-cee9-57e5-a371-a20d59082fc2",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB",
+        "display": "Laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "51990-0",
+       "display": "Basic metabolic panel - Blood"
+      }
+     ],
+     "text": "Basic metabolic panel - Blood"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "result": [
+     {
+      "reference": "urn:uuid:523bfd0a-af07-5e8a-a2e9-962a24db2ee9",
+      "display": "Glucose [Mass/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:b8f5c2ec-86f4-58ee-b017-13f6b7bdf452",
+      "display": "Urea nitrogen [Mass/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:acc358e2-e8cd-5f40-8e33-d2369ba64a46",
+      "display": "Creatinine [Mass/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:f59a4f0a-2480-59e8-9cfc-f3cca6210d21",
+      "display": "Calcium [Mass/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:1b1081f1-895b-544e-8a36-9067ec2cb483",
+      "display": "Sodium [Moles/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:80d74faa-f5e1-5d6d-8670-c6c92e28857a",
+      "display": "Potassium [Moles/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:b574f487-bf77-5087-872d-e98ad69e690a",
+      "display": "Chloride [Moles/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:c5784d64-3500-5393-8852-3b87d474c34a",
+      "display": "Carbon dioxide, total [Moles/volume] in Blood"
+     },
+     {
+      "reference": "urn:uuid:cdc9dbf1-5daf-5fb6-b538-65b6982a7cc1",
+      "display": "Cholesterol [Mass/volume] in Serum or Plasma"
+     },
+     {
+      "reference": "urn:uuid:4ab900e2-008f-58d7-980b-dc384ba8ddaf",
+      "display": "Triglycerides"
+     },
+     {
+      "reference": "urn:uuid:144f9097-c128-537e-9add-69376c78f423",
+      "display": "Low Density Lipoprotein Cholesterol"
+     },
+     {
+      "reference": "urn:uuid:08d24649-56c8-52fb-b754-c34a16946913",
+      "display": "High Density Lipoprotein Cholesterol"
+     },
+     {
+      "reference": "urn:uuid:01792388-bd1d-56a2-bfa2-a06b646efc9d",
+      "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+     }
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "DiagnosticReport"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:cf8ee851-eb95-524c-8f68-ddeaef26eb54",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "cf8ee851-eb95-524c-8f68-ddeaef26eb54",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "social-history",
+        "display": "social-history"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "72166-2",
+       "display": "Tobacco smoking status"
+      }
+     ],
+     "text": "Tobacco smoking status"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "issued": "2025-03-25T08:45:40.000-04:00",
+    "valueCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "266919005",
+       "display": "Never smoked tobacco (finding)"
+      }
+     ],
+     "text": "Never smoked tobacco (finding)"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:6f08523b-f4ed-5ec0-b547-ae0e516d225d",
+   "resource": {
+    "resourceType": "Immunization",
+    "id": "6f08523b-f4ed-5ec0-b547-ae0e516d225d",
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "system": "http://hl7.org/fhir/sid/cvx",
+       "code": "140",
+       "display": "Influenza, seasonal, injectable, preservative free"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "encounter": {
+     "reference": "urn:uuid:6bb85ca8-5d55-5780-9d10-a82998189382"
+    },
+    "occurrenceDateTime": "2025-03-25T08:45:40-04:00",
+    "primarySource": true
+   },
+   "request": {
+    "method": "POST",
+    "url": "Immunization"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:1e7f53a1-c5a1-5c37-8b42-3b703e050192",
+   "resource": {
+    "resourceType": "Claim",
+    "id": "1e7f53a1-c5a1-5c37-8b42-3b703e050192",
+    "status": "active",
+    "use": "claim",
+    "patient": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "billablePeriod": {
+     "start": "2025-03-25T08:45:40-04:00",
+     "end": "2025-03-25T09:00:40-04:00"
+    },
+    "total": {
+     "value": 136.8,
+     "currency": "USD"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Claim"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:f5d81ad3-997d-568a-b4f8-d5fd508987a3",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "f5d81ad3-997d-568a-b4f8-d5fd508987a3",
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "444814009",
+       "display": "Viral sinusitis (disorder)"
+      }
+     ],
+     "text": "Viral sinusitis (disorder)"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "onsetDateTime": "2024-03-19T10:02:05-04:00"
+   },
+   "request": {
+    "method": "POST",
+    "url": "Condition"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:b8841ce6-7f91-5e5d-9919-f14d4aacb08f",
+   "resource": {
+    "resourceType": "MedicationRequest",
+    "id": "b8841ce6-7f91-5e5d-9919-f14d4aacb08f",
+    "status": "stopped",
+    "intent": "order",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "308182",
+       "display": "Amoxicillin 250 MG Oral Capsule"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "authoredOn": "2024-03-19T10:02:05-04:00"
+   },
+   "request": {
+    "method": "POST",
+    "url": "MedicationRequest"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:c3590d43-fa3e-5848-8974-2ab1a1a5ac3e",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "c3590d43-fa3e-5848-8974-2ab1a1a5ac3e",
+    "status": "entered-in-error",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs",
+        "display": "Vital signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "29463-7",
+       "display": "Body Weight"
+      }
+     ],
+     "text": "Body Weight"
+    },
+    "subject": {
+     "reference": "urn:uuid:ccba4037-790f-5203-9578-d6cfd5f909d5"
+    },
+    "effectiveDateTime": "2025-03-25T08:45:40-04:00",
+    "valueQuantity": {
+     "value": 8.0,
+     "unit": "kg",
+     "system": "http://unitsofmeasure.org",
+     "code": "kg"
+    }
+   },
+   "request": {
+    "method": "POST",
+    "url": "Observation"
+   }
+  }
+ ]
+}

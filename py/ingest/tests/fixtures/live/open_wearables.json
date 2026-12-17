@@ -1,0 +1,427 @@
+{
+ "sleep": [
+  {
+   "id": "5f0c7a9e-1111-4a3b-9c1d-000000000001",
+   "start_time": "2026-11-13T23:10:00-05:00",
+   "end_time": "2026-11-14T07:02:00-05:00",
+   "zone_offset": "-05:00",
+   "source": {
+    "provider": "oura",
+    "source": "oura",
+    "device": "Oura Ring 4",
+    "device_type": "watch",
+    "device_id": null,
+    "device_name": "Oura Ring 4"
+   },
+   "duration_seconds": 28320,
+   "sleep_duration_seconds": 25800,
+   "time_in_bed_seconds": 28320,
+   "efficiency_percent": 91.1,
+   "stages": {
+    "awake_minutes": 42,
+    "light_minutes": 230,
+    "deep_minutes": 88,
+    "rem_minutes": 112
+   },
+   "sleep_stage_intervals": [
+    {
+     "stage": "light",
+     "start_time": "2026-11-13T23:10:00-05:00",
+     "end_time": "2026-11-14T00:40:00-05:00"
+    },
+    {
+     "stage": "deep",
+     "start_time": "2026-11-14T00:40:00-05:00",
+     "end_time": "2026-11-14T02:08:00-05:00"
+    },
+    {
+     "stage": "rem",
+     "start_time": "2026-11-14T02:08:00-05:00",
+     "end_time": "2026-11-14T04:00:00-05:00"
+    },
+    {
+     "stage": "awake",
+     "start_time": "2026-11-14T04:00:00-05:00",
+     "end_time": "2026-11-14T04:42:00-05:00"
+    },
+    {
+     "stage": "sleeping",
+     "start_time": "2026-11-14T04:42:00-05:00",
+     "end_time": "2026-11-14T07:02:00-05:00"
+    }
+   ],
+   "is_nap": false,
+   "is_final": true
+  },
+  {
+   "id": "5f0c7a9e-1111-4a3b-9c1d-000000000002",
+   "start_time": "2026-11-14T13:30:00-05:00",
+   "end_time": "2026-11-14T13:55:00-05:00",
+   "zone_offset": "-05:00",
+   "source": {
+    "provider": "oura",
+    "source": "oura",
+    "device": "Oura Ring 4",
+    "device_type": "watch",
+    "device_id": null,
+    "device_name": "Oura Ring 4"
+   },
+   "duration_seconds": 1500,
+   "sleep_duration_seconds": 1320,
+   "time_in_bed_seconds": 1500,
+   "efficiency_percent": null,
+   "stages": null,
+   "sleep_stage_intervals": null,
+   "is_nap": true,
+   "is_final": true
+  },
+  {
+   "id": "5f0c7a9e-1111-4a3b-9c1d-000000000003",
+   "start_time": "2026-11-13T23:20:00Z",
+   "end_time": "2026-11-14T06:40:00Z",
+   "zone_offset": null,
+   "source": {
+    "provider": "withings",
+    "source": "withings",
+    "device": "Sleep Analyzer",
+    "device_type": "watch",
+    "device_id": null,
+    "device_name": "Sleep Analyzer"
+   },
+   "duration_seconds": 26400,
+   "sleep_duration_seconds": 24000,
+   "time_in_bed_seconds": 26400,
+   "efficiency_percent": 90.9,
+   "stages": {
+    "awake_minutes": 40,
+    "light_minutes": 250,
+    "deep_minutes": 70,
+    "rem_minutes": 80
+   },
+   "sleep_stage_intervals": null,
+   "is_nap": false,
+   "is_final": true
+  },
+  {
+   "id": "5f0c7a9e-1111-4a3b-9c1d-000000000004",
+   "start_time": "2026-11-14T23:00:00-05:00",
+   "end_time": "2026-11-15T03:00:00-05:00",
+   "zone_offset": "-05:00",
+   "source": {
+    "provider": "apple",
+    "source": "apple",
+    "device": "Watch7,3",
+    "device_type": "watch",
+    "device_id": null,
+    "device_name": "Watch7,3"
+   },
+   "duration_seconds": 14400,
+   "sleep_duration_seconds": 13200,
+   "time_in_bed_seconds": null,
+   "efficiency_percent": null,
+   "stages": null,
+   "sleep_stage_intervals": null,
+   "is_nap": false,
+   "is_final": false
+  }
+ ],
+ "workouts": [
+  {
+   "id": "7a1d2b3c-2222-4c5d-8e9f-000000000001",
+   "type": "running",
+   "name": "Morning Run",
+   "start_time": "2026-11-14T07:30:00-05:00",
+   "end_time": "2026-11-14T08:15:00-05:00",
+   "zone_offset": "-05:00",
+   "duration_seconds": 2700,
+   "source": {
+    "provider": "garmin",
+    "source": "garmin",
+    "device": "Forerunner 265",
+    "device_type": "watch",
+    "device_id": null,
+    "device_name": "Forerunner 265"
+   },
+   "calories_kcal": 512.0,
+   "distance_meters": 8200.0,
+   "avg_heart_rate_bpm": 151,
+   "max_heart_rate_bpm": 178,
+   "elevation_gain_meters": 64.0,
+   "steps_count": 7400
+  }
+ ],
+ "daily": [
+  {
+   "timestamp": "2026-11-14T00:00:00-05:00",
+   "zone_offset": "-05:00",
+   "type": "steps",
+   "value": 11234,
+   "unit": "count",
+   "source": {
+    "provider": "garmin",
+    "source": "garmin",
+    "device": "Forerunner 265",
+    "device_type": "watch",
+    "device_id": null,
+    "device_name": "Forerunner 265"
+   }
+  },
+  {
+   "timestamp": "2026-11-14T00:00:00-05:00",
+   "zone_offset": "-05:00",
+   "type": "steps",
+   "value": 10980,
+   "unit": "count",
+   "source": {
+    "provider": "oura",
+    "source": "oura",
+    "device": "Oura Ring 4",
+    "device_type": "watch",
+    "device_id": null,
+    "device_name": "Oura Ring 4"
+   }
+  },
+  {
+   "timestamp": "2026-11-14T00:00:00-05:00",
+   "zone_offset": "-05:00",
+   "type": "active_energy",
+   "value": 640.5,
+   "unit": "kcal",
+   "source": {
+    "provider": "garmin",
+    "source": "garmin",
+    "device": "Forerunner 265",
+    "device_type": "watch",
+    "device_id": null,
+    "device_name": "Forerunner 265"
+   }
+  },
+  {
+   "timestamp": "2026-11-14T00:00:00-05:00",
+   "zone_offset": "-05:00",
+   "type": "resting_heart_rate",
+   "value": 52,
+   "unit": "bpm",
+   "source": {
+    "provider": "oura",
+    "source": "oura",
+    "device": "Oura Ring 4",
+    "device_type": "watch",
+    "device_id": null,
+    "device_name": "Oura Ring 4"
+   }
+  },
+  {
+   "timestamp": "2026-11-14T00:00:00-05:00",
+   "zone_offset": "-05:00",
+   "type": "distance_walking_running",
+   "value": 9100,
+   "unit": "meters",
+   "source": {
+    "provider": "garmin",
+    "source": "garmin",
+    "device": null,
+    "device_type": null,
+    "device_id": null,
+    "device_name": null
+   }
+  }
+ ],
+ "samples": [
+  {
+   "timestamp": "2026-11-14T12:01:00Z",
+   "zone_offset": "-05:00",
+   "type": "weight",
+   "value": 72.4,
+   "unit": "kg",
+   "source": {
+    "provider": "withings",
+    "source": "withings",
+    "device": "Body+",
+    "device_type": "watch",
+    "device_id": null,
+    "device_name": "Body+"
+   }
+  },
+  {
+   "timestamp": "2026-11-14T12:01:00Z",
+   "zone_offset": "-05:00",
+   "type": "body_fat_percentage",
+   "value": 18.2,
+   "unit": "percent",
+   "source": {
+    "provider": "withings",
+    "source": "withings",
+    "device": "Body+",
+    "device_type": "watch",
+    "device_id": null,
+    "device_name": "Body+"
+   }
+  },
+  {
+   "timestamp": "2026-11-14T12:01:00Z",
+   "zone_offset": "-05:00",
+   "type": "lean_body_mass",
+   "value": 59.2,
+   "unit": "kg",
+   "source": {
+    "provider": "withings",
+    "source": "withings",
+    "device": "Body+",
+    "device_type": "watch",
+    "device_id": null,
+    "device_name": "Body+"
+   }
+  },
+  {
+   "timestamp": "2026-11-14T12:05:00Z",
+   "zone_offset": "-05:00",
+   "type": "blood_pressure_systolic",
+   "value": 118,
+   "unit": "mmHg",
+   "source": {
+    "provider": "withings",
+    "source": "withings",
+    "device": "BPM Connect",
+    "device_type": "watch",
+    "device_id": null,
+    "device_name": "BPM Connect"
+   }
+  },
+  {
+   "timestamp": "2026-11-14T12:05:00Z",
+   "zone_offset": "-05:00",
+   "type": "blood_pressure_diastolic",
+   "value": 76,
+   "unit": "mmHg",
+   "source": {
+    "provider": "withings",
+    "source": "withings",
+    "device": "BPM Connect",
+    "device_type": "watch",
+    "device_id": null,
+    "device_name": "BPM Connect"
+   }
+  },
+  {
+   "timestamp": "2026-11-14T08:30:00Z",
+   "zone_offset": "-05:00",
+   "type": "heart_rate_variability_rmssd",
+   "value": 48.0,
+   "unit": "ms",
+   "source": {
+    "provider": "oura",
+    "source": "oura",
+    "device": "Oura Ring 4",
+    "device_type": "watch",
+    "device_id": null,
+    "device_name": "Oura Ring 4"
+   }
+  },
+  {
+   "timestamp": "2026-11-14T08:30:00Z",
+   "zone_offset": "-05:00",
+   "type": "heart_rate_variability_sdnn",
+   "value": 61.0,
+   "unit": "ms",
+   "source": {
+    "provider": "apple",
+    "source": "apple",
+    "device": "Watch7,3",
+    "device_type": "watch",
+    "device_id": null,
+    "device_name": "Watch7,3"
+   }
+  },
+  {
+   "timestamp": "2026-11-14T08:30:00Z",
+   "zone_offset": "-05:00",
+   "type": "oxygen_saturation",
+   "value": 0.97,
+   "unit": "percent",
+   "source": {
+    "provider": "apple",
+    "source": "apple",
+    "device": "Watch7,3",
+    "device_type": "watch",
+    "device_id": null,
+    "device_name": "Watch7,3"
+   }
+  },
+  {
+   "timestamp": "2026-11-14T08:30:00Z",
+   "zone_offset": "-05:00",
+   "type": "respiratory_rate",
+   "value": 14.2,
+   "unit": "brpm",
+   "source": {
+    "provider": "oura",
+    "source": "oura",
+    "device": "Oura Ring 4",
+    "device_type": "watch",
+    "device_id": null,
+    "device_name": "Oura Ring 4"
+   }
+  },
+  {
+   "timestamp": "2026-11-14T15:00:00Z",
+   "zone_offset": "-05:00",
+   "type": "vo2_max",
+   "value": 48.5,
+   "unit": "ml_kg_min",
+   "source": {
+    "provider": "garmin",
+    "source": "garmin",
+    "device": "Forerunner 265",
+    "device_type": "watch",
+    "device_id": null,
+    "device_name": "Forerunner 265"
+   }
+  },
+  {
+   "timestamp": "2026-11-14T13:00:00Z",
+   "zone_offset": "-05:00",
+   "type": "body_temperature",
+   "value": 36.7,
+   "unit": "celsius",
+   "source": {
+    "provider": "withings",
+    "source": "withings",
+    "device": "Thermo",
+    "device_type": "watch",
+    "device_id": null,
+    "device_name": "Thermo"
+   }
+  },
+  {
+   "timestamp": "2026-11-14T13:30:00Z",
+   "zone_offset": "-05:00",
+   "type": "blood_glucose",
+   "value": 96,
+   "unit": "mg_dl",
+   "source": {
+    "provider": "unknown",
+    "source": "unknown",
+    "device": null,
+    "device_type": null,
+    "device_id": null,
+    "device_name": null
+   }
+  },
+  {
+   "timestamp": "2026-11-14T13:30:00Z",
+   "zone_offset": "-05:00",
+   "type": "heart_rate",
+   "value": 61,
+   "unit": "bpm",
+   "source": {
+    "provider": "oura",
+    "source": "oura",
+    "device": null,
+    "device_type": null,
+    "device_id": null,
+    "device_name": null
+   }
+  }
+ ]
+}

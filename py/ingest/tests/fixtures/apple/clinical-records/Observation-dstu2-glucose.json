@@ -1,0 +1,54 @@
+{
+  "resourceType": "Observation",
+  "id": "dstu2-glucose",
+  "status": "final",
+  "category": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/observation-category",
+        "code": "laboratory"
+      }
+    ],
+    "text": "Laboratory"
+  },
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "2345-7",
+        "display": "Glucose [Mass/volume] in Serum or Plasma"
+      }
+    ],
+    "text": "GLUCOSE"
+  },
+  "subject": {
+    "reference": "Patient/example-1",
+    "display": "Example Patient"
+  },
+  "effectiveDateTime": "2025-11-20T07:40:00-05:00",
+  "issued": "2025-11-20T15:00:00-05:00",
+  "performer": [
+    {
+      "reference": "Practitioner/p-9",
+      "display": "Lakeside Clinic Laboratory"
+    }
+  ],
+  "valueQuantity": {
+    "value": 5.4,
+    "unit": "mmol/L",
+    "system": "http://unitsofmeasure.org",
+    "code": "mmol/L"
+  },
+  "referenceRange": [
+    {
+      "low": {
+        "value": 3.9,
+        "unit": "mmol/L"
+      },
+      "high": {
+        "value": 5.5,
+        "unit": "mmol/L"
+      }
+    }
+  ]
+}

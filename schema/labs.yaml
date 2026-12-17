@@ -1,0 +1,1748 @@
+# Lab markers: each has one canonical unit; `loinc` maps the codes that mean it to LOINC's long name, `names` the names labs print,
+# `convert` the factor that turns a value in another unit into the canonical one (value × factor).
+# This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.
+units:
+  g_dL: {label: grams per decilitre, ucum: g/dL}
+  g_L: {label: grams per litre, ucum: g/L}
+  mg_L: {label: milligrams per litre, ucum: mg/L}
+  ug_dL: {label: micrograms per decilitre, ucum: ug/dL}
+  ug_L: {label: micrograms per litre, ucum: ug/L}
+  ug_mL: {label: micrograms per millilitre, ucum: ug/mL}
+  ng_mL: {label: nanograms per millilitre, ucum: ng/mL}
+  ng_dL: {label: nanograms per decilitre, ucum: ng/dL}
+  ng_L: {label: nanograms per litre, ucum: ng/L}
+  pg_mL: {label: picograms per millilitre, ucum: pg/mL}
+  mmol_L: {label: millimoles per litre, ucum: mmol/L}
+  umol_L: {label: micromoles per litre, ucum: umol/L}
+  nmol_L: {label: nanomoles per litre, ucum: nmol/L}
+  pmol_L: {label: picomoles per litre, ucum: pmol/L}
+  mEq_L: {label: milliequivalents per litre, ucum: meq/L}
+  U_L: {label: units per litre, ucum: U/L}
+  IU_L: {label: international units per litre, ucum: "[IU]/L"}
+  ukat_L: {label: microkatals per litre, ucum: ukat/L}
+  U_mL: {label: units per millilitre, ucum: U/mL}
+  IU_mL: {label: international units per millilitre, ucum: "[IU]/mL"}
+  kIU_L: {label: kilo international units per litre, ucum: "k[IU]/L"}
+  mIU_L: {label: milli international units per litre, ucum: "m[IU]/L"}
+  mIU_mL: {label: milli international units per millilitre, ucum: "m[IU]/mL"}
+  uIU_mL: {label: micro international units per millilitre, ucum: "u[IU]/mL"}
+  x10e3_uL: {label: thousands per microlitre, ucum: 10*3/uL}
+  x10e6_uL: {label: millions per microlitre, ucum: 10*6/uL}
+  x10e9_L: {label: billions per litre, ucum: 10*9/L}
+  x10e12_L: {label: trillions per litre, ucum: 10*12/L}
+  cells_uL: {label: cells per microlitre, ucum: /uL}
+  fL: {label: femtolitres, ucum: fL}
+  pg: {label: picograms, ucum: pg}
+  nm: {label: nanometres, ucum: nm}
+  L_L: {label: litres per litre (a fraction), ucum: L/L}
+  ratio: {label: a ratio with no unit, ucum: "{ratio}"}
+  mL_min_1_73m2: {label: millilitres per minute per 1.73 m² of body surface, ucum: "mL/min/{1.73_m2}"}
+  mm_h: {label: millimetres per hour, ucum: mm/h}
+  mg_g: {label: milligrams per gram of creatinine, ucum: mg/g}
+  ug_mg: {label: micrograms per milligram of creatinine, ucum: ug/mg}
+  mg_mmol: {label: milligrams per millimole of creatinine, ucum: mg/mmol}
+  pH: {label: pH, ucum: "[pH]"}
+  sg: {label: specific gravity, ucum: "1"}
+  text: {label: a written result, ucum: null}
+markers:
+  # --- lipids ---
+  lab.cholesterol_total:
+    label: Total cholesterol
+    unit: mg_dL
+    panel: lipids
+    loinc:
+      "2093-3": "Cholesterol [Mass/volume] in Serum or Plasma"
+      "14647-2": "Cholesterol [Moles/volume] in Serum or Plasma"
+    names: ["Cholesterol, Total", "Total Cholesterol", "Cholesterol", "TC", "Chol"]
+    convert: {mmol_L: 38.67}
+  lab.ldl_c:
+    label: LDL cholesterol
+    unit: mg_dL
+    panel: lipids
+    loinc:
+      "13457-7": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by calculation"
+      "18262-6": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay"
+      "2089-1": "Cholesterol in LDL [Mass/volume] in Serum or Plasma"
+      "96259-7": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Calculated by Martin-Hopkins"
+      "22748-8": "Cholesterol in LDL [Moles/volume] in Serum or Plasma"
+      "39469-2": "Cholesterol in LDL [Moles/volume] in Serum or Plasma by calculation"
+      "69419-0": "Cholesterol in LDL [Moles/volume] in Serum or Plasma by Direct assay"
+      "96258-9": "Cholesterol in LDL [Moles/volume] in Serum or Plasma by Calculated by Martin-Hopkins"
+    names: ["LDL Cholesterol", "LDL-C", "LDL Chol Calc (NIH)", "LDL-Cholesterol", "LDL Cholesterol Calc", "LDL Direct", "Low Density Lipoprotein"]
+    convert: {mmol_L: 38.67}
+  lab.hdl_c:
+    label: HDL cholesterol
+    unit: mg_dL
+    panel: lipids
+    loinc:
+      "2085-9": "Cholesterol in HDL [Mass/volume] in Serum or Plasma"
+      "14646-4": "Cholesterol in HDL [Moles/volume] in Serum or Plasma"
+    names: ["HDL Cholesterol", "HDL-C", "HDL", "HDL-Cholesterol", "High Density Lipoprotein"]
+    convert: {mmol_L: 38.67}
+  lab.triglycerides:
+    label: Triglycerides
+    unit: mg_dL
+    panel: lipids
+    loinc:
+      "2571-8": "Triglyceride [Mass/volume] in Serum or Plasma"
+      "14927-8": "Triglyceride [Moles/volume] in Serum or Plasma"
+      "3048-6": "Triglyceride [Mass/volume] in Serum or Plasma --fasting"
+      "1644-4": "Triglyceride [Mass/volume] in Serum or Plasma --12 hours fasting"
+      "47210-0": "Triglyceride [Moles/volume] in Serum or Plasma --fasting"
+      "30524-3": "Triglyceride [Moles/volume] in Serum or Plasma --12 hours fasting"
+      "12951-0": "Triglyceride [Mass/volume] in Serum or Plasma by calculation"
+    names: ["Triglycerides", "Triglyceride", "TG", "Trig", "TRIG"]
+    convert: {mmol_L: 88.57}
+  lab.non_hdl_c:
+    label: Non-HDL cholesterol
+    unit: mg_dL
+    panel: lipids
+    loinc:
+      "43396-1": "Cholesterol non HDL [Mass/volume] in Serum or Plasma"
+      "70204-3": "Cholesterol non HDL [Moles/volume] in Serum or Plasma"
+    names: ["Non-HDL Cholesterol", "Non HDL Chol", "Non-HDL-C", "Cholesterol, Non-HDL"]
+    convert: {mmol_L: 38.67}
+  lab.vldl_c:
+    label: VLDL cholesterol
+    unit: mg_dL
+    panel: lipids
+    loinc:
+      "13458-5": "Cholesterol in VLDL [Mass/volume] in Serum or Plasma by calculation"
+      "2091-7": "Cholesterol in VLDL [Mass/volume] in Serum or Plasma"
+      "25371-6": "Cholesterol in VLDL [Moles/volume] in Serum or Plasma"
+      "66126-4": "Cholesterol in VLDL [Moles/volume] in Serum or Plasma by calculation"
+    names: ["VLDL Cholesterol", "VLDL Cholesterol Cal", "VLDL-C", "VLDL"]
+    convert: {mmol_L: 38.67}
+  lab.chol_hdl_ratio:
+    label: Cholesterol to HDL ratio
+    unit: ratio
+    panel: lipids
+    loinc:
+      "9830-1": "Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma"
+      "32309-7": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma"
+    names: ["Chol/HDLC Ratio", "Cholesterol/HDL Ratio", "T. Chol/HDL Ratio", "Total Cholesterol/HDL Ratio", "Chol/HDL Ratio"]
+  lab.ldl_hdl_ratio:
+    label: LDL to HDL ratio
+    unit: ratio
+    panel: lipids
+    loinc:
+      "11054-4": "Cholesterol in LDL/Cholesterol in HDL [Mass Ratio] in Serum or Plasma"
+      "44915-7": "Cholesterol in LDL/Cholesterol in HDL [Molar ratio] in Serum or Plasma"
+    names: ["LDL/HDL Ratio", "LDL-C/HDL-C Ratio", "LDL/HDL"]
+  lab.tg_hdl_ratio:
+    label: Triglyceride to HDL ratio
+    unit: ratio
+    panel: lipids
+    loinc:
+      "44733-4": "Triglyceride/Cholesterol in HDL [Mass Ratio] in Serum or Plasma"
+    names: ["Triglyceride/HDL Ratio", "TG/HDL Ratio", "Trig/HDL Ratio"]
+  lab.apob:
+    label: Apolipoprotein B
+    unit: mg_dL
+    panel: lipids
+    loinc:
+      "1884-6": "Apolipoprotein B [Mass/volume] in Serum or Plasma"
+      "1871-3": "Apolipoprotein B-100 [Mass/volume] in Serum or Plasma"
+    names: ["Apolipoprotein B", "ApoB", "Apo B", "Apolipoprotein B-100", "Apo B-100"]
+    convert: {g_L: 100}
+  lab.apoa1:
+    label: Apolipoprotein A1
+    unit: mg_dL
+    panel: lipids
+    loinc:
+      "1869-7": "Apolipoprotein A-I [Mass/volume] in Serum or Plasma"
+    names: ["Apolipoprotein A1", "Apolipoprotein A-I", "ApoA1", "Apo A-1", "Apo A1"]
+    convert: {g_L: 100}
+  lab.apob_apoa1_ratio:
+    label: ApoB to ApoA1 ratio
+    unit: ratio
+    panel: lipids
+    loinc:
+      "1874-7": "Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma"
+    names: ["ApoB/ApoA1 Ratio", "Apo B/Apo A-1 Ratio", "Apolipoprotein B/A1 Ratio"]
+  lab.lpa:
+    label: Lipoprotein(a), molar
+    unit: nmol_L
+    panel: lipids
+    loinc:
+      "43583-4": "Lipoprotein a [Moles/volume] in Serum or Plasma"
+    names: ["Lipoprotein (a)", "Lp(a)", "Lipoprotein(a)", "Lipoprotein a", "Lpa"]
+  lab.lpa_mass:
+    label: Lipoprotein(a), by mass
+    unit: mg_dL
+    panel: lipids
+    loinc:
+      "10835-7": "Lipoprotein a [Mass/volume] in Serum or Plasma"
+    names: ["Lipoprotein (a)", "Lp(a)", "Lipoprotein(a)", "Lipoprotein a", "Lpa"]
+    convert: {mg_L: 0.1}
+  lab.ldl_p:
+    label: LDL particle number
+    unit: nmol_L
+    panel: lipids
+    loinc:
+      "54434-6": "Lipoprotein.beta.subparticle [Moles/volume] in Serum or Plasma"
+    names: ["LDL Particle Number", "LDL-P", "LDL P", "LDL Particles", "LDL Particle Count"]
+  lab.small_ldl_p:
+    label: Small LDL particles
+    unit: nmol_L
+    panel: lipids
+    loinc:
+      "43727-7": "Lipoprotein.beta.subparticle.small [Moles/volume] in Serum or Plasma"
+    names: ["Small LDL-P", "LDL Small", "Small LDL Particle Number", "LDL Small Particles", "LDL Particle Number Small"]
+  lab.medium_ldl_p:
+    label: Medium LDL particles
+    unit: nmol_L
+    panel: lipids
+    loinc:
+      "96735-6": "Lipoprotein.beta.subparticle.medium [Moles/volume] in Serum"
+    names: ["LDL Medium", "Medium LDL-P", "LDL Medium Particles", "LDL Particle Number Medium"]
+  lab.ldl_size:
+    label: LDL particle size
+    unit: nm
+    panel: lipids
+    loinc:
+      "17782-4": "Lipoprotein.beta.subparticle [Entitic length] in Serum or Plasma"
+    names: ["LDL Size", "LDL Peak Size", "LDL Particle Size", "LDL-P Size"]
+  # --- metabolic panel ---
+  lab.glucose:
+    label: Glucose
+    unit: mg_dL
+    panel: metabolic
+    loinc:
+      "2345-7": "Glucose [Mass/volume] in Serum or Plasma"
+      "2339-0": "Glucose [Mass/volume] in Blood"
+      "1558-6": "Fasting glucose [Mass/volume] in Serum or Plasma"
+      "14749-6": "Glucose [Moles/volume] in Serum or Plasma"
+      "15074-8": "Glucose [Moles/volume] in Blood"
+      "14771-0": "Fasting glucose [Moles/volume] in Serum or Plasma"
+      "41653-7": "Glucose [Mass/volume] in Capillary blood by Glucometer"
+    names: ["Glucose", "Glucose, Serum", "Glucose, Fasting", "Fasting Glucose", "Blood Glucose", "Glucose, Plasma", "GLU"]
+    convert: {mmol_L: 18.016}
+  lab.bun:
+    label: Blood urea nitrogen
+    unit: mg_dL
+    panel: kidney
+    loinc:
+      "3094-0": "Urea nitrogen [Mass/volume] in Serum or Plasma"
+      "6299-2": "Urea nitrogen [Mass/volume] in Blood"
+      "22664-7": "Urea [Moles/volume] in Serum or Plasma"
+    names: ["BUN", "Urea Nitrogen (BUN)", "Blood Urea Nitrogen", "Urea Nitrogen", "Urea"]
+    convert: {mmol_L: 2.801}
+  lab.creatinine:
+    label: Creatinine
+    unit: mg_dL
+    panel: kidney
+    loinc:
+      "2160-0": "Creatinine [Mass/volume] in Serum or Plasma"
+      "38483-4": "Creatinine [Mass/volume] in Blood"
+      "14682-9": "Creatinine [Moles/volume] in Serum or Plasma"
+      "77140-2": "Creatinine [Moles/volume] in Serum, Plasma or Blood"
+    names: ["Creatinine", "Creatinine, Serum", "Creat", "CREA", "Serum Creatinine"]
+    convert: {umol_L: 0.01131}
+  lab.egfr:
+    label: eGFR (creatinine)
+    unit: mL_min_1_73m2
+    panel: kidney
+    loinc:
+      "98979-8": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M"
+      "62238-1": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M"
+      "33914-3": "Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M"
+      "48642-3": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M among non black population"
+      "48643-1": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M among black population"
+      "77147-7": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M"
+      "88293-6": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M among black population"
+      "88294-4": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M among non black population"
+      "69405-9": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M"
+      "50044-7": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M among female population"
+      "70969-1": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M among male population"
+    names: ["eGFR", "eGFR If NonAfricn Am", "eGFR If Africn Am", "Estimated GFR", "eGFR Non-Afr. American", "Glomerular Filtration Rate", "EGFR (CKD-EPI 2021)"]
+  lab.egfr_cystatin_c:
+    label: eGFR (cystatin C)
+    unit: mL_min_1_73m2
+    panel: kidney
+    loinc:
+      "50210-4": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula/1.73 sq M"
+      "98980-6": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI 2021)/1.73 sq M"
+      "94677-2": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI)/1.73 sq M"
+    names: ["eGFR Cystatin C", "Cystatin C-based eGFR", "eGFR (Cystatin C)", "eGFR Creatinine-Cystatin C", "eGFRcr-cys"]
+  lab.bun_creatinine_ratio:
+    label: BUN to creatinine ratio
+    unit: ratio
+    panel: kidney
+    loinc:
+      "3097-3": "Urea nitrogen/Creatinine [Mass Ratio] in Serum or Plasma"
+      "44734-2": "Urea nitrogen/Creatinine [Mass Ratio] in Blood"
+    names: ["BUN/Creatinine Ratio", "Bun/Creat Ratio", "BUN/Creat", "Urea Nitrogen/Creatinine Ratio"]
+  lab.sodium:
+    label: Sodium
+    unit: mmol_L
+    panel: metabolic
+    loinc:
+      "2951-2": "Sodium [Moles/volume] in Serum or Plasma"
+      "2947-0": "Sodium [Moles/volume] in Blood"
+    names: ["Sodium", "Na", "Sodium, Serum"]
+    convert: {mEq_L: 1}
+  lab.potassium:
+    label: Potassium
+    unit: mmol_L
+    panel: metabolic
+    loinc:
+      "2823-3": "Potassium [Moles/volume] in Serum or Plasma"
+      "6298-4": "Potassium [Moles/volume] in Blood"
+    names: ["Potassium", "K", "Potassium, Serum"]
+    convert: {mEq_L: 1}
+  lab.chloride:
+    label: Chloride
+    unit: mmol_L
+    panel: metabolic
+    loinc:
+      "2075-0": "Chloride [Moles/volume] in Serum or Plasma"
+      "2069-3": "Chloride [Moles/volume] in Blood"
+    names: ["Chloride", "Cl", "Chloride, Serum"]
+    convert: {mEq_L: 1}
+  lab.co2:
+    label: Carbon dioxide (bicarbonate)
+    unit: mmol_L
+    panel: metabolic
+    loinc:
+      "2028-9": "Carbon dioxide, total [Moles/volume] in Serum or Plasma"
+      "1963-8": "Bicarbonate [Moles/volume] in Serum or Plasma"
+      "20565-8": "Carbon dioxide, total [Moles/volume] in Blood"
+    names: ["Carbon Dioxide, Total", "CO2", "Carbon Dioxide", "Bicarbonate", "HCO3", "Total CO2"]
+    convert: {mEq_L: 1}
+  lab.anion_gap:
+    label: Anion gap
+    unit: mmol_L
+    panel: metabolic
+    loinc:
+      "33037-3": "Anion gap in Serum or Plasma by calculation"
+      "10466-1": "Anion gap in Serum or Plasma by Calculated.3Ions"
+      "1863-0": "Anion gap in Serum or Plasma by Calculated.4Ions"
+      "41276-7": "Anion gap in Blood by calculation"
+    names: ["Anion Gap", "AGAP", "Anion Gap (Calc)"]
+    convert: {mEq_L: 1}
+  lab.calcium:
+    label: Calcium
+    unit: mg_dL
+    panel: metabolic
+    loinc:
+      "17861-6": "Calcium [Mass/volume] in Serum or Plasma"
+      "2000-8": "Calcium [Moles/volume] in Serum or Plasma"
+      "49765-1": "Calcium [Mass/volume] in Blood"
+    names: ["Calcium", "Ca", "Calcium, Serum", "Calcium, Total"]
+    convert: {mmol_L: 4.008, mEq_L: 2.004}
+  lab.calcium_ionized:
+    label: Ionized calcium
+    unit: mg_dL
+    panel: metabolic
+    loinc:
+      "17863-2": "Calcium.ionized [Mass/volume] in Serum or Plasma"
+      "1995-0": "Calcium.ionized [Moles/volume] in Serum or Plasma"
+      "1994-3": "Calcium.ionized [Moles/volume] in Blood"
+      "38230-9": "Calcium.ionized [Mass/volume] in Blood"
+    names: ["Calcium, Ionized", "Ionized Calcium", "iCa", "Calcium Ionized, Serum"]
+    convert: {mmol_L: 4.008}
+  lab.protein_total:
+    label: Total protein
+    unit: g_dL
+    panel: metabolic
+    loinc:
+      "2885-2": "Protein [Mass/volume] in Serum or Plasma"
+    names: ["Protein, Total", "Total Protein", "TP", "Protein, Total, Serum", "Protein"]
+    convert: {g_L: 0.1}
+  lab.albumin:
+    label: Albumin
+    unit: g_dL
+    panel: metabolic
+    loinc:
+      "1751-7": "Albumin [Mass/volume] in Serum or Plasma"
+      "61151-7": "Albumin [Mass/volume] in Serum or Plasma by Bromocresol green (BCG) dye binding method"
+      "61152-5": "Albumin [Mass/volume] in Serum or Plasma by Bromocresol purple (BCP) dye binding method"
+    names: ["Albumin", "Albumin, Serum", "ALB"]
+    convert: {g_L: 0.1}
+  lab.globulin:
+    label: Globulin
+    unit: g_dL
+    panel: metabolic
+    loinc:
+      "10834-0": "Globulin [Mass/volume] in Serum by calculation"
+      "2336-6": "Globulin [Mass/volume] in Serum"
+      "13536-8": "Globulin [Mass/volume] in Plasma"
+    names: ["Globulin", "Globulin, Total", "Globulin (Calc)", "GLOB"]
+    convert: {g_L: 0.1}
+  lab.ag_ratio:
+    label: Albumin to globulin ratio
+    unit: ratio
+    panel: metabolic
+    loinc:
+      "1759-0": "Albumin/Globulin [Mass Ratio] in Serum or Plasma"
+    names: ["Albumin/Globulin Ratio", "A/G Ratio", "Albumin/Globulin", "A:G Ratio"]
+  lab.magnesium:
+    label: Magnesium
+    unit: mg_dL
+    panel: metabolic
+    loinc:
+      "19123-9": "Magnesium [Mass/volume] in Serum or Plasma"
+      "2601-3": "Magnesium [Moles/volume] in Serum or Plasma"
+    names: ["Magnesium", "Mg", "Magnesium, Serum"]
+    convert: {mmol_L: 2.431, mEq_L: 1.215}
+  lab.magnesium_rbc:
+    label: Magnesium, red blood cells
+    unit: mg_dL
+    panel: metabolic
+    loinc:
+      "26746-8": "Magnesium [Mass/volume] in Red Blood Cells"
+      "2597-3": "Magnesium [Moles/volume] in Red Blood Cells"
+    names: ["Magnesium, RBC", "RBC Magnesium", "Magnesium RBC", "Mg, RBC"]
+    convert: {mmol_L: 2.431}
+  lab.phosphorus:
+    label: Phosphorus
+    unit: mg_dL
+    panel: metabolic
+    loinc:
+      "2777-1": "Phosphate [Mass/volume] in Serum or Plasma"
+      "14879-1": "Phosphate [Moles/volume] in Serum or Plasma"
+    names: ["Phosphorus", "Phosphate", "Phosphorus, Inorganic", "PHOS"]
+    convert: {mmol_L: 3.097}
+  lab.uric_acid:
+    label: Uric acid
+    unit: mg_dL
+    panel: metabolic
+    loinc:
+      "3084-1": "Urate [Mass/volume] in Serum or Plasma"
+      "14933-6": "Urate [Moles/volume] in Serum or Plasma"
+    names: ["Uric Acid", "Urate", "Uric Acid, Serum", "URIC"]
+    convert: {umol_L: 0.01681, mmol_L: 16.81}
+  lab.cystatin_c:
+    label: Cystatin C
+    unit: mg_L
+    panel: kidney
+    loinc:
+      "33863-2": "Cystatin C [Mass/volume] in Serum or Plasma"
+    names: ["Cystatin C", "Cystatin-C", "Cystatin C, Serum"]
+  # --- liver and other enzymes ---
+  lab.bilirubin_total:
+    label: Total bilirubin
+    unit: mg_dL
+    panel: liver
+    loinc:
+      "1975-2": "Bilirubin.total [Mass/volume] in Serum or Plasma"
+      "14631-6": "Bilirubin.total [Moles/volume] in Serum or Plasma"
+    names: ["Bilirubin, Total", "Total Bilirubin", "T. Bili", "TBIL", "Bilirubin"]
+    convert: {umol_L: 0.05847}
+  lab.bilirubin_direct:
+    label: Direct bilirubin
+    unit: mg_dL
+    panel: liver
+    loinc:
+      "1968-7": "Bilirubin.direct [Mass/volume] in Serum or Plasma"
+      "14629-0": "Bilirubin.direct [Moles/volume] in Serum or Plasma"
+      "15152-2": "Bilirubin.conjugated [Mass/volume] in Serum or Plasma"
+      "29760-6": "Bilirubin.conjugated [Moles/volume] in Serum or Plasma"
+    names: ["Bilirubin, Direct", "Direct Bilirubin", "D. Bili", "Conjugated Bilirubin", "DBIL"]
+    convert: {umol_L: 0.05847}
+  lab.bilirubin_indirect:
+    label: Indirect bilirubin
+    unit: mg_dL
+    panel: liver
+    loinc:
+      "1971-1": "Bilirubin.indirect [Mass/volume] in Serum or Plasma"
+      "14630-8": "Bilirubin.indirect [Moles/volume] in Serum or Plasma"
+    names: ["Bilirubin, Indirect", "Indirect Bilirubin", "Unconjugated Bilirubin", "I. Bili"]
+    convert: {umol_L: 0.05847}
+  lab.alp:
+    label: Alkaline phosphatase
+    unit: U_L
+    panel: liver
+    loinc:
+      "6768-6": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma"
+      "77141-0": "Alkaline phosphatase [Enzymatic activity/volume] in Serum, Plasma or Blood"
+    names: ["Alkaline Phosphatase", "ALP", "Alk Phos", "Alkaline Phosphatase, S"]
+    convert: {IU_L: 1, ukat_L: 60}
+  lab.ast:
+    label: AST
+    unit: U_L
+    panel: liver
+    loinc:
+      "1920-8": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+      "30239-8": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma by With P-5'-P"
+      "88112-8": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma by No addition of P-5'-P"
+    names: ["AST", "AST (SGOT)", "SGOT", "Aspartate Aminotransferase", "AST/SGOT"]
+    convert: {IU_L: 1, ukat_L: 60}
+  lab.alt:
+    label: ALT
+    unit: U_L
+    panel: liver
+    loinc:
+      "1742-6": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+      "1743-4": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma by With P-5'-P"
+      "1744-2": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma by No addition of P-5'-P"
+      "77144-4": "Alanine aminotransferase [Enzymatic activity/volume] in Serum, Plasma or Blood"
+    names: ["ALT", "ALT (SGPT)", "SGPT", "Alanine Aminotransferase", "ALT/SGPT"]
+    convert: {IU_L: 1, ukat_L: 60}
+  lab.ggt:
+    label: GGT
+    unit: U_L
+    panel: liver
+    loinc:
+      "2324-2": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma"
+    names: ["GGT", "Gamma-Glutamyl Transferase", "Gamma GT", "GGTP", "Gamma-Glutamyltransferase"]
+    convert: {IU_L: 1, ukat_L: 60}
+  lab.ldh:
+    label: LDH
+    unit: U_L
+    panel: other
+    loinc:
+      "2532-0": "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma"
+      "14804-9": "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma by Lactate to pyruvate reaction"
+      "14805-6": "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma by Pyruvate to lactate reaction"
+    names: ["LDH", "LD", "Lactate Dehydrogenase", "Lactic Dehydrogenase", "LDH, Total"]
+    convert: {IU_L: 1, ukat_L: 60}
+  lab.ck:
+    label: Creatine kinase
+    unit: U_L
+    panel: other
+    loinc:
+      "2157-6": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma"
+    names: ["Creatine Kinase", "CK", "CK, Total", "CPK", "Creatine Kinase, Total"]
+    convert: {IU_L: 1, ukat_L: 60}
+  lab.amylase:
+    label: Amylase
+    unit: U_L
+    panel: other
+    loinc:
+      "1798-8": "Amylase [Enzymatic activity/volume] in Serum or Plasma"
+    names: ["Amylase", "Amylase, Serum", "Amylase, Total"]
+    convert: {IU_L: 1, ukat_L: 60}
+  lab.lipase:
+    label: Lipase
+    unit: U_L
+    panel: other
+    loinc:
+      "3040-3": "Lipase [Enzymatic activity/volume] in Serum or Plasma"
+    names: ["Lipase", "Lipase, Serum", "Serum Lipase"]
+    convert: {IU_L: 1, ukat_L: 60}
+  # --- complete blood count ---
+  lab.wbc:
+    label: White blood cells
+    unit: x10e3_uL
+    panel: blood_count
+    loinc:
+      "6690-2": "Leukocytes [#/volume] in Blood by Automated count"
+      "26464-8": "Leukocytes [#/volume] in Blood"
+      "804-5": "Leukocytes [#/volume] in Blood by Manual count"
+    names: ["WBC", "White Blood Cell Count", "White Blood Cells", "Leukocytes", "WBC Count", "White cell count"]
+    convert: {x10e9_L: 1, cells_uL: 0.001}
+  lab.rbc:
+    label: Red blood cells
+    unit: x10e6_uL
+    panel: blood_count
+    loinc:
+      "789-8": "Erythrocytes [#/volume] in Blood by Automated count"
+      "26453-1": "Erythrocytes [#/volume] in Blood"
+    names: ["RBC", "Red Blood Cell Count", "Red Blood Cells", "Erythrocytes", "RBC Count"]
+    convert: {x10e12_L: 1}
+  lab.hemoglobin:
+    label: Hemoglobin
+    unit: g_dL
+    panel: blood_count
+    loinc:
+      "718-7": "Hemoglobin [Mass/volume] in Blood"
+      "20509-6": "Hemoglobin [Mass/volume] in Blood by calculation"
+      "59260-0": "Hemoglobin [Moles/volume] in Blood"
+    names: ["Hemoglobin", "Hgb", "Hb", "Haemoglobin", "HGB"]
+    convert: {g_L: 0.1, mmol_L: 1.611}
+  lab.hematocrit:
+    label: Hematocrit
+    unit: pct
+    panel: blood_count
+    loinc:
+      "4544-3": "Hematocrit [Volume Fraction] of Blood by Automated count"
+      "20570-8": "Hematocrit [Volume Fraction] of Blood by calculation"
+      "71833-8": "Hematocrit [Pure volume fraction] of Blood by Automated count"
+    names: ["Hematocrit", "Hct", "Haematocrit", "HCT", "Packed Cell Volume"]
+    convert: {L_L: 100}
+  lab.mcv:
+    label: MCV
+    unit: fL
+    panel: blood_count
+    loinc:
+      "787-2": "MCV [Entitic mean volume] in Red Blood Cells by Automated count"
+      "30428-7": "MCV [Entitic mean volume] in Red Blood Cells"
+    names: ["MCV", "Mean Corpuscular Volume", "Mean Cell Volume"]
+  lab.mch:
+    label: MCH
+    unit: pg
+    panel: blood_count
+    loinc:
+      "785-6": "MCH [Entitic mass] by Automated count"
+      "28539-5": "MCH [Entitic mass]"
+    names: ["MCH", "Mean Corpuscular Hemoglobin", "Mean Cell Hemoglobin"]
+  lab.mchc:
+    label: MCHC
+    unit: g_dL
+    panel: blood_count
+    loinc:
+      "786-4": "MCHC [Entitic Mass/volume] in Red Blood Cells by Automated count"
+      "28540-3": "MCHC [Entitic Mass/volume] in Red Blood Cells"
+    names: ["MCHC", "Mean Corpuscular Hemoglobin Concentration", "Mean Cell Hemoglobin Concentration"]
+    convert: {g_L: 0.1}
+  lab.rdw:
+    label: RDW
+    unit: pct
+    panel: blood_count
+    loinc:
+      "788-0": "Erythrocyte [DistWidth] in Blood by Automated count"
+      "30385-9": "Erythrocyte [DistWidth] in Blood"
+    names: ["RDW", "Red Cell Distribution Width", "RDW-CV", "Red Cell Dist Width"]
+  lab.platelets:
+    label: Platelets
+    unit: x10e3_uL
+    panel: blood_count
+    loinc:
+      "777-3": "Platelets [#/volume] in Blood by Automated count"
+      "26515-7": "Platelets [#/volume] in Blood"
+    names: ["Platelets", "Platelet Count", "PLT", "Platelet"]
+    convert: {x10e9_L: 1, cells_uL: 0.001}
+  lab.mpv:
+    label: Mean platelet volume
+    unit: fL
+    panel: blood_count
+    loinc:
+      "32623-1": "Platelet [Entitic mean volume] in Blood by Automated count"
+      "28542-9": "Platelet [Entitic mean volume] in Blood"
+    names: ["MPV", "Mean Platelet Volume", "Mean Platelet Vol"]
+  lab.neutrophils_abs:
+    label: Neutrophils (count)
+    unit: x10e3_uL
+    panel: blood_count
+    loinc:
+      "751-8": "Neutrophils [#/volume] in Blood by Automated count"
+      "26499-4": "Neutrophils [#/volume] in Blood"
+      "753-4": "Neutrophils [#/volume] in Blood by Manual count"
+    names: ["Neutrophils (Absolute)", "Absolute Neutrophils", "ANC", "Neutrophils, Absolute", "Neut #"]
+    convert: {x10e9_L: 1, cells_uL: 0.001}
+  lab.neutrophils_pct:
+    label: Neutrophils (percent)
+    unit: pct
+    panel: blood_count
+    loinc:
+      "770-8": "Neutrophils/Leukocytes in Blood by Automated count"
+      "26511-6": "Neutrophils/Leukocytes in Blood"
+      "23761-0": "Neutrophils/Leukocytes in Blood by Manual count"
+    names: ["Neutrophils", "Neutrophils %", "Neut %", "Segmented Neutrophils"]
+  lab.lymphocytes_abs:
+    label: Lymphocytes (count)
+    unit: x10e3_uL
+    panel: blood_count
+    loinc:
+      "731-0": "Lymphocytes [#/volume] in Blood by Automated count"
+      "26474-7": "Lymphocytes [#/volume] in Blood"
+      "732-8": "Lymphocytes [#/volume] in Blood by Manual count"
+    names: ["Lymphs (Absolute)", "Absolute Lymphocytes", "Lymphocytes, Absolute", "Lymph #", "ALC"]
+    convert: {x10e9_L: 1, cells_uL: 0.001}
+  lab.lymphocytes_pct:
+    label: Lymphocytes (percent)
+    unit: pct
+    panel: blood_count
+    loinc:
+      "736-9": "Lymphocytes/Leukocytes in Blood by Automated count"
+      "26478-8": "Lymphocytes/Leukocytes in Blood"
+      "737-7": "Lymphocytes/Leukocytes in Blood by Manual count"
+    names: ["Lymphs", "Lymphocytes", "Lymphocytes %", "Lymph %"]
+  lab.monocytes_abs:
+    label: Monocytes (count)
+    unit: x10e3_uL
+    panel: blood_count
+    loinc:
+      "742-7": "Monocytes [#/volume] in Blood by Automated count"
+      "26484-6": "Monocytes [#/volume] in Blood"
+      "743-5": "Monocytes [#/volume] in Blood by Manual count"
+    names: ["Monocytes(Absolute)", "Absolute Monocytes", "Monocytes, Absolute", "Mono #"]
+    convert: {x10e9_L: 1, cells_uL: 0.001}
+  lab.monocytes_pct:
+    label: Monocytes (percent)
+    unit: pct
+    panel: blood_count
+    loinc:
+      "5905-5": "Monocytes/Leukocytes in Blood by Automated count"
+      "26485-3": "Monocytes/Leukocytes in Blood"
+      "744-3": "Monocytes/Leukocytes in Blood by Manual count"
+    names: ["Monocytes", "Monocytes %", "Mono %"]
+  lab.eosinophils_abs:
+    label: Eosinophils (count)
+    unit: x10e3_uL
+    panel: blood_count
+    loinc:
+      "711-2": "Eosinophils [#/volume] in Blood by Automated count"
+      "26449-9": "Eosinophils [#/volume] in Blood"
+      "712-0": "Eosinophils [#/volume] in Blood by Manual count"
+    names: ["Eos (Absolute)", "Absolute Eosinophils", "Eosinophils, Absolute", "Eos #"]
+    convert: {x10e9_L: 1, cells_uL: 0.001}
+  lab.eosinophils_pct:
+    label: Eosinophils (percent)
+    unit: pct
+    panel: blood_count
+    loinc:
+      "713-8": "Eosinophils/Leukocytes in Blood by Automated count"
+      "26450-7": "Eosinophils/Leukocytes in Blood"
+      "714-6": "Eosinophils/Leukocytes in Blood by Manual count"
+    names: ["Eos", "Eosinophils", "Eosinophils %", "Eos %"]
+  lab.basophils_abs:
+    label: Basophils (count)
+    unit: x10e3_uL
+    panel: blood_count
+    loinc:
+      "704-7": "Basophils [#/volume] in Blood by Automated count"
+      "26444-0": "Basophils [#/volume] in Blood"
+      "705-4": "Basophils [#/volume] in Blood by Manual count"
+    names: ["Baso (Absolute)", "Absolute Basophils", "Basophils, Absolute", "Baso #"]
+    convert: {x10e9_L: 1, cells_uL: 0.001}
+  lab.basophils_pct:
+    label: Basophils (percent)
+    unit: pct
+    panel: blood_count
+    loinc:
+      "706-2": "Basophils/Leukocytes in Blood by Automated count"
+      "30180-4": "Basophils/Leukocytes in Blood"
+      "707-0": "Basophils/Leukocytes in Blood by Manual count"
+    names: ["Basos", "Basophils", "Basophils %", "Baso %"]
+  lab.immature_granulocytes_abs:
+    label: Immature granulocytes (count)
+    unit: x10e3_uL
+    panel: blood_count
+    loinc:
+      "53115-2": "Immature granulocytes [#/volume] in Blood by Automated count"
+      "51584-1": "Immature granulocytes [#/volume] in Blood"
+    names: ["Immature Grans (Abs)", "Immature Granulocytes, Absolute", "IG #", "Abs Immature Granulocytes"]
+    convert: {x10e9_L: 1, cells_uL: 0.001}
+  lab.immature_granulocytes_pct:
+    label: Immature granulocytes (percent)
+    unit: pct
+    panel: blood_count
+    loinc:
+      "71695-1": "Immature granulocytes/Leukocytes in Blood by Automated count"
+      "38518-7": "Immature granulocytes/Leukocytes in Blood"
+    names: ["Immature Granulocytes", "Immature Grans", "IG %", "Immature Granulocytes %"]
+  # --- diabetes ---
+  lab.hba1c:
+    label: HbA1c
+    unit: pct
+    panel: diabetes
+    loinc:
+      "4548-4": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      "17856-6": "Hemoglobin A1c/Hemoglobin.total in Blood by HPLC"
+      "4549-2": "Hemoglobin A1c/Hemoglobin.total in Blood by Electrophoresis"
+      "17855-8": "Hemoglobin A1c/Hemoglobin.total in Blood by calculation"
+    names: ["Hemoglobin A1c", "HbA1c", "A1c", "Glycohemoglobin", "Glycated Hemoglobin", "Hgb A1c"]
+  lab.eag:
+    label: Estimated average glucose
+    unit: mg_dL
+    panel: diabetes
+    loinc:
+      "27353-2": "Glucose mean value [Mass/volume] in Blood Estimated from glycated hemoglobin"
+      "53553-4": "Glucose mean value [Moles/volume] in Blood Estimated from glycated hemoglobin"
+    names: ["Estimated Average Glucose", "eAG", "Est. Avg Glucose", "Estim. Avg Glu (eAG)"]
+    convert: {mmol_L: 18.016}
+  lab.insulin:
+    label: Insulin
+    unit: uIU_mL
+    panel: diabetes
+    loinc:
+      "20448-7": "Insulin [Units/volume] in Serum or Plasma"
+      "14796-7": "Insulin [Moles/volume] in Serum or Plasma"
+    names: ["Insulin", "Insulin, Fasting", "Fasting Insulin", "Insulin, Serum"]
+    convert: {mIU_L: 1, pmol_L: 0.144}
+  lab.c_peptide:
+    label: C-peptide
+    unit: ng_mL
+    panel: diabetes
+    loinc:
+      "1986-9": "C peptide [Mass/volume] in Serum or Plasma"
+      "14633-2": "C peptide [Moles/volume] in Serum or Plasma"
+    names: ["C-Peptide", "C Peptide", "C-Peptide, Serum", "Connecting Peptide"]
+    convert: {nmol_L: 3.020, pmol_L: 0.003020}
+  lab.fructosamine:
+    label: Fructosamine
+    unit: umol_L
+    panel: diabetes
+    loinc:
+      "15069-8": "Fructosamine [Moles/volume] in Serum or Plasma"
+    names: ["Fructosamine", "Fructosamine, Serum", "Glycated Serum Protein"]
+  # --- thyroid ---
+  lab.tsh:
+    label: TSH
+    unit: mIU_L
+    panel: thyroid
+    loinc:
+      "3016-3": "Thyrotropin [Units/volume] in Serum or Plasma"
+      "11580-8": "Thyrotropin [Units/volume] in Serum or Plasma by Detection limit <= 0.005 mIU/L"
+    names: ["TSH", "Thyroid Stimulating Hormone", "Thyrotropin", "TSH, 3rd Generation", "TSH, High Sensitivity"]
+    convert: {uIU_mL: 1}
+  lab.free_t4:
+    label: Free T4
+    unit: ng_dL
+    panel: thyroid
+    loinc:
+      "3024-7": "Thyroxine (T4) free [Mass/volume] in Serum or Plasma"
+      "14920-3": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma"
+    names: ["Free T4", "T4, Free", "Free Thyroxine", "FT4", "T4, Free (Direct)", "Thyroxine, Free"]
+    convert: {pmol_L: 0.07769}
+  lab.free_t3:
+    label: Free T3
+    unit: pg_mL
+    panel: thyroid
+    loinc:
+      "3051-0": "Triiodothyronine (T3) Free [Mass/volume] in Serum or Plasma"
+      "14928-6": "Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma"
+    names: ["Free T3", "T3, Free", "Triiodothyronine, Free", "FT3", "Triiodothyronine (T3), Free"]
+    convert: {pmol_L: 0.651}
+  lab.t4_total:
+    label: Total T4
+    unit: ug_dL
+    panel: thyroid
+    loinc:
+      "3026-2": "Thyroxine (T4) [Mass/volume] in Serum or Plasma"
+      "14921-1": "Thyroxine (T4) [Moles/volume] in Serum or Plasma"
+    names: ["T4, Total", "Thyroxine (T4)", "Total T4", "T4", "Thyroxine, Total"]
+    convert: {nmol_L: 0.07769}
+  lab.t3_total:
+    label: Total T3
+    unit: ng_dL
+    panel: thyroid
+    loinc:
+      "3053-6": "Triiodothyronine (T3) [Mass/volume] in Serum or Plasma"
+      "14930-2": "Triiodothyronine (T3) [Moles/volume] in Serum or Plasma"
+    names: ["T3, Total", "Triiodothyronine (T3)", "Total T3", "T3", "Triiodothyronine, Total"]
+    convert: {nmol_L: 65.10}
+  lab.reverse_t3:
+    label: Reverse T3
+    unit: ng_dL
+    panel: thyroid
+    loinc:
+      "3052-8": "Triiodothyronine (T3).reverse [Mass/volume] in Serum or Plasma"
+      "14929-4": "Triiodothyronine (T3).reverse [Moles/volume] in Serum or Plasma"
+    names: ["Reverse T3", "T3, Reverse", "rT3", "Reverse T3, Serum"]
+    convert: {nmol_L: 65.10, pg_mL: 0.1}
+  lab.t3_uptake:
+    label: T3 uptake
+    unit: pct
+    panel: thyroid
+    loinc:
+      "3050-2": "Triiodothyronine resin uptake (T3RU) in Serum or Plasma"
+    names: ["T3 Uptake", "T3 Resin Uptake", "T3U"]
+  lab.tpo_ab:
+    label: Thyroid peroxidase antibodies
+    unit: IU_mL
+    panel: thyroid
+    loinc:
+      "8099-4": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma"
+      "56477-3": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma by Immunoassay"
+      "5382-7": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma by Radioimmunoassay (RIA)"
+    names: ["Thyroid Peroxidase (TPO) Ab", "TPO Antibodies", "Anti-TPO", "Thyroid Peroxidase Antibodies", "TPO Ab"]
+    convert: {kIU_L: 1}
+  lab.tg_ab:
+    label: Thyroglobulin antibodies
+    unit: IU_mL
+    panel: thyroid
+    loinc:
+      "8098-6": "Thyroglobulin Ab [Units/volume] in Serum or Plasma"
+      "56536-6": "Thyroglobulin Ab [Units/volume] in Serum or Plasma by Immunoassay"
+      "5380-1": "Thyroglobulin Ab [Units/volume] in Serum by Radioimmunoassay (RIA)"
+    names: ["Thyroglobulin Antibodies", "Thyroglobulin Antibody", "Anti-Thyroglobulin", "TgAb", "Antithyroglobulin Ab"]
+    convert: {kIU_L: 1}
+  # --- iron ---
+  lab.iron:
+    label: Iron
+    unit: ug_dL
+    panel: iron
+    loinc:
+      "2498-4": "Iron [Mass/volume] in Serum or Plasma"
+      "14798-3": "Iron [Moles/volume] in Serum or Plasma"
+    names: ["Iron", "Iron, Total", "Serum Iron", "Fe"]
+    convert: {umol_L: 5.585}
+  lab.tibc:
+    label: Total iron-binding capacity
+    unit: ug_dL
+    panel: iron
+    loinc:
+      "2500-7": "Iron binding capacity [Mass/volume] in Serum or Plasma"
+      "14800-7": "Iron binding capacity [Moles/volume] in Serum or Plasma"
+    names: ["TIBC", "Iron Binding Capacity", "Total Iron Binding Capacity", "Iron Bind.Cap.(TIBC)"]
+    convert: {umol_L: 5.585}
+  lab.uibc:
+    label: Unsaturated iron-binding capacity
+    unit: ug_dL
+    panel: iron
+    loinc:
+      "2501-5": "Iron binding capacity.unsaturated [Mass/volume] in Serum or Plasma"
+      "22753-8": "Iron binding capacity.unsaturated [Moles/volume] in Serum or Plasma"
+    names: ["UIBC", "Unsaturated Iron Binding Capacity", "Iron Binding Capacity, Unsaturated"]
+    convert: {umol_L: 5.585}
+  lab.transferrin_saturation:
+    label: Transferrin saturation
+    unit: pct
+    panel: iron
+    loinc:
+      "2502-3": "Iron saturation [Mass Fraction] in Serum or Plasma"
+      "14801-5": "Iron saturation [Molar fraction] in Serum or Plasma"
+    names: ["Iron Saturation", "% Saturation", "Transferrin Saturation", "TSAT", "Iron % Saturation"]
+  lab.ferritin:
+    label: Ferritin
+    unit: ng_mL
+    panel: iron
+    loinc:
+      "2276-4": "Ferritin [Mass/volume] in Serum or Plasma"
+      "20567-4": "Ferritin [Mass/volume] in Serum or Plasma by Immunoassay"
+      "24373-3": "Ferritin [Mass/volume] in Blood"
+    names: ["Ferritin", "Ferritin, Serum", "FERR"]
+    convert: {ug_L: 1}
+  lab.transferrin:
+    label: Transferrin
+    unit: mg_dL
+    panel: iron
+    loinc:
+      "3034-6": "Transferrin [Mass/volume] in Serum or Plasma"
+    names: ["Transferrin", "Transferrin, Serum", "TRF"]
+    convert: {g_L: 100}
+  # --- vitamins and minerals ---
+  lab.vitamin_b12:
+    label: Vitamin B12
+    unit: pg_mL
+    panel: vitamins
+    loinc:
+      "2132-9": "Cobalamin (Vitamin B12) [Mass/volume] in Serum or Plasma"
+      "14685-2": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma"
+    names: ["Vitamin B12", "B12", "Cobalamin", "Vitamin B-12", "Cyanocobalamin"]
+    convert: {pmol_L: 1.355, ng_L: 1}
+  lab.folate:
+    label: Folate
+    unit: ng_mL
+    panel: vitamins
+    loinc:
+      "2284-8": "Folate [Mass/volume] in Serum or Plasma"
+      "14732-2": "Folate [Moles/volume] in Serum or Plasma"
+    names: ["Folate", "Folic Acid", "Folate, Serum", "Folate (Folic Acid), Serum"]
+    convert: {nmol_L: 0.4414}
+  lab.folate_rbc:
+    label: Folate, red blood cells
+    unit: ng_mL
+    panel: vitamins
+    loinc:
+      "2283-0": "Folate [Mass/volume] in Red Blood Cells"
+      "14731-4": "Folate [Moles/volume] in Red Blood Cells"
+    names: ["RBC Folate", "Folate, RBC", "Folate, Red Blood Cell", "Folic Acid, RBC"]
+    convert: {nmol_L: 0.4414}
+  lab.vitamin_d_25oh:
+    label: Vitamin D (25-hydroxy)
+    unit: ng_mL
+    panel: vitamins
+    loinc:
+      "62292-8": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma"
+      "83070-3": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma by Immunoassay"
+      "68438-1": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma"
+      "83071-1": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma by Immunoassay"
+    names: ["Vitamin D, 25-Hydroxy", "Vitamin D, 25-OH, Total", "25-Hydroxyvitamin D", "25(OH)D", "Vitamin D", "25-OH Vitamin D", "Vitamin D,25-OH,Total,IA"]
+    convert: {nmol_L: 0.4006}
+  lab.vitamin_d3_25oh:
+    label: Vitamin D3 (25-hydroxy)
+    unit: ng_mL
+    panel: vitamins
+    loinc:
+      "1989-3": "25-hydroxyvitamin D3 [Mass/volume] in Serum or Plasma"
+      "14635-7": "25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma"
+    names: ["Vitamin D, 25-OH, D3", "25-Hydroxyvitamin D3", "25-OH Vitamin D3", "Vitamin D3, 25-Hydroxy"]
+    convert: {nmol_L: 0.4006}
+  lab.vitamin_d2_25oh:
+    label: Vitamin D2 (25-hydroxy)
+    unit: ng_mL
+    panel: vitamins
+    loinc:
+      "49054-0": "25-hydroxyvitamin D2 [Mass/volume] in Serum or Plasma"
+      "46269-7": "25-hydroxyvitamin D2 [Moles/volume] in Serum or Plasma"
+    names: ["Vitamin D, 25-OH, D2", "25-Hydroxyvitamin D2", "25-OH Vitamin D2", "Vitamin D2, 25-Hydroxy"]
+    convert: {nmol_L: 0.4161}
+  lab.vitamin_d_125:
+    label: Vitamin D (1,25-dihydroxy)
+    unit: pg_mL
+    panel: vitamins
+    loinc:
+      "1649-3": "Calcitriol [Mass/volume] in Serum or Plasma"
+      "14566-4": "Calcitriol [Moles/volume] in Serum or Plasma"
+    names: ["Vitamin D, 1,25-Dihydroxy", "1,25-Dihydroxyvitamin D", "Calcitriol", "1,25(OH)2D"]
+    convert: {pmol_L: 0.4166}
+  lab.mma:
+    label: Methylmalonic acid
+    unit: nmol_L
+    panel: vitamins
+    loinc:
+      "13964-2": "Methylmalonate [Moles/volume] in Serum or Plasma"
+    names: ["Methylmalonic Acid", "MMA", "Methylmalonic Acid, Serum"]
+    convert: {umol_L: 1000}
+  lab.homocysteine:
+    label: Homocysteine
+    unit: umol_L
+    panel: vitamins
+    loinc:
+      "13965-9": "Homocysteine [Moles/volume] in Serum or Plasma"
+    names: ["Homocysteine", "Homocysteine, Total", "Hcy", "Homocyst(e)ine"]
+  lab.zinc:
+    label: Zinc
+    unit: ug_dL
+    panel: vitamins
+    loinc:
+      "5763-8": "Zinc [Mass/volume] in Serum or Plasma"
+    names: ["Zinc", "Zinc, Plasma", "Zinc, Serum", "Zn"]
+    convert: {umol_L: 6.538}
+  lab.copper:
+    label: Copper
+    unit: ug_dL
+    panel: vitamins
+    loinc:
+      "5631-7": "Copper [Mass/volume] in Serum or Plasma"
+    names: ["Copper", "Copper, Serum", "Copper, Plasma", "Cu"]
+    convert: {umol_L: 6.355}
+  lab.selenium:
+    label: Selenium
+    unit: ug_L
+    panel: vitamins
+    loinc:
+      "5724-0": "Selenium [Mass/volume] in Serum or Plasma"
+      "25521-6": "Selenium [Moles/volume] in Serum or Plasma"
+    names: ["Selenium", "Selenium, Serum", "Selenium, Plasma", "Se"]
+    convert: {umol_L: 78.97}
+  lab.vitamin_a:
+    label: Vitamin A
+    unit: ug_dL
+    panel: vitamins
+    loinc:
+      "2923-1": "Retinol [Mass/volume] in Serum or Plasma"
+      "14905-4": "Retinol [Moles/volume] in Serum or Plasma"
+    names: ["Vitamin A", "Retinol", "Vitamin A (Retinol)", "Vitamin A, Serum"]
+    convert: {umol_L: 28.65}
+  lab.vitamin_e:
+    label: Vitamin E
+    unit: mg_L
+    panel: vitamins
+    loinc:
+      "1823-4": "Alpha tocopherol [Mass/volume] in Serum or Plasma"
+      "14590-4": "Alpha tocopherol [Moles/volume] in Serum or Plasma"
+    names: ["Vitamin E", "Alpha-Tocopherol", "Vitamin E (Alpha Tocopherol)", "Tocopherol, Alpha"]
+    convert: {umol_L: 0.4307}
+  lab.vitamin_b6:
+    label: Vitamin B6
+    unit: ug_L
+    panel: vitamins
+    loinc:
+      "30552-4": "Pyridoxal phosphate [Mass/volume] in Serum or Plasma"
+      "62236-5": "Pyridoxal phosphate [Moles/volume] in Serum or Plasma"
+    names: ["Vitamin B6", "Pyridoxal 5-Phosphate", "PLP", "Vitamin B6 (Pyridoxal Phosphate)"]
+    convert: {ng_mL: 1, nmol_L: 0.2471}
+  lab.vitamin_c:
+    label: Vitamin C
+    unit: mg_dL
+    panel: vitamins
+    loinc:
+      "1903-4": "Ascorbate [Mass/volume] in Serum or Plasma"
+      "14622-5": "Ascorbate [Moles/volume] in Serum or Plasma"
+    names: ["Vitamin C", "Ascorbic Acid", "Ascorbate", "Vitamin C, Plasma"]
+    convert: {umol_L: 0.01761}
+  lab.omega3_index:
+    label: Omega-3 index
+    unit: pct
+    panel: vitamins
+    loinc:
+      "88998-0": "Omega-3 (EPA+DHA) index in Serum or Plasma"
+    names: ["Omega-3 Index", "Omega-3 (EPA+DHA) Index", "EPA+DHA Index"]
+  lab.omega3_total:
+    label: Omega-3 total
+    unit: pct
+    panel: vitamins
+    loinc:
+      "90911-9": "Eicosapentaenoate (C20:5w3)+Docosapentaenate (C22:5w3)+Docosahexaenoate (C22:6w3)/Fatty acids.C14-C22 in Blood"
+    names: ["Omega-3 Total", "OmegaCheck", "Omega-3 Total (EPA+DPA+DHA)", "Omega 3 Total"]
+  lab.omega6_omega3_ratio:
+    label: Omega-6 to omega-3 ratio
+    unit: ratio
+    panel: vitamins
+    loinc:
+      "90910-1": "Omega 6 fatty acids (w6)/Omega 3 fatty acids (w3) [Mass Ratio] in Blood"
+    names: ["Omega-6/Omega-3 Ratio", "Omega 6/Omega 3 Ratio", "Omega-6:Omega-3"]
+  lab.aa_epa_ratio:
+    label: Arachidonic acid to EPA ratio
+    unit: ratio
+    panel: vitamins
+    loinc:
+      "90909-3": "Arachidonate (C20:4w6)/Eicosapentaenoate (C20:5w3) [Mass Ratio] in Blood"
+    names: ["Arachidonic Acid/EPA Ratio", "AA/EPA Ratio", "Arachidonic Acid/EPA"]
+  # --- inflammation and immune ---
+  lab.hs_crp:
+    label: hs-CRP
+    unit: mg_L
+    panel: inflammation
+    loinc:
+      "30522-7": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method"
+      "71426-1": "C reactive protein [Mass/volume] in Blood by High sensitivity method"
+    names: ["hs-CRP", "High-sensitivity CRP", "C-Reactive Protein, Cardiac", "CRP, High Sensitivity", "HS CRP", "Cardio CRP"]
+    convert: {mg_dL: 10}
+  lab.crp:
+    label: C-reactive protein
+    unit: mg_L
+    panel: inflammation
+    loinc:
+      "1988-5": "C reactive protein [Mass/volume] in Serum or Plasma"
+      "105126-7": "C reactive protein [Mass/volume] in Serum, Plasma or Blood"
+    names: ["C-Reactive Protein", "CRP", "C Reactive Protein, Quant", "CRP, Quantitative"]
+    convert: {mg_dL: 10}
+  lab.esr:
+    label: Sedimentation rate
+    unit: mm_h
+    panel: inflammation
+    loinc:
+      "4537-7": "Erythrocyte [Sedimentation Rate] in Blood by Westergren method"
+      "30341-2": "Erythrocyte [Sedimentation Rate] in Blood"
+    names: ["Sed Rate", "ESR", "Erythrocyte Sedimentation Rate", "Sed Rate by Modified Westergren", "Sedimentation Rate-Westergren"]
+  lab.fibrinogen:
+    label: Fibrinogen
+    unit: mg_dL
+    panel: inflammation
+    loinc:
+      "3255-7": "Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay"
+    names: ["Fibrinogen", "Fibrinogen Activity", "Fibrinogen, Clauss"]
+    convert: {g_L: 100}
+  lab.ana:
+    label: Antinuclear antibodies
+    unit: text
+    panel: inflammation
+    loinc:
+      "8061-4": "Nuclear Ab [Presence] in Serum"
+    names: ["ANA Screen", "Antinuclear Antibodies (ANA)", "ANA Screen, IFA", "Antinuclear Antibody", "ANA"]
+  lab.rheumatoid_factor:
+    label: Rheumatoid factor
+    unit: IU_mL
+    panel: inflammation
+    loinc:
+      "11572-5": "Rheumatoid factor [Units/volume] in Serum or Plasma"
+    names: ["Rheumatoid Factor", "RF", "Rheumatoid Arthritis Factor", "RA Factor"]
+    convert: {kIU_L: 1}
+  lab.ccp_ab:
+    label: Cyclic citrullinated peptide antibodies
+    unit: U_mL
+    panel: inflammation
+    loinc:
+      "32218-0": "Cyclic citrullinated peptide Ab [Units/volume] in Serum by Immunoassay"
+      "53027-9": "Cyclic citrullinated peptide Ab [Units/volume] in Serum"
+    names: ["Cyclic Citrullinated Peptide Antibody", "CCP Antibody, IgG", "Anti-CCP", "CCP Ab"]
+  lab.ttg_iga:
+    label: Tissue transglutaminase IgA
+    unit: U_mL
+    panel: other
+    loinc:
+      "31017-7": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    names: ["Tissue Transglutaminase Ab, IgA", "tTG IgA", "t-Transglutaminase (tTG) IgA", "Tissue Transglutaminase IgA"]
+  lab.iga:
+    label: Immunoglobulin A
+    unit: mg_dL
+    panel: other
+    loinc:
+      "2458-8": "IgA [Mass/volume] in Serum or Plasma"
+    names: ["Immunoglobulin A", "IgA", "IgA, Serum", "Immunoglobulin A, Qn, Serum"]
+    convert: {g_L: 100}
+  lab.ige:
+    label: Immunoglobulin E
+    unit: IU_mL
+    panel: other
+    loinc:
+      "19113-0": "IgE [Units/volume] in Serum or Plasma"
+    names: ["Immunoglobulin E", "IgE", "IgE, Total", "Total IgE"]
+    convert: {kIU_L: 1}
+  # --- hormones ---
+  lab.testosterone_total:
+    label: Total testosterone
+    unit: ng_dL
+    panel: hormones
+    loinc:
+      "2986-8": "Testosterone [Mass/volume] in Serum or Plasma"
+      "14913-8": "Testosterone [Moles/volume] in Serum or Plasma"
+      "105121-8": "Testosterone [Mass/volume] in Serum or Plasma by LC/MS/MS"
+      "83115-6": "Testosterone [Moles/volume] in Serum or Plasma by Immunoassay"
+    names: ["Testosterone, Total", "Testosterone", "Total Testosterone", "Testosterone, Total, MS", "Testosterone, Serum"]
+    convert: {nmol_L: 28.84}
+  lab.testosterone_free:
+    label: Free testosterone
+    unit: pg_mL
+    panel: hormones
+    loinc:
+      "2991-8": "Testosterone Free [Mass/volume] in Serum or Plasma"
+      "14914-6": "Testosterone Free [Moles/volume] in Serum or Plasma"
+      "103227-5": "Testosterone Free [Mass/volume] in Serum or Plasma by Calculation"
+      "96559-0": "Testosterone Free [Moles/volume] in Serum or Plasma by calculation"
+      "49042-5": "Testosterone Free [Mass/volume] in Serum or Plasma by Detection limit <= 1.0 ng/dL"
+    names: ["Free Testosterone", "Testosterone, Free", "Free Testosterone (Direct)", "Testosterone, Free (Dialysis)", "Testosterone, Free, Calculated"]
+    convert: {pmol_L: 0.2884, ng_dL: 10}
+  lab.testosterone_bioavailable:
+    label: Bioavailable testosterone
+    unit: ng_dL
+    panel: hormones
+    loinc:
+      "2990-0": "Testosterone.free+weakly bound [Mass/volume] in Serum or Plasma"
+      "41018-3": "Testosterone.free+weakly bound [Moles/volume] in Serum or Plasma"
+    names: ["Testosterone, Bioavailable", "Bioavailable Testosterone", "Testosterone Bioavailable"]
+    convert: {nmol_L: 28.84}
+  lab.shbg:
+    label: Sex hormone-binding globulin
+    unit: nmol_L
+    panel: hormones
+    loinc:
+      "13967-5": "Sex hormone binding globulin [Moles/volume] in Serum or Plasma"
+    names: ["Sex Hormone Binding Globulin", "SHBG", "Sex Horm Binding Glob, Serum"]
+    reproductive: true
+  lab.dhea_s:
+    label: DHEA-S
+    unit: ug_dL
+    panel: hormones
+    loinc:
+      "2191-5": "Dehydroepiandrosterone sulfate (DHEA-S) [Mass/volume] in Serum or Plasma"
+      "14688-6": "Dehydroepiandrosterone sulfate (DHEA-S) [Moles/volume] in Serum or Plasma"
+      "107494-7": "Dehydroepiandrosterone sulfate (DHEA-S) [Mass/volume] in Serum or Plasma by LC/MS/MS"
+    names: ["DHEA-Sulfate", "DHEA-S", "DHEA Sulfate", "Dehydroepiandrosterone Sulfate", "DHEA-SO4"]
+    convert: {umol_L: 36.85}
+  lab.dht:
+    label: Dihydrotestosterone
+    unit: ng_dL
+    panel: hormones
+    loinc:
+      "1848-1": "Androstanolone [Mass/volume] in Serum or Plasma"
+      "15057-3": "Androstanolone [Moles/volume] in Serum or Plasma"
+    names: ["Dihydrotestosterone", "DHT", "Dihydrotestosterone, Serum"]
+    convert: {pg_mL: 0.1, nmol_L: 29.04}
+  lab.cortisol:
+    label: Cortisol
+    unit: ug_dL
+    panel: hormones
+    loinc:
+      "2143-6": "Cortisol [Mass/volume] in Serum or Plasma"
+      "14675-3": "Cortisol [Moles/volume] in Serum or Plasma"
+      "83088-5": "Cortisol [Mass/volume] in Serum or Plasma by Immunoassay"
+      "9813-7": "Cortisol [Mass/volume] in Serum or Plasma --AM peak specimen"
+    names: ["Cortisol", "Cortisol, Total", "Cortisol, AM", "Cortisol, Serum"]
+    convert: {nmol_L: 0.03625}
+  lab.estradiol:
+    label: Estradiol
+    unit: pg_mL
+    panel: hormones
+    reproductive: true
+    loinc:
+      "2243-4": "Estradiol (E2) [Mass/volume] in Serum or Plasma"
+      "14715-7": "Estradiol (E2) [Moles/volume] in Serum or Plasma"
+      "35384-7": "Estradiol (E2) [Mass/volume] in Serum or Plasma by High sensitivity method"
+    names: ["Estradiol", "E2", "Estradiol, Sensitive", "Estradiol, Ultrasensitive, LC/MS", "Oestradiol"]
+    convert: {pmol_L: 0.2724}
+  lab.progesterone:
+    label: Progesterone
+    unit: ng_mL
+    panel: hormones
+    reproductive: true
+    loinc:
+      "2839-9": "Progesterone [Mass/volume] in Serum or Plasma"
+      "14890-8": "Progesterone [Moles/volume] in Serum or Plasma"
+      "83109-9": "Progesterone [Mass/volume] in Serum or Plasma by Immunoassay"
+    names: ["Progesterone", "Progesterone, Serum", "P4"]
+    convert: {nmol_L: 0.3145}
+  lab.fsh:
+    label: FSH
+    unit: mIU_mL
+    panel: hormones
+    reproductive: true
+    loinc:
+      "15067-2": "Follitropin [Units/volume] in Serum or Plasma"
+      "20433-9": "Follitropin [Units/volume] in Serum or Plasma by 2nd IRP"
+      "83098-4": "Follitropin [Units/volume] in Serum or Plasma by Immunoassay"
+    names: ["FSH", "Follicle Stimulating Hormone", "Follitropin", "FSH, Serum"]
+    convert: {IU_L: 1}
+  lab.lh:
+    label: LH
+    unit: mIU_mL
+    panel: hormones
+    reproductive: true
+    loinc:
+      "10501-5": "Lutropin [Units/volume] in Serum or Plasma"
+      "83103-2": "Lutropin [Units/volume] in Serum or Plasma by Immunoassay"
+      "20419-8": "Lutropin [Units/volume] in Serum or Plasma by 1st IRP"
+    names: ["LH", "Luteinizing Hormone", "Lutropin", "LH, Serum"]
+    convert: {IU_L: 1}
+  lab.prolactin:
+    label: Prolactin
+    unit: ng_mL
+    panel: hormones
+    reproductive: true
+    loinc:
+      "2842-3": "Prolactin [Mass/volume] in Serum or Plasma"
+      "20568-2": "Prolactin [Mass/volume] in Serum or Plasma by Immunoassay"
+    names: ["Prolactin", "PRL", "Prolactin, Serum"]
+    convert: {ug_L: 1}
+  lab.amh:
+    label: Anti-Müllerian hormone
+    unit: ng_mL
+    panel: hormones
+    reproductive: true
+    loinc:
+      "38476-8": "Mullerian inhibiting substance [Mass/volume] in Serum or Plasma"
+      "83104-0": "Mullerian inhibiting substance [Mass/volume] in Serum or Plasma by Immunoassay"
+      "48377-6": "Mullerian inhibiting substance [Moles/volume] in Serum or Plasma"
+      "83105-7": "Mullerian inhibiting substance [Moles/volume] in Serum or Plasma by Immunoassay"
+    names: ["Anti-Mullerian Hormone", "AMH", "Mullerian Inhibiting Substance", "AMH, Female"]
+    convert: {pmol_L: 0.1400}
+  lab.hcg:
+    label: hCG (quantitative)
+    unit: mIU_mL
+    panel: hormones
+    reproductive: true
+    loinc:
+      "21198-7": "Choriogonadotropin.beta subunit [Units/volume] in Serum or Plasma"
+      "19080-1": "Choriogonadotropin [Units/volume] in Serum or Plasma"
+      "83086-9": "Choriogonadotropin [Units/volume] in Serum or Plasma by Immunoassay"
+    names: ["hCG, Total, Quantitative", "Beta hCG", "hCG, Beta Subunit, Quant", "Human Chorionic Gonadotropin", "hCG Quant"]
+    convert: {IU_L: 1}
+  lab.hcg_qual:
+    label: Pregnancy test
+    unit: text
+    panel: hormones
+    reproductive: true
+    loinc:
+      "2118-8": "Choriogonadotropin [Presence] in Serum or Plasma"
+      "2106-3": "Choriogonadotropin [Presence] in Urine"
+    names: ["Pregnancy Test", "hCG, Qualitative", "Pregnancy Test, Urine", "hCG Qual", "Urine hCG"]
+  lab.igf1:
+    label: IGF-1
+    unit: ng_mL
+    panel: hormones
+    loinc:
+      "2484-4": "Insulin-like growth factor-I [Mass/volume] in Serum or Plasma"
+      "29775-4": "Insulin-like growth factor-I [Moles/volume] in Serum or Plasma"
+    names: ["IGF-1", "Insulin-like Growth Factor 1", "IGF-I", "Somatomedin C", "IGF-1, LC/MS"]
+    convert: {nmol_L: 7.649}
+  lab.pth:
+    label: Parathyroid hormone
+    unit: pg_mL
+    panel: hormones
+    loinc:
+      "2731-8": "Parathyrin.intact [Mass/volume] in Serum or Plasma"
+      "14866-8": "Parathyrin.intact [Moles/volume] in Serum or Plasma"
+      "90741-0": "Parathyrin.intact [Mass/volume] in Serum or Plasma by Immunoassay"
+    names: ["PTH, Intact", "Parathyroid Hormone", "PTH", "Intact PTH", "PTH, Intact and Calcium"]
+    convert: {pmol_L: 9.425, ng_L: 1}
+  lab.psa_total:
+    label: PSA
+    unit: ng_mL
+    panel: hormones
+    loinc:
+      "2857-1": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+      "35741-8": "Prostate specific Ag [Mass/volume] in Serum or Plasma by Detection limit <= 0.01 ng/mL"
+      "83112-3": "Prostate specific Ag [Mass/volume] in Serum or Plasma by Immunoassay"
+    names: ["PSA, Total", "Prostate Specific Antigen", "PSA", "PSA Total", "Prostate Specific Ag"]
+    convert: {ug_L: 1}
+  lab.psa_free:
+    label: Free PSA
+    unit: ng_mL
+    panel: hormones
+    loinc:
+      "10886-0": "Prostate Specific Ag Free [Mass/volume] in Serum or Plasma"
+    names: ["PSA, Free", "Free PSA", "PSA Free", "Prostate Specific Ag, Free"]
+    convert: {ug_L: 1}
+  lab.psa_free_pct:
+    label: Free PSA (percent)
+    unit: pct
+    panel: hormones
+    loinc:
+      "12841-3": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma"
+    names: ["PSA, % Free", "% Free PSA", "PSA % Free", "Percent Free PSA"]
+  # --- heart ---
+  lab.nt_probnp:
+    label: NT-proBNP
+    unit: pg_mL
+    panel: heart
+    loinc:
+      "33762-6": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+      "71425-3": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood by Immunoassay"
+    names: ["NT-proBNP", "NT-proB-type Natriuretic Peptide", "N-terminal pro-BNP", "proBNP, N-Terminal"]
+    convert: {ng_L: 1, pmol_L: 8.457}
+  lab.bnp:
+    label: BNP
+    unit: pg_mL
+    panel: heart
+    loinc:
+      "30934-4": "Natriuretic peptide B [Mass/volume] in Serum or Plasma"
+      "42637-9": "Natriuretic peptide B [Mass/volume] in Blood"
+    names: ["BNP", "B-type Natriuretic Peptide", "Brain Natriuretic Peptide", "Natriuretic Peptide B"]
+    convert: {ng_L: 1, pmol_L: 3.464}
+  lab.troponin_i_hs:
+    label: Troponin I (high sensitivity)
+    unit: ng_L
+    panel: heart
+    loinc:
+      "89579-7": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method"
+    names: ["Troponin I, High Sensitivity", "hs-Troponin I", "hs-cTnI", "High Sensitivity Troponin I", "Troponin I (hs)"]
+    convert: {pg_mL: 1, ng_mL: 1000}
+  lab.troponin_t_hs:
+    label: Troponin T (high sensitivity)
+    unit: ng_L
+    panel: heart
+    loinc:
+      "67151-1": "Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method"
+    names: ["Troponin T, High Sensitivity", "hs-Troponin T", "hs-cTnT", "High Sensitivity Troponin T", "Troponin T (hs)"]
+    convert: {pg_mL: 1, ng_mL: 1000}
+  # --- metabolic hormones ---
+  lab.leptin:
+    label: Leptin
+    unit: ng_mL
+    panel: metabolic
+    loinc:
+      "21365-2": "Leptin [Mass/volume] in Serum or Plasma"
+    names: ["Leptin", "Leptin, Serum", "Leptin, Plasma"]
+    convert: {ug_L: 1}
+  lab.adiponectin:
+    label: Adiponectin
+    unit: ug_mL
+    panel: metabolic
+    loinc:
+      "47828-9": "Adiponectin [Mass/volume] in Serum or Plasma"
+    names: ["Adiponectin", "Adiponectin, Serum", "Adiponectin, Total"]
+    convert: {mg_L: 1}
+  # --- coagulation ---
+  lab.pt:
+    label: Prothrombin time
+    unit: s
+    panel: other
+    loinc:
+      "5902-2": "Prothrombin time (PT)"
+      "5964-2": "Prothrombin time (PT) in Blood by Coagulation assay"
+    names: ["Prothrombin Time", "PT", "Protime", "Pro Time"]
+  lab.inr:
+    label: INR
+    unit: ratio
+    panel: other
+    loinc:
+      "6301-6": "INR in Platelet poor plasma by Coagulation assay"
+      "34714-6": "INR in Blood by Coagulation assay"
+    names: ["INR", "International Normalized Ratio", "PT INR"]
+  lab.aptt:
+    label: Partial thromboplastin time
+    unit: s
+    panel: other
+    loinc:
+      "14979-9": "aPTT in Platelet poor plasma by Coagulation assay"
+      "3173-2": "aPTT in Blood by Coagulation assay"
+    names: ["aPTT", "PTT", "Activated Partial Thromboplastin Time", "Partial Thromboplastin Time"]
+  # --- urine ---
+  lab.urine_specific_gravity:
+    label: Urine specific gravity
+    unit: sg
+    panel: urine
+    loinc:
+      "5811-5": "Specific gravity of Urine by Test strip"
+      "2965-2": "Specific gravity of Urine"
+    names: ["Specific Gravity", "Specific Gravity, Urine", "Sp Gr", "SG"]
+  lab.urine_ph:
+    label: Urine pH
+    unit: pH
+    panel: urine
+    loinc:
+      "5803-2": "pH of Urine by Test strip"
+      "2756-5": "pH of Urine"
+    names: ["pH", "pH, Urine", "Urine pH"]
+  lab.urine_protein:
+    label: Urine protein (dipstick)
+    unit: text
+    panel: urine
+    loinc:
+      "5804-0": "Protein [Mass/volume] in Urine by Test strip"
+      "20454-5": "Protein [Presence] in Urine by Test strip"
+    names: ["Protein", "Protein, Urine", "Urine Protein", "Protein, Qualitative"]
+  lab.urine_glucose:
+    label: Urine glucose (dipstick)
+    unit: text
+    panel: urine
+    loinc:
+      "5792-7": "Glucose [Mass/volume] in Urine by Test strip"
+      "25428-4": "Glucose [Presence] in Urine by Test strip"
+    names: ["Glucose", "Glucose, Urine", "Urine Glucose", "Glucose, Qualitative"]
+  lab.urine_ketones:
+    label: Urine ketones (dipstick)
+    unit: text
+    panel: urine
+    loinc:
+      "5797-6": "Ketones [Mass/volume] in Urine by Test strip"
+      "2514-8": "Ketones [Presence] in Urine by Test strip"
+    names: ["Ketones", "Ketones, Urine", "Urine Ketones", "Ketone"]
+  lab.urine_blood:
+    label: Urine blood (dipstick)
+    unit: text
+    panel: urine
+    loinc:
+      "5794-3": "Hemoglobin [Presence] in Urine by Test strip"
+      "105906-2": "Blood [Presence] in Urine"
+    names: ["Occult Blood", "Blood", "Blood, Urine", "Hemoglobin, Urine", "Urine Blood"]
+  lab.urine_leukocyte_esterase:
+    label: Urine leukocyte esterase
+    unit: text
+    panel: urine
+    loinc:
+      "5799-2": "Leukocyte esterase [Presence] in Urine by Test strip"
+    names: ["Leukocyte Esterase", "Leukocytes", "Leukocyte Esterase, Urine", "WBC Esterase"]
+  lab.urine_nitrite:
+    label: Urine nitrite
+    unit: text
+    panel: urine
+    loinc:
+      "5802-4": "Nitrite [Presence] in Urine by Test strip"
+    names: ["Nitrite", "Nitrite, Urine", "Urine Nitrite"]
+  lab.urine_bilirubin:
+    label: Urine bilirubin
+    unit: text
+    panel: urine
+    loinc:
+      "5770-3": "Bilirubin.total [Presence] in Urine by Test strip"
+    names: ["Bilirubin", "Bilirubin, Urine", "Urine Bilirubin"]
+  lab.urine_urobilinogen:
+    label: Urine urobilinogen
+    unit: text
+    panel: urine
+    loinc:
+      "5818-0": "Urobilinogen [Presence] in Urine by Test strip"
+      "20405-7": "Urobilinogen [Mass/volume] in Urine by Test strip"
+    names: ["Urobilinogen", "Urobilinogen, Urine", "Urine Urobilinogen", "Urobilinogen, Semi-Qn"]
+  lab.urine_color:
+    label: Urine colour
+    unit: text
+    panel: urine
+    loinc:
+      "5778-6": "Color of Urine"
+    names: ["Color", "Color, Urine", "Urine Color"]
+  lab.urine_appearance:
+    label: Urine appearance
+    unit: text
+    panel: urine
+    loinc:
+      "5767-9": "Appearance of Urine"
+    names: ["Appearance", "Appearance, Urine", "Clarity", "Urine Appearance"]
+  lab.urine_wbc:
+    label: Urine white cells (microscopy)
+    unit: text
+    panel: urine
+    loinc:
+      "5821-4": "Leukocytes [#/area] in Urine sediment by Microscopy high power field"
+    names: ["WBC, Urine", "WBC (Urine)", "WBC/HPF", "Urine WBC", "Leukocytes, Urine Sediment"]
+  lab.urine_rbc:
+    label: Urine red cells (microscopy)
+    unit: text
+    panel: urine
+    loinc:
+      "13945-1": "Erythrocytes [#/area] in Urine sediment by Microscopy high power field"
+    names: ["RBC, Urine", "RBC (Urine)", "RBC/HPF", "Urine RBC", "Erythrocytes, Urine Sediment"]
+  lab.urine_albumin:
+    label: Urine albumin
+    unit: mg_L
+    panel: urine
+    loinc:
+      "14957-5": "Microalbumin [Mass/volume] in Urine"
+      "1754-1": "Albumin [Mass/volume] in Urine"
+    names: ["Microalbumin, Urine", "Albumin, Urine", "Urine Albumin", "Microalbumin", "Albumin, Random Urine"]
+    convert: {mg_dL: 10, ug_mL: 1}
+  lab.urine_creatinine:
+    label: Urine creatinine
+    unit: mg_dL
+    panel: urine
+    loinc:
+      "2161-8": "Creatinine [Mass/volume] in Urine"
+      "14683-7": "Creatinine [Moles/volume] in Urine"
+    names: ["Creatinine, Urine", "Urine Creatinine", "Creatinine, Random Urine"]
+    convert: {mmol_L: 11.31, umol_L: 0.01131}
+  lab.urine_acr:
+    label: Urine albumin to creatinine ratio
+    unit: mg_g
+    panel: urine
+    loinc:
+      "9318-7": "Albumin/Creatinine [Mass Ratio] in Urine"
+      "14959-1": "Microalbumin/Creatinine [Mass Ratio] in Urine"
+      "32294-1": "Albumin/Creatinine [Ratio] in Urine"
+      "30000-4": "Microalbumin/Creatinine [Ratio] in Urine"
+      "14958-3": "Microalbumin/Creatinine [Mass Ratio] in 24 hour Urine"
+    names: ["Albumin/Creatinine Ratio", "Microalbumin/Creatinine Ratio", "UACR", "ACR", "Albumin/Creatinine Ratio, Random Urine"]
+    convert: {ug_mg: 1, mg_mmol: 8.840}
+  # --- infection and sexual health ---
+  lab.hiv:
+    label: HIV test
+    unit: text
+    panel: infection
+    reproductive: true
+    loinc:
+      "56888-1": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma by Immunoassay"
+      "105080-6": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma"
+      "31201-7": "HIV 1+2 Ab [Presence] in Serum or Plasma by Immunoassay"
+      "7918-6": "HIV 1+2 Ab [Presence] in Serum"
+      "48345-3": "HIV 1+O+2 Ab [Presence] in Serum or Plasma"
+      "40733-8": "HIV 1+2 IgG Ab [Presence] in Serum or Plasma by Immunoassay"
+    names: ["HIV 1/2 Antigen and Antibodies", "HIV-1/2 Ag/Ab, 4th Gen", "HIV Ag/Ab Screen", "HIV 1/2 Ab", "HIV Screen", "HIV-1/HIV-2 Antibodies"]
+  lab.rpr:
+    label: RPR or VDRL (syphilis screen)
+    unit: text
+    panel: infection
+    reproductive: true
+    loinc:
+      "20507-0": "Reagin Ab [Presence] in Serum by RPR"
+      "5292-8": "Reagin Ab [Presence] in Serum by VDRL"
+    names: ["RPR", "RPR (Monitor) w/Reflex to Titer", "Rapid Plasma Reagin", "RPR Screen", "VDRL", "Syphilis Screen (RPR)"]
+  lab.syphilis_tp_ab:
+    label: Syphilis antibodies (treponemal)
+    unit: text
+    panel: infection
+    reproductive: true
+    loinc:
+      "47236-5": "Treponema pallidum IgG+IgM Ab [Presence] in Serum or Plasma by Immunoassay"
+      "24110-9": "Treponema pallidum Ab [Presence] in Serum by Immunoassay"
+      "22587-0": "Treponema pallidum Ab [Presence] in Serum"
+      "47238-1": "Treponema pallidum IgG Ab [Presence] in Serum by Immunoassay"
+      "8041-6": "Treponema pallidum Ab [Presence] in Serum by Hemagglutination"
+    names: ["T. pallidum Antibodies", "Treponema pallidum Antibody", "Syphilis Antibody", "Syphilis IgG", "TP-PA", "Syphilis Ab Screen"]
+  lab.chlamydia:
+    label: Chlamydia test
+    unit: text
+    panel: infection
+    reproductive: true
+    loinc:
+      "43304-5": "Chlamydia trachomatis rRNA [Presence] in Specimen by NAA with probe detection"
+      "21613-5": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection"
+      "42931-6": "Chlamydia trachomatis rRNA [Presence] in Urine by NAA with probe detection"
+      "6357-8": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection"
+      "53926-2": "Chlamydia trachomatis rRNA [Presence] in Vaginal fluid by NAA with probe detection"
+      "50387-0": "Chlamydia trachomatis rRNA [Presence] in Cervix by NAA with probe detection"
+      "21190-4": "Chlamydia trachomatis DNA [Presence] in Cervix by NAA with probe detection"
+    names: ["Chlamydia trachomatis, NAA", "Chlamydia trachomatis RNA, TMA", "Chlamydia", "C. trachomatis", "Chlamydia trachomatis DNA"]
+  lab.gonorrhea:
+    label: Gonorrhea test
+    unit: text
+    panel: infection
+    reproductive: true
+    loinc:
+      "43305-2": "Neisseria gonorrhoeae rRNA [Presence] in Specimen by NAA with probe detection"
+      "24111-7": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection"
+      "60256-5": "Neisseria gonorrhoeae rRNA [Presence] in Urine by NAA with probe detection"
+      "21416-3": "Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection"
+      "53879-3": "Neisseria gonorrhoeae rRNA [Presence] in Vaginal fluid by NAA with probe detection"
+      "50388-8": "Neisseria gonorrhoeae rRNA [Presence] in Cervix by NAA with probe detection"
+      "96599-6": "Neisseria gonorrhoeae DNA [Presence] in Cervix by NAA with probe detection"
+    names: ["Neisseria gonorrhoeae, NAA", "N. gonorrhoeae RNA, TMA", "Gonorrhea", "N. gonorrhoeae", "Neisseria gonorrhoeae DNA"]
+  lab.hsv1_igg:
+    label: Herpes simplex 1 antibodies (IgG)
+    unit: text
+    panel: infection
+    reproductive: true
+    loinc:
+      "51916-5": "Herpes simplex virus 1 IgG Ab [Presence] in Serum or Plasma by Immunoassay"
+      "17850-9": "Herpes simplex virus 1 IgG Ab [Presence] in Serum"
+    names: ["HSV 1 IgG, Type Specific Ab", "HSV-1 IgG", "Herpes Simplex Virus 1 IgG", "HSV 1 Glycoprotein G Ab, IgG"]
+  lab.hsv2_igg:
+    label: Herpes simplex 2 antibodies (IgG)
+    unit: text
+    panel: infection
+    reproductive: true
+    loinc:
+      "43180-9": "Herpes simplex virus 2 IgG Ab [Presence] in Serum or Plasma by Immunoassay"
+      "17851-7": "Herpes simplex virus 2 IgG Ab [Presence] in Serum"
+    names: ["HSV 2 IgG, Type Specific Ab", "HSV-2 IgG", "Herpes Simplex Virus 2 IgG", "HSV 2 Glycoprotein G Ab, IgG"]
+  lab.hpv_high_risk:
+    label: HPV (high risk)
+    unit: text
+    panel: infection
+    reproductive: true
+    loinc:
+      "30167-1": "Human papilloma virus 16+18+31+33+35+39+45+51+52+56+58+59+68 DNA [Presence] in Cervix by Probe with signal amplification"
+      "59420-0": "Human papilloma virus 16+18+31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Cervix by Probe with signal amplification"
+      "69002-4": "Human papilloma virus E6+E7 mRNA [Presence] in Cervix by NAA with probe detection"
+      "21440-3": "Human papilloma virus 16+18+31+33+35+45+51+52+56 DNA [Presence] in Cervix by Probe"
+    names: ["HPV, High Risk", "HPV mRNA E6/E7", "Human Papillomavirus (HPV), High Risk", "HPV High Risk DNA", "HR HPV"]
+  lab.trichomonas:
+    label: Trichomonas test
+    unit: text
+    panel: infection
+    reproductive: true
+    loinc:
+      "46154-1": "Trichomonas vaginalis rRNA [Presence] in Specimen by NAA with probe detection"
+      "69937-1": "Trichomonas vaginalis DNA [Presence] in Specimen by NAA with probe detection"
+      "70167-2": "Trichomonas vaginalis rRNA [Presence] in Urine by NAA with probe detection"
+      "92685-7": "Trichomonas vaginalis DNA [Presence] in Urine by NAA with probe detection"
+      "70165-6": "Trichomonas vaginalis rRNA [Presence] in Vaginal fluid by NAA with probe detection"
+    names: ["Trichomonas vaginalis, NAA", "Trichomonas vaginalis RNA, TMA", "Trichomonas", "T. vaginalis"]
+  lab.hep_b_sag:
+    label: Hepatitis B surface antigen
+    unit: text
+    panel: infection
+    loinc:
+      "5196-1": "Hepatitis B virus surface Ag [Presence] in Serum or Plasma by Immunoassay"
+      "5195-3": "Hepatitis B virus surface Ag [Presence] in Serum"
+      "75410-1": "Hepatitis B virus surface Ag [Presence] in Serum, Plasma or Blood by Rapid immunoassay"
+    names: ["Hepatitis B Surface Antigen", "HBsAg", "Hep B Surface Ag", "Hepatitis B Surface Ag Screen"]
+  lab.hep_b_sab:
+    label: Hepatitis B surface antibodies
+    unit: text
+    panel: infection
+    loinc:
+      "10900-9": "Hepatitis B virus surface Ab [Presence] in Serum by Immunoassay"
+      "22322-2": "Hepatitis B virus surface Ab [Presence] in Serum"
+    names: ["Hepatitis B Surface Antibody", "HBsAb", "Anti-HBs", "Hep B Surface Ab, Qual"]
+  lab.hep_c_ab:
+    label: Hepatitis C antibodies
+    unit: text
+    panel: infection
+    loinc:
+      "13955-0": "Hepatitis C virus Ab [Presence] in Serum or Plasma by Immunoassay"
+      "16128-1": "Hepatitis C virus Ab [Presence] in Serum"
+      "72376-7": "Hepatitis C virus Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay"
+    names: ["Hepatitis C Antibody", "HCV Ab", "Hep C Virus Ab", "Anti-HCV", "HCV Antibody Screen"]
+  # --- blood type, toxins, genetics ---
+  lab.blood_type:
+    label: Blood type (ABO and Rh)
+    unit: text
+    panel: other
+    loinc:
+      "882-1": "ABO and Rh group [Type] in Blood"
+    names: ["ABO Group and Rh Type", "Blood Type", "ABO/Rh", "ABO and Rh"]
+  lab.abo:
+    label: ABO group
+    unit: text
+    panel: other
+    loinc:
+      "883-9": "ABO group [Type] in Blood"
+    names: ["ABO Group", "ABO", "Blood Group", "ABO Grouping"]
+  lab.rh:
+    label: Rh type
+    unit: text
+    panel: other
+    loinc:
+      "10331-7": "Rh [Type] in Blood"
+    names: ["Rh Type", "Rh(D) Type", "Rh Factor", "Rh"]
+  lab.lead:
+    label: Lead (blood)
+    unit: ug_dL
+    panel: other
+    loinc:
+      "5671-3": "Lead [Mass/volume] in Blood"
+      "77307-7": "Lead [Mass/volume] in Venous blood"
+    names: ["Lead, Blood", "Lead", "Blood Lead", "Lead (Venous)", "Pb"]
+    convert: {umol_L: 20.72}
+  lab.mercury:
+    label: Mercury (blood)
+    unit: ug_L
+    panel: other
+    loinc:
+      "5685-3": "Mercury [Mass/volume] in Blood"
+    names: ["Mercury, Blood", "Mercury", "Blood Mercury", "Hg"]
+    convert: {nmol_L: 0.2006}
+  lab.apoe_genotype:
+    label: APOE genotype
+    unit: text
+    panel: other
+    loinc:
+      "21619-2": "APOE gene mutations found [Identifier] in Blood or Tissue by Targeted gene mutation analysis Nominal"
+    names: ["ApoE Genotype", "APOE Genotyping", "Apolipoprotein E Genotype", "Alzheimer's Genetic Risk (APOE)"]

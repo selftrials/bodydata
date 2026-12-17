@@ -1,0 +1,49 @@
+{
+  "measurement_category": [
+    {"id": "c-weight", "name": "Body weight", "unit": "kg", "metric_type": "body_weight", "is_official": true},
+    {"id": "c-fat", "name": "Body fat", "unit": "%", "metric_type": "body_fat", "is_official": true},
+    {"id": "c-lean", "name": "Lean body mass", "unit": "kg", "metric_type": "lean_body_mass", "is_official": true},
+    {"id": "c-hr", "name": "Heart rate", "unit": "bpm", "metric_type": "heart_rate", "is_official": true},
+    {"id": "c-rhr", "name": "Resting heart rate", "unit": "bpm", "metric_type": "resting_heart_rate", "is_official": true},
+    {"id": "c-sys", "name": "Systolic", "unit": "mmHg", "metric_type": "blood_pressure_systolic", "is_official": true},
+    {"id": "c-dia", "name": "Diastolic", "unit": "mmHg", "metric_type": "blood_pressure_diastolic", "is_official": true},
+    {"id": "c-spo2", "name": "Blood oxygen", "unit": "%", "metric_type": "blood_oxygen", "is_official": true},
+    {"id": "c-waist", "name": "Waist", "unit": "cm", "metric_type": "custom", "is_official": false}
+  ],
+  "measurement": [
+    {"id": "m1", "category": "c-weight", "date": "2026-12-04T07:10:00-05:00", "value": 81.4, "source": "user", "extra_data": {"unit": "kg"}},
+    {"id": "m2", "category": "c-weight", "date": "2026-12-05T07:05:00-05:00", "value": 179.0, "source": "user", "extra_data": {"unit": "lb"}},
+    {"id": "m3", "category": "c-weight", "date": "2026-12-05T06:00:00-05:00", "value": 81.0, "source": "apple", "extra_data": {"unit": "kg"}},
+    {"id": "m4", "category": "c-fat", "date": "2026-12-04T07:10:00-05:00", "value": 18.5, "source": "user", "extra_data": {}},
+    {"id": "m5", "category": "c-lean", "date": "2026-12-04T07:10:00-05:00", "value": 66.3, "source": "user", "extra_data": {"unit": "kg"}},
+    {"id": "m6", "category": "c-hr", "date": "2026-12-06T09:00:00-05:00", "value": 64, "source": "user", "extra_data": {}},
+    {"id": "m7", "category": "c-rhr", "date": "2026-12-06T07:00:00-05:00", "value": 52, "source": "user", "extra_data": {}},
+    {"id": "m8", "category": "c-sys", "date": "2026-12-06T08:00:00-05:00", "value": 118, "source": "user", "extra_data": {}},
+    {"id": "m9", "category": "c-dia", "date": "2026-12-06T08:00:00-05:00", "value": 76, "source": "user", "extra_data": {}},
+    {"id": "m10", "category": "c-spo2", "date": "2026-12-06T08:00:00-05:00", "value": 97, "source": "user", "extra_data": {}},
+    {"id": "m11", "category": "c-waist", "date": "2026-12-06T08:00:00-05:00", "value": 84, "source": "user", "extra_data": {}}
+  ],
+  "workoutsession": [
+    {"id": "s1", "routine": 1, "day": 1, "notes": "", "impression": "3", "datetime_start": "2026-12-04T18:00:00-05:00", "datetime_end": "2026-12-04T19:05:00-05:00"}
+  ],
+  "workoutlog": [
+    {"id": "l1", "date": "2026-12-04T18:10:00-05:00", "session": "s1", "exercise": 73, "repetitions_unit": 1, "repetitions": "5.00", "weight_unit": 1, "weight": "100.00"},
+    {"id": "l2", "date": "2026-12-04T18:15:00-05:00", "session": "s1", "exercise": 73, "repetitions_unit": 1, "repetitions": "5.00", "weight_unit": 1, "weight": "100.00"},
+    {"id": "l3", "date": "2026-12-04T18:40:00-05:00", "session": "s1", "exercise": 84, "repetitions_unit": 1, "repetitions": "8.00", "weight_unit": 2, "weight": "135.00"},
+    {"id": "l4", "date": "2026-12-04T18:50:00-05:00", "session": "s1", "exercise": 91, "repetitions_unit": 3, "repetitions": "60.00", "weight_unit": 3, "weight": null},
+    {"id": "l5", "date": "2026-12-06T10:00:00-05:00", "session": null, "exercise": 73, "repetitions_unit": 1, "repetitions": "10.00", "weight_unit": 1, "weight": "60.00"},
+    {"id": "l6", "date": "2026-12-06T10:20:00-05:00", "session": null, "exercise": 73, "repetitions_unit": 1, "repetitions": "10.00", "weight_unit": 1, "weight": "60.00"}
+  ],
+  "nutritiondiary": [
+    {"id": "n1", "plan": 1, "meal": 1, "ingredient": 101, "weight_unit": null, "datetime": "2026-12-04T08:00:00-05:00", "amount": "80.00"},
+    {"id": "n2", "plan": 1, "meal": 2, "ingredient": 102, "weight_unit": 9, "datetime": "2026-12-04T12:30:00-05:00", "amount": "2.00"},
+    {"id": "n3", "plan": 1, "meal": 3, "ingredient": 101, "weight_unit": null, "datetime": "2026-12-04T23:30:00-05:00", "amount": "20.00"}
+  ],
+  "ingredient": [
+    {"id": 101, "name": "Rolled oats", "energy": 379, "protein": "13.150", "carbohydrates": "67.700", "carbohydrates_sugar": "0.990", "fat": "6.520", "fat_saturated": "1.110", "fiber": "10.100", "sodium": "0.006"},
+    {"id": 102, "name": "Egg, whole", "energy": 143, "protein": "12.560", "carbohydrates": "0.720", "carbohydrates_sugar": "0.370", "fat": "9.510", "fat_saturated": "3.130", "fiber": null, "sodium": "0.142"}
+  ],
+  "ingredientweightunit": [{"id": 9, "ingredient": 102, "unit": 3, "gram": 50, "amount": "1.00"}],
+  "weight_unit": [{"id": 1, "name": "kg"}, {"id": 2, "name": "lb"}, {"id": 3, "name": "Body Weight"}],
+  "repetition_unit": [{"id": 1, "name": "Repetitions", "unit_type": "REPETITIONS"}, {"id": 3, "name": "Seconds", "unit_type": "TIME"}]
+}

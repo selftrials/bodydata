@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://selftrials.com/schema/recording-result.schema.json",
+  "title": "A paired recording's score, or several pooled",
+  "description": "What `selftrials-recording score` writes for each recording and `selftrials-recording pool` writes across them. docs/paired-recording.md gives every rule. Fields are only ever added, never renamed or removed; read `headline` for the figures to show.",
+  "oneOf": [{ "$ref": "#/$defs/result" }, { "$ref": "#/$defs/pool" }],
+  "$defs": {
+    "figures": {
+      "type": "object",
+      "description": "Agreement with the reference over the readings scored.",
+      "properties": {
+        "n": { "type": "integer", "minimum": 0 },
+        "scored": { "type": "integer", "minimum": 0 },
+        "coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "mae": { "type": "number" },
+        "mape_pct": { "type": "number" },
+        "bias": { "type": "number" },
+        "sd": { "type": "number" },
+        "loa": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+        "within_5": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "headline": {
+      "description": "The figures to lead with: at the device clock's lag when the clock's beat-level series set one clearly, otherwise as stamped. A device's own delay is never taken off.",
+      "allOf": [{ "$ref": "#/$defs/figures" }],
+      "required": ["figures", "lag_s", "why"],
+      "properties": {
+        "figures": { "enum": ["clock_lag", "as_stamped"] },
+        "lag_s": { "type": "integer" },
+        "why": { "type": "string", "minLength": 1 }
+      }
+    },
+    "lag": {
+      "type": "object",
+      "description": "The best lag for this one series alone. It takes the device's own delay off too, so it is kept for reading, not as the headline.",
+      "required": ["lag_s", "found"],
+      "properties": { "lag_s": { "type": "integer" }, "found": { "type": "boolean" }, "r": { "type": "number" }, "r_at_zero": { "type": ["number", "null"] }, "bound_s": { "type": "integer" }, "at_bound": { "type": "boolean" }, "why": { "type": "string" } }
+    },
+    "clock": {
+      "type": "object",
+      "required": ["lag_s", "accepted", "probes", "why"],
+      "properties": {
+        "lag_s": { "type": "integer", "description": "0 unless accepted" },
+        "accepted": { "type": "boolean" },
+        "probes": { "type": "array", "items": { "type": "string" }, "description": "The beat-level series whose curves were combined: beat-interval streams and algorithms run on the clock's light." },
+        "peak_lag_s": { "type": "integer" },
+        "r": { "type": "number" },
+        "r_at_zero": { "type": "number" },
+        "r_apart": { "type": "number", "description": "the best fit 20 s or more from the peak" },
+        "bound_s": { "type": "integer" },
+        "floor_s": { "type": "integer" },
+        "why": { "type": "string", "minLength": 1 }
+      }
+    },
+    "by": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": { "kind": { "enum": ["as-sold", "algorithm"] }, "id": { "type": "string" }, "name": { "type": "string" }, "version": { "type": "string" }, "repo": { "type": "string" }, "commit": { "type": "string" } }
+    },
+    "heart_rate": {
+      "type": "object",
+      "required": ["by", "stream", "grain_s"],
+      "allOf": [{ "$ref": "#/$defs/figures" }],
+      "properties": {
+        "by": { "$ref": "#/$defs/by" },
+        "stream": { "type": "string" },
+        "grain_s": { "type": "number" },
+        "status": { "enum": ["ok", "failed"] },
+        "error": { "type": "string" },
+        "lag": { "$ref": "#/$defs/lag" },
+        "readings": { "type": "integer" },
+        "as_stamped": { "$ref": "#/$defs/figures" },
+        "headline": { "$ref": "#/$defs/headline" }
+      },
+      "if": { "properties": { "status": { "const": "failed" } }, "required": ["status"] },
+      "then": { "required": ["error"] },
+      "else": { "required": ["lag", "as_stamped", "headline"] }
+    },
+    "hrv": {
+      "type": "object",
+      "required": ["by", "stream", "status"],
+      "allOf": [{ "$ref": "#/$defs/figures" }],
+      "properties": {
+        "by": { "$ref": "#/$defs/by" },
+        "stream": { "type": "string" },
+        "status": { "enum": ["ok", "dropped"] },
+        "why": { "type": "string" },
+        "windows": { "type": "string" },
+        "lag": { "$ref": "#/$defs/lag" },
+        "window_count": { "type": "integer" },
+        "device_gave": { "type": "integer" },
+        "device_corrected": { "type": "integer", "description": "the device's own good intervals the reference's artefact rule corrected" },
+        "device_corrected_share": { "type": ["number", "null"] },
+        "headline": { "$ref": "#/$defs/headline" }
+      }
+    },
+    "trace": {
+      "type": "array",
+      "description": "One value a step, null where there is none.",
+      "items": { "type": ["number", "null"] }
+    },
+    "result": {
+      "type": "object",
+      "required": ["kind", "recording", "person", "people", "nights", "sessions", "session", "licence", "reference", "devices", "scorer", "ran_at"],
+      "properties": {
+        "kind": { "const": "paired-recording-result" },
+        "recording": { "type": "object", "required": ["id", "digest", "format_version"] },
+        "person": { "type": "string" },
+        "people": { "const": 1 },
+        "nights": { "type": "integer" },
+        "sessions": { "type": "integer" },
+        "session": { "type": "object", "required": ["kind", "start", "end", "minutes"] },
+        "licence": { "type": "object", "required": ["id"] },
+        "reference": { "type": "object", "required": ["device", "model", "beats_stream", "beats", "corrected", "corrected_share", "artefact_rule", "hrv_dropped"] },
+        "devices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["device", "model", "worn", "route", "heart_rate", "hrv"],
+            "properties": {
+              "heart_rate": { "type": "array", "items": { "$ref": "#/$defs/heart_rate" } },
+              "hrv": { "type": "array", "items": { "$ref": "#/$defs/hrv" } },
+              "clocks": { "type": "object", "additionalProperties": { "$ref": "#/$defs/clock" } }
+            }
+          }
+        },
+        "traces": {
+          "type": "object",
+          "description": "The reference's heart rate and every heart-rate series scored, on one step from the session's start, each moved by its headline lag.",
+          "required": ["step_s", "from", "bins", "reference", "series"],
+          "properties": {
+            "step_s": { "type": "number", "exclusiveMinimum": 0 },
+            "from": { "type": "string" },
+            "bins": { "type": "integer", "minimum": 0 },
+            "value": { "type": "string" },
+            "reference": { "$ref": "#/$defs/trace" },
+            "series": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["device", "stream", "by", "lag_s", "values"],
+                "properties": { "device": { "type": "string" }, "stream": { "type": "string" }, "by": { "$ref": "#/$defs/by" }, "lag_s": { "type": "integer" }, "values": { "$ref": "#/$defs/trace" } }
+              }
+            }
+          }
+        },
+        "scorer": { "type": "object", "required": ["name", "version"] },
+        "ran_at": { "type": "string" }
+      }
+    },
+    "pool": {
+      "type": "object",
+      "required": ["kind", "recordings", "people", "nights", "sessions", "references", "hrv_dropped", "scorer", "rows"],
+      "properties": {
+        "kind": { "const": "paired-recording-pool" },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["model", "measure", "by", "stream", "recordings", "scored_recordings", "people", "not_scored"],
+            "allOf": [{ "$ref": "#/$defs/figures" }],
+            "properties": {
+              "measure": { "enum": ["heart_rate", "hrv"] },
+              "by": { "$ref": "#/$defs/by" },
+              "headline": {
+                "allOf": [{ "$ref": "#/$defs/figures" }],
+                "required": ["figures", "people"],
+                "properties": { "figures": { "type": "object", "additionalProperties": { "type": "integer" }, "description": "how many recordings' headlines were at a clock's lag and how many as stamped" }, "people": { "type": "integer" } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

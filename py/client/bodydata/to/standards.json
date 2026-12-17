@@ -1,0 +1,2701 @@
+{
+ "spec_version": "1.2.0",
+ "checked": "2026-12-10",
+ "notice": "This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.",
+ "ucum": {
+  "bpm": "/min",
+  "ms": "ms",
+  "pct": "%",
+  "breaths_min": "/min",
+  "degC": "Cel",
+  "kg": "kg",
+  "mmHg": "mm[Hg]",
+  "mg_dL": "mg/dL",
+  "ml_kg_min": "mL/kg/min",
+  "s": "s",
+  "min": "min",
+  "count": "{count}",
+  "kcal": "kcal",
+  "m": "m",
+  "score": "{score}",
+  "level": "{level}",
+  "yes_no": "{yes_no}",
+  "g": "g",
+  "mg": "mg",
+  "ml": "mL",
+  "g_cm2": "g/cm2",
+  "steps_min": "{steps}/min",
+  "met": "{MET}",
+  "uS": "uS",
+  "per_h": "/h",
+  "g_dL": "g/dL",
+  "g_L": "g/L",
+  "mg_L": "mg/L",
+  "ug_dL": "ug/dL",
+  "ug_L": "ug/L",
+  "ug_mL": "ug/mL",
+  "ng_mL": "ng/mL",
+  "ng_dL": "ng/dL",
+  "ng_L": "ng/L",
+  "pg_mL": "pg/mL",
+  "mmol_L": "mmol/L",
+  "umol_L": "umol/L",
+  "nmol_L": "nmol/L",
+  "pmol_L": "pmol/L",
+  "mEq_L": "meq/L",
+  "U_L": "U/L",
+  "IU_L": "[IU]/L",
+  "ukat_L": "ukat/L",
+  "U_mL": "U/mL",
+  "IU_mL": "[IU]/mL",
+  "kIU_L": "k[IU]/L",
+  "mIU_L": "m[IU]/L",
+  "mIU_mL": "m[IU]/mL",
+  "uIU_mL": "u[IU]/mL",
+  "x10e3_uL": "10*3/uL",
+  "x10e6_uL": "10*6/uL",
+  "x10e9_L": "10*9/L",
+  "x10e12_L": "10*12/L",
+  "cells_uL": "/uL",
+  "fL": "fL",
+  "pg": "pg",
+  "nm": "nm",
+  "L_L": "L/L",
+  "ratio": "{ratio}",
+  "mL_min_1_73m2": "mL/min/{1.73_m2}",
+  "mm_h": "mm/h",
+  "mg_g": "mg/g",
+  "ug_mg": "ug/mg",
+  "mg_mmol": "mg/mmol",
+  "pH": "[pH]",
+  "sg": "1",
+  "text": null
+ },
+ "types": {
+  "hr": {
+   "shape": "sample",
+   "unit": "bpm",
+   "label": "Heart rate",
+   "category": "heart",
+   "omh": {
+    "id": "omh:heart-rate:3.0"
+   },
+   "loinc": {
+    "code": "8867-4",
+    "name": "Heart rate"
+   }
+  },
+  "hrv.rmssd": {
+   "shape": "sample",
+   "unit": "ms",
+   "label": "HRV (RMSSD)",
+   "category": "heart"
+  },
+  "hrv.sdnn": {
+   "shape": "sample",
+   "unit": "ms",
+   "label": "HRV (SDNN)",
+   "category": "heart",
+   "loinc": {
+    "code": "112429-6",
+    "name": "Heart rate variability SDNN [Time]"
+   }
+  },
+  "spo2": {
+   "shape": "sample",
+   "unit": "pct",
+   "label": "Blood oxygen",
+   "category": "respiratory",
+   "omh": {
+    "id": "omh:oxygen-saturation:3.0"
+   },
+   "loinc": {
+    "code": "59408-5",
+    "name": "Oxygen saturation in Arterial blood by Pulse oximetry"
+   }
+  },
+  "resp_rate": {
+   "shape": "sample",
+   "unit": "breaths_min",
+   "label": "Respiratory rate",
+   "category": "respiratory",
+   "omh": {
+    "id": "omh:respiratory-rate:3.0"
+   },
+   "loinc": {
+    "code": "9279-1",
+    "name": "Respiratory rate"
+   }
+  },
+  "skin_temp": {
+   "shape": "sample",
+   "unit": "degC",
+   "label": "Skin temperature",
+   "category": "body",
+   "omh": {
+    "id": "omh:body-temperature:4.0",
+    "field": "measurement_location",
+    "value": "wrist"
+   },
+   "loinc": {
+    "code": "39106-0",
+    "name": "Temperature of Skin"
+   }
+  },
+  "body_temp": {
+   "shape": "sample",
+   "unit": "degC",
+   "label": "Body temperature",
+   "category": "body",
+   "omh": {
+    "id": "omh:body-temperature:4.0"
+   },
+   "loinc": {
+    "code": "8310-5",
+    "name": "Body temperature"
+   }
+  },
+  "weight": {
+   "shape": "sample",
+   "unit": "kg",
+   "label": "Weight",
+   "category": "body",
+   "omh": {
+    "id": "omh:body-weight:3.0"
+   },
+   "loinc": {
+    "code": "29463-7",
+    "name": "Body weight"
+   }
+  },
+  "body_fat": {
+   "shape": "sample",
+   "unit": "pct",
+   "label": "Body fat",
+   "category": "body",
+   "omh": {
+    "id": "omh:body-fat-percentage:2.0"
+   },
+   "loinc": {
+    "code": "41982-0",
+    "name": "Percentage of body fat Measured"
+   }
+  },
+  "bp.systolic": {
+   "shape": "sample",
+   "unit": "mmHg",
+   "label": "Blood pressure (systolic)",
+   "category": "heart",
+   "omh": {
+    "id": "omh:blood-pressure:4.0",
+    "field": "systolic_blood_pressure"
+   },
+   "loinc": {
+    "code": "8480-6",
+    "name": "Systolic blood pressure"
+   }
+  },
+  "bp.diastolic": {
+   "shape": "sample",
+   "unit": "mmHg",
+   "label": "Blood pressure (diastolic)",
+   "category": "heart",
+   "omh": {
+    "id": "omh:blood-pressure:4.0",
+    "field": "diastolic_blood_pressure"
+   },
+   "loinc": {
+    "code": "8462-4",
+    "name": "Diastolic blood pressure"
+   }
+  },
+  "vo2max": {
+   "shape": "sample",
+   "unit": "ml_kg_min",
+   "label": "VO2 max",
+   "category": "fitness",
+   "loinc": {
+    "code": "94122-9",
+    "name": "Oxygen consumption (VO2)/Body weight [Volume Rate Content] --peak during exercise"
+   }
+  },
+  "glucose": {
+   "shape": "sample",
+   "unit": "mg_dL",
+   "label": "Glucose",
+   "category": "metabolic",
+   "omh": {
+    "id": "omh:blood-glucose:4.0"
+   },
+   "loinc": {
+    "code": "99504-3",
+    "name": "Glucose [Mass/volume] in Interstitial fluid"
+   }
+  },
+  "basal_body_temp": {
+   "shape": "sample",
+   "unit": "degC",
+   "label": "Basal body temperature",
+   "category": "reproductive",
+   "omh": {
+    "id": "omh:body-temperature:4.0",
+    "field": "temporal_relationship_to_sleep",
+    "value": "on waking"
+   },
+   "loinc": {
+    "code": "8310-5",
+    "name": "Body temperature"
+   }
+  },
+  "lean_mass": {
+   "shape": "sample",
+   "unit": "kg",
+   "label": "Lean mass",
+   "category": "body",
+   "loinc": {
+    "code": "91557-9",
+    "name": "Lean body weight"
+   }
+  },
+  "fat_mass": {
+   "shape": "sample",
+   "unit": "kg",
+   "label": "Fat mass",
+   "category": "body",
+   "loinc": {
+    "code": "73708-0",
+    "name": "Body fat [Mass] Calculated"
+   }
+  },
+  "muscle_mass": {
+   "shape": "sample",
+   "unit": "kg",
+   "label": "Muscle mass",
+   "category": "body",
+   "loinc": {
+    "code": "73964-9",
+    "name": "Body muscle mass Calculated"
+   }
+  },
+  "bone_mass": {
+   "shape": "sample",
+   "unit": "kg",
+   "label": "Bone mass",
+   "category": "body",
+   "loinc": {
+    "code": "101685-6",
+    "name": "Body bone mass"
+   }
+  },
+  "bone_density": {
+   "shape": "sample",
+   "unit": "g_cm2",
+   "label": "Bone density",
+   "category": "body",
+   "loinc": {
+    "code": "46383-6",
+    "name": "DXA Bone [Mass/Area] Bone density"
+   }
+  },
+  "body_water": {
+   "shape": "sample",
+   "unit": "pct",
+   "label": "Body water",
+   "category": "body",
+   "loinc": {
+    "code": "101684-9",
+    "name": "Percentage of body water"
+   }
+  },
+  "visceral_fat.mass": {
+   "shape": "sample",
+   "unit": "kg",
+   "label": "Visceral fat",
+   "category": "body"
+  },
+  "visceral_fat_level.inbody": {
+   "shape": "sample",
+   "unit": "score",
+   "label": "InBody visceral fat level",
+   "category": "score"
+  },
+  "hr.beat_interval": {
+   "shape": "sample",
+   "unit": "ms",
+   "label": "Beat-to-beat intervals",
+   "category": "beats",
+   "omh": {
+    "id": "omh:rr-interval:2.0",
+    "field": "rr_interval"
+   },
+   "loinc": {
+    "code": "8637-1",
+    "name": "R-R interval by EKG"
+   }
+  },
+  "hr.recovery": {
+   "shape": "sample",
+   "unit": "bpm",
+   "label": "Heart rate recovery",
+   "category": "heart"
+  },
+  "cadence": {
+   "shape": "sample",
+   "unit": "steps_min",
+   "label": "Cadence",
+   "category": "activity"
+  },
+  "met": {
+   "shape": "sample",
+   "unit": "met",
+   "label": "Effort in METs",
+   "category": "activity"
+  },
+  "eda": {
+   "shape": "sample",
+   "unit": "uS",
+   "label": "Skin conductance (EDA)",
+   "category": "body"
+  },
+  "sleep.session": {
+   "shape": "interval",
+   "unit": "s",
+   "label": "Sleep session",
+   "category": "sleep",
+   "omh": {
+    "id": "https://w3id.org/ieee/ieee-1752-schema/sleep-episode.json"
+   },
+   "loinc": {
+    "code": "93832-4",
+    "name": "Sleep duration"
+   }
+  },
+  "sleep.stage.awake": {
+   "shape": "interval",
+   "unit": "s",
+   "label": "Awake",
+   "category": "sleep",
+   "omh": {
+    "id": "https://w3id.org/ieee/ieee-1752-schema/sleep-stage-summary.json",
+    "field": "sleep_stage_episodes",
+    "value": "Awake"
+   }
+  },
+  "sleep.stage.light": {
+   "shape": "interval",
+   "unit": "s",
+   "label": "Light sleep",
+   "category": "sleep",
+   "omh": {
+    "id": "https://w3id.org/ieee/ieee-1752-schema/sleep-stage-summary.json",
+    "field": "sleep_stage_episodes",
+    "value": "Light_sleep"
+   },
+   "loinc": {
+    "code": "93830-8",
+    "name": "Light sleep duration"
+   }
+  },
+  "sleep.stage.deep": {
+   "shape": "interval",
+   "unit": "s",
+   "label": "Deep sleep",
+   "category": "sleep",
+   "omh": {
+    "id": "https://w3id.org/ieee/ieee-1752-schema/sleep-stage-summary.json",
+    "field": "sleep_stage_episodes",
+    "value": "Deep_sleep"
+   },
+   "loinc": {
+    "code": "93831-6",
+    "name": "Deep sleep duration"
+   }
+  },
+  "sleep.stage.rem": {
+   "shape": "interval",
+   "unit": "s",
+   "label": "REM sleep",
+   "category": "sleep",
+   "omh": {
+    "id": "https://w3id.org/ieee/ieee-1752-schema/sleep-stage-summary.json",
+    "field": "sleep_stage_episodes",
+    "value": "REM_sleep"
+   },
+   "loinc": {
+    "code": "93829-0",
+    "name": "REM sleep duration"
+   }
+  },
+  "sleep.stage.asleep": {
+   "shape": "interval",
+   "unit": "s",
+   "label": "Asleep, stage not given",
+   "category": "sleep"
+  },
+  "workout": {
+   "shape": "interval",
+   "unit": "s",
+   "label": "Workout",
+   "category": "fitness",
+   "omh": {
+    "id": "https://w3id.org/ieee/ieee-1752-schema/physical-activity.json"
+   },
+   "loinc": {
+    "code": "55411-3",
+    "name": "Exercise duration"
+   }
+  },
+  "steps": {
+   "shape": "interval",
+   "unit": "count",
+   "label": "Steps",
+   "category": "activity",
+   "omh": {
+    "id": "https://w3id.org/ieee/ieee-1752-schema/physical-activity.json",
+    "field": "base_movement_quantity",
+    "value": "steps"
+   },
+   "loinc": {
+    "code": "55423-8",
+    "name": "Number of steps in unspecified time Pedometer"
+   }
+  },
+  "active_energy": {
+   "shape": "interval",
+   "unit": "kcal",
+   "label": "Active energy",
+   "category": "activity",
+   "omh": {
+    "id": "omh:calories-burned:3.0"
+   },
+   "loinc": {
+    "code": "41981-2",
+    "name": "Calories burned"
+   }
+  },
+  "energy": {
+   "shape": "interval",
+   "unit": "kcal",
+   "label": "Energy burned, resting included",
+   "category": "activity"
+  },
+  "distance": {
+   "shape": "interval",
+   "unit": "m",
+   "label": "Distance",
+   "category": "activity",
+   "omh": {
+    "id": "https://w3id.org/ieee/ieee-1752-schema/physical-activity.json",
+    "field": "distance"
+   },
+   "loinc": {
+    "code": "112427-0",
+    "name": "Distance walking or running"
+   }
+  },
+  "mindful": {
+   "shape": "interval",
+   "unit": "s",
+   "label": "Mindful minutes",
+   "category": "mind"
+  },
+  "route": {
+   "shape": "interval",
+   "unit": "m",
+   "label": "GPS route",
+   "category": "location",
+   "omh": {
+    "id": "omh:geoposition:2.0"
+   }
+  },
+  "ecg.recording": {
+   "shape": "interval",
+   "unit": "s",
+   "label": "ECG recording",
+   "category": "ecg",
+   "loinc": {
+    "code": "11524-6",
+    "name": "EKG study"
+   }
+  },
+  "rhythm.af": {
+   "shape": "interval",
+   "unit": "s",
+   "label": "Atrial fibrillation",
+   "category": "ecg"
+  },
+  "rhythm.normal": {
+   "shape": "interval",
+   "unit": "s",
+   "label": "Normal rhythm",
+   "category": "ecg"
+  },
+  "rhythm.other": {
+   "shape": "interval",
+   "unit": "s",
+   "label": "Another rhythm",
+   "category": "ecg"
+  },
+  "rhythm.unreadable": {
+   "shape": "interval",
+   "unit": "s",
+   "label": "Rhythm not readable",
+   "category": "ecg"
+  },
+  "rhythm.irregular_alert": {
+   "shape": "interval",
+   "unit": "s",
+   "label": "Irregular rhythm notification",
+   "category": "ecg"
+  },
+  "cycle.phase.menstrual": {
+   "shape": "interval",
+   "unit": "s",
+   "label": "Menstrual phase",
+   "category": "reproductive"
+  },
+  "cycle.phase.follicular": {
+   "shape": "interval",
+   "unit": "s",
+   "label": "Follicular phase",
+   "category": "reproductive"
+  },
+  "cycle.phase.luteal": {
+   "shape": "interval",
+   "unit": "s",
+   "label": "Luteal phase",
+   "category": "reproductive"
+  },
+  "steps.total": {
+   "shape": "daily",
+   "unit": "count",
+   "label": "Steps",
+   "category": "activity",
+   "omh": {
+    "id": "https://w3id.org/ieee/ieee-1752-schema/physical-activity.json",
+    "field": "base_movement_quantity",
+    "value": "steps"
+   },
+   "loinc": {
+    "code": "41950-7",
+    "name": "Number of steps in 24 hour Measured"
+   }
+  },
+  "active_energy.total": {
+   "shape": "daily",
+   "unit": "kcal",
+   "label": "Active energy",
+   "category": "activity",
+   "omh": {
+    "id": "omh:calories-burned:3.0"
+   },
+   "loinc": {
+    "code": "41981-2",
+    "name": "Calories burned"
+   }
+  },
+  "sleep.duration": {
+   "shape": "daily",
+   "unit": "min",
+   "label": "Total sleep",
+   "category": "sleep",
+   "omh": {
+    "id": "https://w3id.org/ieee/ieee-1752-schema/total-sleep-time.json"
+   },
+   "loinc": {
+    "code": "93832-4",
+    "name": "Sleep duration"
+   }
+  },
+  "sleep.stage.deep.duration": {
+   "shape": "daily",
+   "unit": "min",
+   "label": "Deep sleep",
+   "category": "sleep",
+   "omh": {
+    "id": "https://w3id.org/ieee/ieee-1752-schema/deep-sleep.json"
+   },
+   "loinc": {
+    "code": "93831-6",
+    "name": "Deep sleep duration"
+   }
+  },
+  "sleep.stage.rem.duration": {
+   "shape": "daily",
+   "unit": "min",
+   "label": "REM sleep",
+   "category": "sleep",
+   "omh": {
+    "id": "https://w3id.org/ieee/ieee-1752-schema/sleep-episode.json",
+    "field": "rem_sleep_duration"
+   },
+   "loinc": {
+    "code": "93829-0",
+    "name": "REM sleep duration"
+   }
+  },
+  "sleep.stage.light.duration": {
+   "shape": "daily",
+   "unit": "min",
+   "label": "Light sleep",
+   "category": "sleep",
+   "omh": {
+    "id": "https://w3id.org/ieee/ieee-1752-schema/light-sleep.json"
+   },
+   "loinc": {
+    "code": "93830-8",
+    "name": "Light sleep duration"
+   }
+  },
+  "sleep.latency": {
+   "shape": "daily",
+   "unit": "min",
+   "label": "Time to fall asleep",
+   "category": "sleep",
+   "omh": {
+    "id": "https://w3id.org/ieee/ieee-1752-schema/sleep-onset-latency.json"
+   }
+  },
+  "sleep.efficiency": {
+   "shape": "daily",
+   "unit": "pct",
+   "label": "Sleep efficiency",
+   "category": "sleep",
+   "omh": {
+    "id": "https://w3id.org/ieee/ieee-1752-schema/sleep-episode.json",
+    "field": "sleep_efficiency_percentage"
+   }
+  },
+  "sleep.midpoint": {
+   "shape": "daily",
+   "unit": "min",
+   "label": "Sleep midpoint",
+   "category": "sleep"
+  },
+  "hrv.rmssd.nightly": {
+   "shape": "daily",
+   "unit": "ms",
+   "label": "Nightly HRV",
+   "category": "heart"
+  },
+  "hr.resting": {
+   "shape": "daily",
+   "unit": "bpm",
+   "label": "Resting heart rate",
+   "category": "heart",
+   "omh": {
+    "id": "omh:heart-rate:3.0",
+    "field": "temporal_relationship_to_physical_activity",
+    "value": "at rest"
+   },
+   "loinc": {
+    "code": "40443-4",
+    "name": "Heart rate --resting"
+   }
+  },
+  "hr.lowest.nightly": {
+   "shape": "daily",
+   "unit": "bpm",
+   "label": "Lowest heart rate at night",
+   "category": "heart"
+  },
+  "rhythm.af_burden": {
+   "shape": "daily",
+   "unit": "pct",
+   "label": "AF burden",
+   "category": "ecg"
+  },
+  "resp_rate.nightly": {
+   "shape": "daily",
+   "unit": "breaths_min",
+   "label": "Nightly respiratory rate",
+   "category": "respiratory",
+   "omh": {
+    "id": "omh:respiratory-rate:3.0"
+   },
+   "loinc": {
+    "code": "9279-1",
+    "name": "Respiratory rate"
+   }
+  },
+  "skin_temp.deviation": {
+   "shape": "daily",
+   "unit": "degC",
+   "label": "Skin temperature deviation",
+   "category": "body"
+  },
+  "readiness.oura": {
+   "shape": "daily",
+   "unit": "score",
+   "label": "Oura readiness",
+   "category": "score"
+  },
+  "sleep_score.oura": {
+   "shape": "daily",
+   "unit": "score",
+   "label": "Oura sleep score",
+   "category": "score"
+  },
+  "activity_score.oura": {
+   "shape": "daily",
+   "unit": "score",
+   "label": "Oura activity score",
+   "category": "score"
+  },
+  "recovery.whoop": {
+   "shape": "daily",
+   "unit": "pct",
+   "label": "Whoop recovery",
+   "category": "score"
+  },
+  "strain.whoop": {
+   "shape": "daily",
+   "unit": "score",
+   "label": "Whoop strain",
+   "category": "score"
+  },
+  "sleep_performance.whoop": {
+   "shape": "daily",
+   "unit": "pct",
+   "label": "Whoop sleep performance",
+   "category": "score"
+  },
+  "body_battery.garmin": {
+   "shape": "daily",
+   "unit": "score",
+   "label": "Garmin body battery",
+   "category": "score"
+  },
+  "menstrual.flow": {
+   "shape": "daily",
+   "unit": "level",
+   "label": "Menstrual flow",
+   "category": "reproductive"
+  },
+  "mood": {
+   "shape": "daily",
+   "unit": "level",
+   "label": "Mood",
+   "category": "mind"
+  },
+  "strength.volume": {
+   "shape": "daily",
+   "unit": "kg",
+   "label": "Strength volume",
+   "category": "fitness"
+  },
+  "energy.total": {
+   "shape": "daily",
+   "unit": "kcal",
+   "label": "Energy burned",
+   "category": "activity"
+  },
+  "active_minutes": {
+   "shape": "daily",
+   "unit": "min",
+   "label": "Active minutes",
+   "category": "activity"
+  },
+  "active_zone_minutes.fitbit": {
+   "shape": "daily",
+   "unit": "min",
+   "label": "Fitbit Active Zone Minutes",
+   "category": "activity"
+  },
+  "intensity_minutes.garmin": {
+   "shape": "daily",
+   "unit": "min",
+   "label": "Garmin intensity minutes",
+   "category": "activity"
+  },
+  "exercise_minutes.apple": {
+   "shape": "daily",
+   "unit": "min",
+   "label": "Apple exercise minutes",
+   "category": "activity"
+  },
+  "sleep.waso": {
+   "shape": "daily",
+   "unit": "min",
+   "label": "Awake after first falling asleep",
+   "category": "sleep",
+   "omh": {
+    "id": "https://w3id.org/ieee/ieee-1752-schema/sleep-episode.json",
+    "field": "wake_after_sleep_onset"
+   }
+  },
+  "sleep.in_bed": {
+   "shape": "daily",
+   "unit": "min",
+   "label": "Time in bed",
+   "category": "sleep",
+   "omh": {
+    "id": "https://w3id.org/ieee/ieee-1752-schema/time-in-bed.json"
+   }
+  },
+  "ahi": {
+   "shape": "daily",
+   "unit": "per_h",
+   "label": "Breathing pauses an hour (AHI)",
+   "category": "respiratory",
+   "loinc": {
+    "code": "69990-0",
+    "name": "Apnea hypopnea index 24 hour"
+   }
+  },
+  "odi": {
+   "shape": "daily",
+   "unit": "per_h",
+   "label": "Oxygen dips an hour (ODI)",
+   "category": "respiratory",
+   "loinc": {
+    "code": "90567-9",
+    "name": "Oxygen desaturation index"
+   }
+  },
+  "ovulation.lh_test": {
+   "shape": "daily",
+   "unit": "level",
+   "label": "LH test",
+   "category": "reproductive"
+  },
+  "ovulation.day": {
+   "shape": "daily",
+   "unit": "level",
+   "label": "Ovulation day",
+   "category": "reproductive"
+  },
+  "nutrition.energy": {
+   "shape": "daily",
+   "unit": "kcal",
+   "label": "Food energy",
+   "category": "nutrition",
+   "loinc": {
+    "code": "75302-0",
+    "name": "Calorie intake 24 hour"
+   }
+  },
+  "nutrition.protein": {
+   "shape": "daily",
+   "unit": "g",
+   "label": "Protein",
+   "category": "nutrition",
+   "loinc": {
+    "code": "9085-2",
+    "name": "Protein intake 24 hour"
+   }
+  },
+  "nutrition.carbs": {
+   "shape": "daily",
+   "unit": "g",
+   "label": "Carbohydrate",
+   "category": "nutrition",
+   "loinc": {
+    "code": "9065-4",
+    "name": "Carbohydrate intake 24 hour"
+   }
+  },
+  "nutrition.fat": {
+   "shape": "daily",
+   "unit": "g",
+   "label": "Fat",
+   "category": "nutrition",
+   "loinc": {
+    "code": "9072-0",
+    "name": "Fat intake 24 hour"
+   }
+  },
+  "nutrition.fiber": {
+   "shape": "daily",
+   "unit": "g",
+   "label": "Fibre",
+   "category": "nutrition",
+   "loinc": {
+    "code": "81133-1",
+    "name": "Fiber intake 24 hour Estimated"
+   }
+  },
+  "nutrition.sugar": {
+   "shape": "daily",
+   "unit": "g",
+   "label": "Sugar",
+   "category": "nutrition"
+  },
+  "nutrition.alcohol": {
+   "shape": "daily",
+   "unit": "g",
+   "label": "Alcohol",
+   "category": "nutrition"
+  },
+  "nutrition.sodium": {
+   "shape": "daily",
+   "unit": "mg",
+   "label": "Sodium",
+   "category": "nutrition",
+   "loinc": {
+    "code": "81011-9",
+    "name": "Sodium intake 24 hour Estimated"
+   }
+  },
+  "nutrition.caffeine": {
+   "shape": "daily",
+   "unit": "mg",
+   "label": "Caffeine",
+   "category": "nutrition",
+   "loinc": {
+    "code": "80489-8",
+    "name": "Caffeine intake 24 hour Estimated"
+   }
+  },
+  "nutrition.water": {
+   "shape": "daily",
+   "unit": "ml",
+   "label": "Water",
+   "category": "nutrition",
+   "loinc": {
+    "code": "8990-4",
+    "name": "Fluid intake 24 hour"
+   }
+  },
+  "rating.energy": {
+   "shape": "daily",
+   "unit": "level",
+   "label": "Energy",
+   "category": "mind"
+  },
+  "rating.focus": {
+   "shape": "daily",
+   "unit": "level",
+   "label": "Focus",
+   "category": "mind"
+  },
+  "rating.soreness": {
+   "shape": "daily",
+   "unit": "level",
+   "label": "Soreness",
+   "category": "body"
+  },
+  "rating.stress": {
+   "shape": "daily",
+   "unit": "level",
+   "label": "Stress",
+   "category": "mind"
+  },
+  "rating.sleep_quality": {
+   "shape": "daily",
+   "unit": "level",
+   "label": "Sleep quality",
+   "category": "sleep"
+  },
+  "rating.bloating": {
+   "shape": "daily",
+   "unit": "level",
+   "label": "Bloating",
+   "category": "symptoms"
+  },
+  "rating.heartburn": {
+   "shape": "daily",
+   "unit": "level",
+   "label": "Heartburn",
+   "category": "symptoms"
+  },
+  "rating.aches": {
+   "shape": "daily",
+   "unit": "level",
+   "label": "Aches",
+   "category": "symptoms"
+  },
+  "rating.itch": {
+   "shape": "daily",
+   "unit": "level",
+   "label": "Itchy skin",
+   "category": "symptoms"
+  },
+  "rating.headache_day": {
+   "shape": "daily",
+   "unit": "yes_no",
+   "label": "Headache days",
+   "category": "symptoms"
+  },
+  "spo2.nightly": {
+   "shape": "daily",
+   "unit": "pct",
+   "label": "Nightly blood oxygen",
+   "category": "respiratory",
+   "omh": {
+    "id": "omh:oxygen-saturation:3.0"
+   },
+   "loinc": {
+    "code": "59408-5",
+    "name": "Oxygen saturation in Arterial blood by Pulse oximetry"
+   }
+  },
+  "skin_temp.nightly": {
+   "shape": "daily",
+   "unit": "degC",
+   "label": "Nightly skin temperature",
+   "category": "body",
+   "omh": {
+    "id": "omh:body-temperature:4.0",
+    "field": "temporal_relationship_to_sleep",
+    "value": "during sleep"
+   },
+   "loinc": {
+    "code": "39106-0",
+    "name": "Temperature of Skin"
+   }
+  },
+  "sleep_score.garmin": {
+   "shape": "daily",
+   "unit": "score",
+   "label": "Garmin sleep score",
+   "category": "score"
+  },
+  "sleep_score.polar": {
+   "shape": "daily",
+   "unit": "score",
+   "label": "Polar sleep score",
+   "category": "score"
+  },
+  "nightly_recharge.polar": {
+   "shape": "daily",
+   "unit": "score",
+   "label": "Polar Nightly Recharge",
+   "category": "score"
+  },
+  "ans_charge.polar": {
+   "shape": "daily",
+   "unit": "score",
+   "label": "Polar ANS charge",
+   "category": "score"
+  },
+  "stress.garmin": {
+   "shape": "daily",
+   "unit": "score",
+   "label": "Garmin stress",
+   "category": "score"
+  },
+  "stress.fitbit": {
+   "shape": "daily",
+   "unit": "score",
+   "label": "Fitbit Stress Management Score",
+   "category": "score"
+  },
+  "stress.samsung": {
+   "shape": "daily",
+   "unit": "score",
+   "label": "Samsung stress",
+   "category": "score"
+  },
+  "stress.whoop": {
+   "shape": "daily",
+   "unit": "score",
+   "label": "Whoop stress",
+   "category": "score"
+  },
+  "readiness.fitbit": {
+   "shape": "daily",
+   "unit": "score",
+   "label": "Fitbit Daily Readiness",
+   "category": "score"
+  },
+  "energy_score.samsung": {
+   "shape": "daily",
+   "unit": "score",
+   "label": "Samsung Energy Score",
+   "category": "score"
+  },
+  "training_readiness.garmin": {
+   "shape": "daily",
+   "unit": "score",
+   "label": "Garmin Training Readiness",
+   "category": "score"
+  },
+  "training_load.garmin": {
+   "shape": "daily",
+   "unit": "score",
+   "label": "Garmin acute training load",
+   "category": "score"
+  },
+  "training_load.polar": {
+   "shape": "daily",
+   "unit": "score",
+   "label": "Polar cardio load",
+   "category": "score"
+  }
+ },
+ "markers": {
+  "lab.cholesterol_total": {
+   "label": "Total cholesterol",
+   "unit": "mg_dL",
+   "loinc": "2093-3",
+   "loinc_name": "Cholesterol [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "mmol_L": 38.67
+   }
+  },
+  "lab.ldl_c": {
+   "label": "LDL cholesterol",
+   "unit": "mg_dL",
+   "loinc": "13457-7",
+   "loinc_name": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by calculation",
+   "convert": {
+    "mmol_L": 38.67
+   }
+  },
+  "lab.hdl_c": {
+   "label": "HDL cholesterol",
+   "unit": "mg_dL",
+   "loinc": "2085-9",
+   "loinc_name": "Cholesterol in HDL [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "mmol_L": 38.67
+   }
+  },
+  "lab.triglycerides": {
+   "label": "Triglycerides",
+   "unit": "mg_dL",
+   "loinc": "2571-8",
+   "loinc_name": "Triglyceride [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "mmol_L": 88.57
+   }
+  },
+  "lab.non_hdl_c": {
+   "label": "Non-HDL cholesterol",
+   "unit": "mg_dL",
+   "loinc": "43396-1",
+   "loinc_name": "Cholesterol non HDL [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "mmol_L": 38.67
+   }
+  },
+  "lab.vldl_c": {
+   "label": "VLDL cholesterol",
+   "unit": "mg_dL",
+   "loinc": "13458-5",
+   "loinc_name": "Cholesterol in VLDL [Mass/volume] in Serum or Plasma by calculation",
+   "convert": {
+    "mmol_L": 38.67
+   }
+  },
+  "lab.chol_hdl_ratio": {
+   "label": "Cholesterol to HDL ratio",
+   "unit": "ratio",
+   "loinc": "9830-1",
+   "loinc_name": "Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma",
+   "convert": {}
+  },
+  "lab.ldl_hdl_ratio": {
+   "label": "LDL to HDL ratio",
+   "unit": "ratio",
+   "loinc": "11054-4",
+   "loinc_name": "Cholesterol in LDL/Cholesterol in HDL [Mass Ratio] in Serum or Plasma",
+   "convert": {}
+  },
+  "lab.tg_hdl_ratio": {
+   "label": "Triglyceride to HDL ratio",
+   "unit": "ratio",
+   "loinc": "44733-4",
+   "loinc_name": "Triglyceride/Cholesterol in HDL [Mass Ratio] in Serum or Plasma",
+   "convert": {}
+  },
+  "lab.apob": {
+   "label": "Apolipoprotein B",
+   "unit": "mg_dL",
+   "loinc": "1884-6",
+   "loinc_name": "Apolipoprotein B [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "g_L": 100
+   }
+  },
+  "lab.apoa1": {
+   "label": "Apolipoprotein A1",
+   "unit": "mg_dL",
+   "loinc": "1869-7",
+   "loinc_name": "Apolipoprotein A-I [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "g_L": 100
+   }
+  },
+  "lab.apob_apoa1_ratio": {
+   "label": "ApoB to ApoA1 ratio",
+   "unit": "ratio",
+   "loinc": "1874-7",
+   "loinc_name": "Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma",
+   "convert": {}
+  },
+  "lab.lpa": {
+   "label": "Lipoprotein(a), molar",
+   "unit": "nmol_L",
+   "loinc": "43583-4",
+   "loinc_name": "Lipoprotein a [Moles/volume] in Serum or Plasma",
+   "convert": {}
+  },
+  "lab.lpa_mass": {
+   "label": "Lipoprotein(a), by mass",
+   "unit": "mg_dL",
+   "loinc": "10835-7",
+   "loinc_name": "Lipoprotein a [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "mg_L": 0.1
+   }
+  },
+  "lab.ldl_p": {
+   "label": "LDL particle number",
+   "unit": "nmol_L",
+   "loinc": "54434-6",
+   "loinc_name": "Lipoprotein.beta.subparticle [Moles/volume] in Serum or Plasma",
+   "convert": {}
+  },
+  "lab.small_ldl_p": {
+   "label": "Small LDL particles",
+   "unit": "nmol_L",
+   "loinc": "43727-7",
+   "loinc_name": "Lipoprotein.beta.subparticle.small [Moles/volume] in Serum or Plasma",
+   "convert": {}
+  },
+  "lab.medium_ldl_p": {
+   "label": "Medium LDL particles",
+   "unit": "nmol_L",
+   "loinc": "96735-6",
+   "loinc_name": "Lipoprotein.beta.subparticle.medium [Moles/volume] in Serum",
+   "convert": {}
+  },
+  "lab.ldl_size": {
+   "label": "LDL particle size",
+   "unit": "nm",
+   "loinc": "17782-4",
+   "loinc_name": "Lipoprotein.beta.subparticle [Entitic length] in Serum or Plasma",
+   "convert": {}
+  },
+  "lab.glucose": {
+   "label": "Glucose",
+   "unit": "mg_dL",
+   "loinc": "2345-7",
+   "loinc_name": "Glucose [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "mmol_L": 18.016
+   }
+  },
+  "lab.bun": {
+   "label": "Blood urea nitrogen",
+   "unit": "mg_dL",
+   "loinc": "3094-0",
+   "loinc_name": "Urea nitrogen [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "mmol_L": 2.801
+   }
+  },
+  "lab.creatinine": {
+   "label": "Creatinine",
+   "unit": "mg_dL",
+   "loinc": "2160-0",
+   "loinc_name": "Creatinine [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "umol_L": 0.01131
+   }
+  },
+  "lab.egfr": {
+   "label": "eGFR (creatinine)",
+   "unit": "mL_min_1_73m2",
+   "loinc": "98979-8",
+   "loinc_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M",
+   "convert": {}
+  },
+  "lab.egfr_cystatin_c": {
+   "label": "eGFR (cystatin C)",
+   "unit": "mL_min_1_73m2",
+   "loinc": "50210-4",
+   "loinc_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula/1.73 sq M",
+   "convert": {}
+  },
+  "lab.bun_creatinine_ratio": {
+   "label": "BUN to creatinine ratio",
+   "unit": "ratio",
+   "loinc": "3097-3",
+   "loinc_name": "Urea nitrogen/Creatinine [Mass Ratio] in Serum or Plasma",
+   "convert": {}
+  },
+  "lab.sodium": {
+   "label": "Sodium",
+   "unit": "mmol_L",
+   "loinc": "2951-2",
+   "loinc_name": "Sodium [Moles/volume] in Serum or Plasma",
+   "convert": {
+    "mEq_L": 1
+   }
+  },
+  "lab.potassium": {
+   "label": "Potassium",
+   "unit": "mmol_L",
+   "loinc": "2823-3",
+   "loinc_name": "Potassium [Moles/volume] in Serum or Plasma",
+   "convert": {
+    "mEq_L": 1
+   }
+  },
+  "lab.chloride": {
+   "label": "Chloride",
+   "unit": "mmol_L",
+   "loinc": "2075-0",
+   "loinc_name": "Chloride [Moles/volume] in Serum or Plasma",
+   "convert": {
+    "mEq_L": 1
+   }
+  },
+  "lab.co2": {
+   "label": "Carbon dioxide (bicarbonate)",
+   "unit": "mmol_L",
+   "loinc": "2028-9",
+   "loinc_name": "Carbon dioxide, total [Moles/volume] in Serum or Plasma",
+   "convert": {
+    "mEq_L": 1
+   }
+  },
+  "lab.anion_gap": {
+   "label": "Anion gap",
+   "unit": "mmol_L",
+   "loinc": "33037-3",
+   "loinc_name": "Anion gap in Serum or Plasma by calculation",
+   "convert": {
+    "mEq_L": 1
+   }
+  },
+  "lab.calcium": {
+   "label": "Calcium",
+   "unit": "mg_dL",
+   "loinc": "17861-6",
+   "loinc_name": "Calcium [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "mmol_L": 4.008,
+    "mEq_L": 2.004
+   }
+  },
+  "lab.calcium_ionized": {
+   "label": "Ionized calcium",
+   "unit": "mg_dL",
+   "loinc": "17863-2",
+   "loinc_name": "Calcium.ionized [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "mmol_L": 4.008
+   }
+  },
+  "lab.protein_total": {
+   "label": "Total protein",
+   "unit": "g_dL",
+   "loinc": "2885-2",
+   "loinc_name": "Protein [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "g_L": 0.1
+   }
+  },
+  "lab.albumin": {
+   "label": "Albumin",
+   "unit": "g_dL",
+   "loinc": "1751-7",
+   "loinc_name": "Albumin [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "g_L": 0.1
+   }
+  },
+  "lab.globulin": {
+   "label": "Globulin",
+   "unit": "g_dL",
+   "loinc": "10834-0",
+   "loinc_name": "Globulin [Mass/volume] in Serum by calculation",
+   "convert": {
+    "g_L": 0.1
+   }
+  },
+  "lab.ag_ratio": {
+   "label": "Albumin to globulin ratio",
+   "unit": "ratio",
+   "loinc": "1759-0",
+   "loinc_name": "Albumin/Globulin [Mass Ratio] in Serum or Plasma",
+   "convert": {}
+  },
+  "lab.magnesium": {
+   "label": "Magnesium",
+   "unit": "mg_dL",
+   "loinc": "19123-9",
+   "loinc_name": "Magnesium [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "mmol_L": 2.431,
+    "mEq_L": 1.215
+   }
+  },
+  "lab.magnesium_rbc": {
+   "label": "Magnesium, red blood cells",
+   "unit": "mg_dL",
+   "loinc": "26746-8",
+   "loinc_name": "Magnesium [Mass/volume] in Red Blood Cells",
+   "convert": {
+    "mmol_L": 2.431
+   }
+  },
+  "lab.phosphorus": {
+   "label": "Phosphorus",
+   "unit": "mg_dL",
+   "loinc": "2777-1",
+   "loinc_name": "Phosphate [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "mmol_L": 3.097
+   }
+  },
+  "lab.uric_acid": {
+   "label": "Uric acid",
+   "unit": "mg_dL",
+   "loinc": "3084-1",
+   "loinc_name": "Urate [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "umol_L": 0.01681,
+    "mmol_L": 16.81
+   }
+  },
+  "lab.cystatin_c": {
+   "label": "Cystatin C",
+   "unit": "mg_L",
+   "loinc": "33863-2",
+   "loinc_name": "Cystatin C [Mass/volume] in Serum or Plasma",
+   "convert": {}
+  },
+  "lab.bilirubin_total": {
+   "label": "Total bilirubin",
+   "unit": "mg_dL",
+   "loinc": "1975-2",
+   "loinc_name": "Bilirubin.total [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "umol_L": 0.05847
+   }
+  },
+  "lab.bilirubin_direct": {
+   "label": "Direct bilirubin",
+   "unit": "mg_dL",
+   "loinc": "1968-7",
+   "loinc_name": "Bilirubin.direct [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "umol_L": 0.05847
+   }
+  },
+  "lab.bilirubin_indirect": {
+   "label": "Indirect bilirubin",
+   "unit": "mg_dL",
+   "loinc": "1971-1",
+   "loinc_name": "Bilirubin.indirect [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "umol_L": 0.05847
+   }
+  },
+  "lab.alp": {
+   "label": "Alkaline phosphatase",
+   "unit": "U_L",
+   "loinc": "6768-6",
+   "loinc_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+   "convert": {
+    "IU_L": 1,
+    "ukat_L": 60
+   }
+  },
+  "lab.ast": {
+   "label": "AST",
+   "unit": "U_L",
+   "loinc": "1920-8",
+   "loinc_name": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+   "convert": {
+    "IU_L": 1,
+    "ukat_L": 60
+   }
+  },
+  "lab.alt": {
+   "label": "ALT",
+   "unit": "U_L",
+   "loinc": "1742-6",
+   "loinc_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+   "convert": {
+    "IU_L": 1,
+    "ukat_L": 60
+   }
+  },
+  "lab.ggt": {
+   "label": "GGT",
+   "unit": "U_L",
+   "loinc": "2324-2",
+   "loinc_name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+   "convert": {
+    "IU_L": 1,
+    "ukat_L": 60
+   }
+  },
+  "lab.ldh": {
+   "label": "LDH",
+   "unit": "U_L",
+   "loinc": "2532-0",
+   "loinc_name": "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma",
+   "convert": {
+    "IU_L": 1,
+    "ukat_L": 60
+   }
+  },
+  "lab.ck": {
+   "label": "Creatine kinase",
+   "unit": "U_L",
+   "loinc": "2157-6",
+   "loinc_name": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma",
+   "convert": {
+    "IU_L": 1,
+    "ukat_L": 60
+   }
+  },
+  "lab.amylase": {
+   "label": "Amylase",
+   "unit": "U_L",
+   "loinc": "1798-8",
+   "loinc_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+   "convert": {
+    "IU_L": 1,
+    "ukat_L": 60
+   }
+  },
+  "lab.lipase": {
+   "label": "Lipase",
+   "unit": "U_L",
+   "loinc": "3040-3",
+   "loinc_name": "Lipase [Enzymatic activity/volume] in Serum or Plasma",
+   "convert": {
+    "IU_L": 1,
+    "ukat_L": 60
+   }
+  },
+  "lab.wbc": {
+   "label": "White blood cells",
+   "unit": "x10e3_uL",
+   "loinc": "6690-2",
+   "loinc_name": "Leukocytes [#/volume] in Blood by Automated count",
+   "convert": {
+    "x10e9_L": 1,
+    "cells_uL": 0.001
+   }
+  },
+  "lab.rbc": {
+   "label": "Red blood cells",
+   "unit": "x10e6_uL",
+   "loinc": "789-8",
+   "loinc_name": "Erythrocytes [#/volume] in Blood by Automated count",
+   "convert": {
+    "x10e12_L": 1
+   }
+  },
+  "lab.hemoglobin": {
+   "label": "Hemoglobin",
+   "unit": "g_dL",
+   "loinc": "718-7",
+   "loinc_name": "Hemoglobin [Mass/volume] in Blood",
+   "convert": {
+    "g_L": 0.1,
+    "mmol_L": 1.611
+   }
+  },
+  "lab.hematocrit": {
+   "label": "Hematocrit",
+   "unit": "pct",
+   "loinc": "4544-3",
+   "loinc_name": "Hematocrit [Volume Fraction] of Blood by Automated count",
+   "convert": {
+    "L_L": 100
+   }
+  },
+  "lab.mcv": {
+   "label": "MCV",
+   "unit": "fL",
+   "loinc": "787-2",
+   "loinc_name": "MCV [Entitic mean volume] in Red Blood Cells by Automated count",
+   "convert": {}
+  },
+  "lab.mch": {
+   "label": "MCH",
+   "unit": "pg",
+   "loinc": "785-6",
+   "loinc_name": "MCH [Entitic mass] by Automated count",
+   "convert": {}
+  },
+  "lab.mchc": {
+   "label": "MCHC",
+   "unit": "g_dL",
+   "loinc": "786-4",
+   "loinc_name": "MCHC [Entitic Mass/volume] in Red Blood Cells by Automated count",
+   "convert": {
+    "g_L": 0.1
+   }
+  },
+  "lab.rdw": {
+   "label": "RDW",
+   "unit": "pct",
+   "loinc": "788-0",
+   "loinc_name": "Erythrocyte [DistWidth] in Blood by Automated count",
+   "convert": {}
+  },
+  "lab.platelets": {
+   "label": "Platelets",
+   "unit": "x10e3_uL",
+   "loinc": "777-3",
+   "loinc_name": "Platelets [#/volume] in Blood by Automated count",
+   "convert": {
+    "x10e9_L": 1,
+    "cells_uL": 0.001
+   }
+  },
+  "lab.mpv": {
+   "label": "Mean platelet volume",
+   "unit": "fL",
+   "loinc": "32623-1",
+   "loinc_name": "Platelet [Entitic mean volume] in Blood by Automated count",
+   "convert": {}
+  },
+  "lab.neutrophils_abs": {
+   "label": "Neutrophils (count)",
+   "unit": "x10e3_uL",
+   "loinc": "751-8",
+   "loinc_name": "Neutrophils [#/volume] in Blood by Automated count",
+   "convert": {
+    "x10e9_L": 1,
+    "cells_uL": 0.001
+   }
+  },
+  "lab.neutrophils_pct": {
+   "label": "Neutrophils (percent)",
+   "unit": "pct",
+   "loinc": "770-8",
+   "loinc_name": "Neutrophils/Leukocytes in Blood by Automated count",
+   "convert": {}
+  },
+  "lab.lymphocytes_abs": {
+   "label": "Lymphocytes (count)",
+   "unit": "x10e3_uL",
+   "loinc": "731-0",
+   "loinc_name": "Lymphocytes [#/volume] in Blood by Automated count",
+   "convert": {
+    "x10e9_L": 1,
+    "cells_uL": 0.001
+   }
+  },
+  "lab.lymphocytes_pct": {
+   "label": "Lymphocytes (percent)",
+   "unit": "pct",
+   "loinc": "736-9",
+   "loinc_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+   "convert": {}
+  },
+  "lab.monocytes_abs": {
+   "label": "Monocytes (count)",
+   "unit": "x10e3_uL",
+   "loinc": "742-7",
+   "loinc_name": "Monocytes [#/volume] in Blood by Automated count",
+   "convert": {
+    "x10e9_L": 1,
+    "cells_uL": 0.001
+   }
+  },
+  "lab.monocytes_pct": {
+   "label": "Monocytes (percent)",
+   "unit": "pct",
+   "loinc": "5905-5",
+   "loinc_name": "Monocytes/Leukocytes in Blood by Automated count",
+   "convert": {}
+  },
+  "lab.eosinophils_abs": {
+   "label": "Eosinophils (count)",
+   "unit": "x10e3_uL",
+   "loinc": "711-2",
+   "loinc_name": "Eosinophils [#/volume] in Blood by Automated count",
+   "convert": {
+    "x10e9_L": 1,
+    "cells_uL": 0.001
+   }
+  },
+  "lab.eosinophils_pct": {
+   "label": "Eosinophils (percent)",
+   "unit": "pct",
+   "loinc": "713-8",
+   "loinc_name": "Eosinophils/Leukocytes in Blood by Automated count",
+   "convert": {}
+  },
+  "lab.basophils_abs": {
+   "label": "Basophils (count)",
+   "unit": "x10e3_uL",
+   "loinc": "704-7",
+   "loinc_name": "Basophils [#/volume] in Blood by Automated count",
+   "convert": {
+    "x10e9_L": 1,
+    "cells_uL": 0.001
+   }
+  },
+  "lab.basophils_pct": {
+   "label": "Basophils (percent)",
+   "unit": "pct",
+   "loinc": "706-2",
+   "loinc_name": "Basophils/Leukocytes in Blood by Automated count",
+   "convert": {}
+  },
+  "lab.immature_granulocytes_abs": {
+   "label": "Immature granulocytes (count)",
+   "unit": "x10e3_uL",
+   "loinc": "53115-2",
+   "loinc_name": "Immature granulocytes [#/volume] in Blood by Automated count",
+   "convert": {
+    "x10e9_L": 1,
+    "cells_uL": 0.001
+   }
+  },
+  "lab.immature_granulocytes_pct": {
+   "label": "Immature granulocytes (percent)",
+   "unit": "pct",
+   "loinc": "71695-1",
+   "loinc_name": "Immature granulocytes/Leukocytes in Blood by Automated count",
+   "convert": {}
+  },
+  "lab.hba1c": {
+   "label": "HbA1c",
+   "unit": "pct",
+   "loinc": "4548-4",
+   "loinc_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+   "convert": {}
+  },
+  "lab.eag": {
+   "label": "Estimated average glucose",
+   "unit": "mg_dL",
+   "loinc": "27353-2",
+   "loinc_name": "Glucose mean value [Mass/volume] in Blood Estimated from glycated hemoglobin",
+   "convert": {
+    "mmol_L": 18.016
+   }
+  },
+  "lab.insulin": {
+   "label": "Insulin",
+   "unit": "uIU_mL",
+   "loinc": "20448-7",
+   "loinc_name": "Insulin [Units/volume] in Serum or Plasma",
+   "convert": {
+    "mIU_L": 1,
+    "pmol_L": 0.144
+   }
+  },
+  "lab.c_peptide": {
+   "label": "C-peptide",
+   "unit": "ng_mL",
+   "loinc": "1986-9",
+   "loinc_name": "C peptide [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "nmol_L": 3.02,
+    "pmol_L": 0.00302
+   }
+  },
+  "lab.fructosamine": {
+   "label": "Fructosamine",
+   "unit": "umol_L",
+   "loinc": "15069-8",
+   "loinc_name": "Fructosamine [Moles/volume] in Serum or Plasma",
+   "convert": {}
+  },
+  "lab.tsh": {
+   "label": "TSH",
+   "unit": "mIU_L",
+   "loinc": "3016-3",
+   "loinc_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+   "convert": {
+    "uIU_mL": 1
+   }
+  },
+  "lab.free_t4": {
+   "label": "Free T4",
+   "unit": "ng_dL",
+   "loinc": "3024-7",
+   "loinc_name": "Thyroxine (T4) free [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "pmol_L": 0.07769
+   }
+  },
+  "lab.free_t3": {
+   "label": "Free T3",
+   "unit": "pg_mL",
+   "loinc": "3051-0",
+   "loinc_name": "Triiodothyronine (T3) Free [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "pmol_L": 0.651
+   }
+  },
+  "lab.t4_total": {
+   "label": "Total T4",
+   "unit": "ug_dL",
+   "loinc": "3026-2",
+   "loinc_name": "Thyroxine (T4) [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "nmol_L": 0.07769
+   }
+  },
+  "lab.t3_total": {
+   "label": "Total T3",
+   "unit": "ng_dL",
+   "loinc": "3053-6",
+   "loinc_name": "Triiodothyronine (T3) [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "nmol_L": 65.1
+   }
+  },
+  "lab.reverse_t3": {
+   "label": "Reverse T3",
+   "unit": "ng_dL",
+   "loinc": "3052-8",
+   "loinc_name": "Triiodothyronine (T3).reverse [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "nmol_L": 65.1,
+    "pg_mL": 0.1
+   }
+  },
+  "lab.t3_uptake": {
+   "label": "T3 uptake",
+   "unit": "pct",
+   "loinc": "3050-2",
+   "loinc_name": "Triiodothyronine resin uptake (T3RU) in Serum or Plasma",
+   "convert": {}
+  },
+  "lab.tpo_ab": {
+   "label": "Thyroid peroxidase antibodies",
+   "unit": "IU_mL",
+   "loinc": "8099-4",
+   "loinc_name": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma",
+   "convert": {
+    "kIU_L": 1
+   }
+  },
+  "lab.tg_ab": {
+   "label": "Thyroglobulin antibodies",
+   "unit": "IU_mL",
+   "loinc": "8098-6",
+   "loinc_name": "Thyroglobulin Ab [Units/volume] in Serum or Plasma",
+   "convert": {
+    "kIU_L": 1
+   }
+  },
+  "lab.iron": {
+   "label": "Iron",
+   "unit": "ug_dL",
+   "loinc": "2498-4",
+   "loinc_name": "Iron [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "umol_L": 5.585
+   }
+  },
+  "lab.tibc": {
+   "label": "Total iron-binding capacity",
+   "unit": "ug_dL",
+   "loinc": "2500-7",
+   "loinc_name": "Iron binding capacity [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "umol_L": 5.585
+   }
+  },
+  "lab.uibc": {
+   "label": "Unsaturated iron-binding capacity",
+   "unit": "ug_dL",
+   "loinc": "2501-5",
+   "loinc_name": "Iron binding capacity.unsaturated [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "umol_L": 5.585
+   }
+  },
+  "lab.transferrin_saturation": {
+   "label": "Transferrin saturation",
+   "unit": "pct",
+   "loinc": "2502-3",
+   "loinc_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+   "convert": {}
+  },
+  "lab.ferritin": {
+   "label": "Ferritin",
+   "unit": "ng_mL",
+   "loinc": "2276-4",
+   "loinc_name": "Ferritin [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "ug_L": 1
+   }
+  },
+  "lab.transferrin": {
+   "label": "Transferrin",
+   "unit": "mg_dL",
+   "loinc": "3034-6",
+   "loinc_name": "Transferrin [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "g_L": 100
+   }
+  },
+  "lab.vitamin_b12": {
+   "label": "Vitamin B12",
+   "unit": "pg_mL",
+   "loinc": "2132-9",
+   "loinc_name": "Cobalamin (Vitamin B12) [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "pmol_L": 1.355,
+    "ng_L": 1
+   }
+  },
+  "lab.folate": {
+   "label": "Folate",
+   "unit": "ng_mL",
+   "loinc": "2284-8",
+   "loinc_name": "Folate [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "nmol_L": 0.4414
+   }
+  },
+  "lab.folate_rbc": {
+   "label": "Folate, red blood cells",
+   "unit": "ng_mL",
+   "loinc": "2283-0",
+   "loinc_name": "Folate [Mass/volume] in Red Blood Cells",
+   "convert": {
+    "nmol_L": 0.4414
+   }
+  },
+  "lab.vitamin_d_25oh": {
+   "label": "Vitamin D (25-hydroxy)",
+   "unit": "ng_mL",
+   "loinc": "62292-8",
+   "loinc_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "nmol_L": 0.4006
+   }
+  },
+  "lab.vitamin_d3_25oh": {
+   "label": "Vitamin D3 (25-hydroxy)",
+   "unit": "ng_mL",
+   "loinc": "1989-3",
+   "loinc_name": "25-hydroxyvitamin D3 [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "nmol_L": 0.4006
+   }
+  },
+  "lab.vitamin_d2_25oh": {
+   "label": "Vitamin D2 (25-hydroxy)",
+   "unit": "ng_mL",
+   "loinc": "49054-0",
+   "loinc_name": "25-hydroxyvitamin D2 [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "nmol_L": 0.4161
+   }
+  },
+  "lab.vitamin_d_125": {
+   "label": "Vitamin D (1,25-dihydroxy)",
+   "unit": "pg_mL",
+   "loinc": "1649-3",
+   "loinc_name": "Calcitriol [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "pmol_L": 0.4166
+   }
+  },
+  "lab.mma": {
+   "label": "Methylmalonic acid",
+   "unit": "nmol_L",
+   "loinc": "13964-2",
+   "loinc_name": "Methylmalonate [Moles/volume] in Serum or Plasma",
+   "convert": {
+    "umol_L": 1000
+   }
+  },
+  "lab.homocysteine": {
+   "label": "Homocysteine",
+   "unit": "umol_L",
+   "loinc": "13965-9",
+   "loinc_name": "Homocysteine [Moles/volume] in Serum or Plasma",
+   "convert": {}
+  },
+  "lab.zinc": {
+   "label": "Zinc",
+   "unit": "ug_dL",
+   "loinc": "5763-8",
+   "loinc_name": "Zinc [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "umol_L": 6.538
+   }
+  },
+  "lab.copper": {
+   "label": "Copper",
+   "unit": "ug_dL",
+   "loinc": "5631-7",
+   "loinc_name": "Copper [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "umol_L": 6.355
+   }
+  },
+  "lab.selenium": {
+   "label": "Selenium",
+   "unit": "ug_L",
+   "loinc": "5724-0",
+   "loinc_name": "Selenium [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "umol_L": 78.97
+   }
+  },
+  "lab.vitamin_a": {
+   "label": "Vitamin A",
+   "unit": "ug_dL",
+   "loinc": "2923-1",
+   "loinc_name": "Retinol [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "umol_L": 28.65
+   }
+  },
+  "lab.vitamin_e": {
+   "label": "Vitamin E",
+   "unit": "mg_L",
+   "loinc": "1823-4",
+   "loinc_name": "Alpha tocopherol [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "umol_L": 0.4307
+   }
+  },
+  "lab.vitamin_b6": {
+   "label": "Vitamin B6",
+   "unit": "ug_L",
+   "loinc": "30552-4",
+   "loinc_name": "Pyridoxal phosphate [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "ng_mL": 1,
+    "nmol_L": 0.2471
+   }
+  },
+  "lab.vitamin_c": {
+   "label": "Vitamin C",
+   "unit": "mg_dL",
+   "loinc": "1903-4",
+   "loinc_name": "Ascorbate [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "umol_L": 0.01761
+   }
+  },
+  "lab.omega3_index": {
+   "label": "Omega-3 index",
+   "unit": "pct",
+   "loinc": "88998-0",
+   "loinc_name": "Omega-3 (EPA+DHA) index in Serum or Plasma",
+   "convert": {}
+  },
+  "lab.omega3_total": {
+   "label": "Omega-3 total",
+   "unit": "pct",
+   "loinc": "90911-9",
+   "loinc_name": "Eicosapentaenoate (C20:5w3)+Docosapentaenate (C22:5w3)+Docosahexaenoate (C22:6w3)/Fatty acids.C14-C22 in Blood",
+   "convert": {}
+  },
+  "lab.omega6_omega3_ratio": {
+   "label": "Omega-6 to omega-3 ratio",
+   "unit": "ratio",
+   "loinc": "90910-1",
+   "loinc_name": "Omega 6 fatty acids (w6)/Omega 3 fatty acids (w3) [Mass Ratio] in Blood",
+   "convert": {}
+  },
+  "lab.aa_epa_ratio": {
+   "label": "Arachidonic acid to EPA ratio",
+   "unit": "ratio",
+   "loinc": "90909-3",
+   "loinc_name": "Arachidonate (C20:4w6)/Eicosapentaenoate (C20:5w3) [Mass Ratio] in Blood",
+   "convert": {}
+  },
+  "lab.hs_crp": {
+   "label": "hs-CRP",
+   "unit": "mg_L",
+   "loinc": "30522-7",
+   "loinc_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+   "convert": {
+    "mg_dL": 10
+   }
+  },
+  "lab.crp": {
+   "label": "C-reactive protein",
+   "unit": "mg_L",
+   "loinc": "1988-5",
+   "loinc_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "mg_dL": 10
+   }
+  },
+  "lab.esr": {
+   "label": "Sedimentation rate",
+   "unit": "mm_h",
+   "loinc": "4537-7",
+   "loinc_name": "Erythrocyte [Sedimentation Rate] in Blood by Westergren method",
+   "convert": {}
+  },
+  "lab.fibrinogen": {
+   "label": "Fibrinogen",
+   "unit": "mg_dL",
+   "loinc": "3255-7",
+   "loinc_name": "Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay",
+   "convert": {
+    "g_L": 100
+   }
+  },
+  "lab.ana": {
+   "label": "Antinuclear antibodies",
+   "unit": "text",
+   "loinc": "8061-4",
+   "loinc_name": "Nuclear Ab [Presence] in Serum",
+   "convert": {}
+  },
+  "lab.rheumatoid_factor": {
+   "label": "Rheumatoid factor",
+   "unit": "IU_mL",
+   "loinc": "11572-5",
+   "loinc_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+   "convert": {
+    "kIU_L": 1
+   }
+  },
+  "lab.ccp_ab": {
+   "label": "Cyclic citrullinated peptide antibodies",
+   "unit": "U_mL",
+   "loinc": "32218-0",
+   "loinc_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum by Immunoassay",
+   "convert": {}
+  },
+  "lab.ttg_iga": {
+   "label": "Tissue transglutaminase IgA",
+   "unit": "U_mL",
+   "loinc": "31017-7",
+   "loinc_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+   "convert": {}
+  },
+  "lab.iga": {
+   "label": "Immunoglobulin A",
+   "unit": "mg_dL",
+   "loinc": "2458-8",
+   "loinc_name": "IgA [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "g_L": 100
+   }
+  },
+  "lab.ige": {
+   "label": "Immunoglobulin E",
+   "unit": "IU_mL",
+   "loinc": "19113-0",
+   "loinc_name": "IgE [Units/volume] in Serum or Plasma",
+   "convert": {
+    "kIU_L": 1
+   }
+  },
+  "lab.testosterone_total": {
+   "label": "Total testosterone",
+   "unit": "ng_dL",
+   "loinc": "2986-8",
+   "loinc_name": "Testosterone [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "nmol_L": 28.84
+   }
+  },
+  "lab.testosterone_free": {
+   "label": "Free testosterone",
+   "unit": "pg_mL",
+   "loinc": "2991-8",
+   "loinc_name": "Testosterone Free [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "pmol_L": 0.2884,
+    "ng_dL": 10
+   }
+  },
+  "lab.testosterone_bioavailable": {
+   "label": "Bioavailable testosterone",
+   "unit": "ng_dL",
+   "loinc": "2990-0",
+   "loinc_name": "Testosterone.free+weakly bound [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "nmol_L": 28.84
+   }
+  },
+  "lab.shbg": {
+   "label": "Sex hormone-binding globulin",
+   "unit": "nmol_L",
+   "loinc": "13967-5",
+   "loinc_name": "Sex hormone binding globulin [Moles/volume] in Serum or Plasma",
+   "convert": {}
+  },
+  "lab.dhea_s": {
+   "label": "DHEA-S",
+   "unit": "ug_dL",
+   "loinc": "2191-5",
+   "loinc_name": "Dehydroepiandrosterone sulfate (DHEA-S) [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "umol_L": 36.85
+   }
+  },
+  "lab.dht": {
+   "label": "Dihydrotestosterone",
+   "unit": "ng_dL",
+   "loinc": "1848-1",
+   "loinc_name": "Androstanolone [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "pg_mL": 0.1,
+    "nmol_L": 29.04
+   }
+  },
+  "lab.cortisol": {
+   "label": "Cortisol",
+   "unit": "ug_dL",
+   "loinc": "2143-6",
+   "loinc_name": "Cortisol [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "nmol_L": 0.03625
+   }
+  },
+  "lab.estradiol": {
+   "label": "Estradiol",
+   "unit": "pg_mL",
+   "loinc": "2243-4",
+   "loinc_name": "Estradiol (E2) [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "pmol_L": 0.2724
+   }
+  },
+  "lab.progesterone": {
+   "label": "Progesterone",
+   "unit": "ng_mL",
+   "loinc": "2839-9",
+   "loinc_name": "Progesterone [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "nmol_L": 0.3145
+   }
+  },
+  "lab.fsh": {
+   "label": "FSH",
+   "unit": "mIU_mL",
+   "loinc": "15067-2",
+   "loinc_name": "Follitropin [Units/volume] in Serum or Plasma",
+   "convert": {
+    "IU_L": 1
+   }
+  },
+  "lab.lh": {
+   "label": "LH",
+   "unit": "mIU_mL",
+   "loinc": "10501-5",
+   "loinc_name": "Lutropin [Units/volume] in Serum or Plasma",
+   "convert": {
+    "IU_L": 1
+   }
+  },
+  "lab.prolactin": {
+   "label": "Prolactin",
+   "unit": "ng_mL",
+   "loinc": "2842-3",
+   "loinc_name": "Prolactin [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "ug_L": 1
+   }
+  },
+  "lab.amh": {
+   "label": "Anti-Müllerian hormone",
+   "unit": "ng_mL",
+   "loinc": "38476-8",
+   "loinc_name": "Mullerian inhibiting substance [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "pmol_L": 0.14
+   }
+  },
+  "lab.hcg": {
+   "label": "hCG (quantitative)",
+   "unit": "mIU_mL",
+   "loinc": "21198-7",
+   "loinc_name": "Choriogonadotropin.beta subunit [Units/volume] in Serum or Plasma",
+   "convert": {
+    "IU_L": 1
+   }
+  },
+  "lab.hcg_qual": {
+   "label": "Pregnancy test",
+   "unit": "text",
+   "loinc": "2118-8",
+   "loinc_name": "Choriogonadotropin [Presence] in Serum or Plasma",
+   "convert": {}
+  },
+  "lab.igf1": {
+   "label": "IGF-1",
+   "unit": "ng_mL",
+   "loinc": "2484-4",
+   "loinc_name": "Insulin-like growth factor-I [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "nmol_L": 7.649
+   }
+  },
+  "lab.pth": {
+   "label": "Parathyroid hormone",
+   "unit": "pg_mL",
+   "loinc": "2731-8",
+   "loinc_name": "Parathyrin.intact [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "pmol_L": 9.425,
+    "ng_L": 1
+   }
+  },
+  "lab.psa_total": {
+   "label": "PSA",
+   "unit": "ng_mL",
+   "loinc": "2857-1",
+   "loinc_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "ug_L": 1
+   }
+  },
+  "lab.psa_free": {
+   "label": "Free PSA",
+   "unit": "ng_mL",
+   "loinc": "10886-0",
+   "loinc_name": "Prostate Specific Ag Free [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "ug_L": 1
+   }
+  },
+  "lab.psa_free_pct": {
+   "label": "Free PSA (percent)",
+   "unit": "pct",
+   "loinc": "12841-3",
+   "loinc_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+   "convert": {}
+  },
+  "lab.nt_probnp": {
+   "label": "NT-proBNP",
+   "unit": "pg_mL",
+   "loinc": "33762-6",
+   "loinc_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "ng_L": 1,
+    "pmol_L": 8.457
+   }
+  },
+  "lab.bnp": {
+   "label": "BNP",
+   "unit": "pg_mL",
+   "loinc": "30934-4",
+   "loinc_name": "Natriuretic peptide B [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "ng_L": 1,
+    "pmol_L": 3.464
+   }
+  },
+  "lab.troponin_i_hs": {
+   "label": "Troponin I (high sensitivity)",
+   "unit": "ng_L",
+   "loinc": "89579-7",
+   "loinc_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+   "convert": {
+    "pg_mL": 1,
+    "ng_mL": 1000
+   }
+  },
+  "lab.troponin_t_hs": {
+   "label": "Troponin T (high sensitivity)",
+   "unit": "ng_L",
+   "loinc": "67151-1",
+   "loinc_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+   "convert": {
+    "pg_mL": 1,
+    "ng_mL": 1000
+   }
+  },
+  "lab.leptin": {
+   "label": "Leptin",
+   "unit": "ng_mL",
+   "loinc": "21365-2",
+   "loinc_name": "Leptin [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "ug_L": 1
+   }
+  },
+  "lab.adiponectin": {
+   "label": "Adiponectin",
+   "unit": "ug_mL",
+   "loinc": "47828-9",
+   "loinc_name": "Adiponectin [Mass/volume] in Serum or Plasma",
+   "convert": {
+    "mg_L": 1
+   }
+  },
+  "lab.pt": {
+   "label": "Prothrombin time",
+   "unit": "s",
+   "loinc": "5902-2",
+   "loinc_name": "Prothrombin time (PT)",
+   "convert": {}
+  },
+  "lab.inr": {
+   "label": "INR",
+   "unit": "ratio",
+   "loinc": "6301-6",
+   "loinc_name": "INR in Platelet poor plasma by Coagulation assay",
+   "convert": {}
+  },
+  "lab.aptt": {
+   "label": "Partial thromboplastin time",
+   "unit": "s",
+   "loinc": "14979-9",
+   "loinc_name": "aPTT in Platelet poor plasma by Coagulation assay",
+   "convert": {}
+  },
+  "lab.urine_specific_gravity": {
+   "label": "Urine specific gravity",
+   "unit": "sg",
+   "loinc": "5811-5",
+   "loinc_name": "Specific gravity of Urine by Test strip",
+   "convert": {}
+  },
+  "lab.urine_ph": {
+   "label": "Urine pH",
+   "unit": "pH",
+   "loinc": "5803-2",
+   "loinc_name": "pH of Urine by Test strip",
+   "convert": {}
+  },
+  "lab.urine_protein": {
+   "label": "Urine protein (dipstick)",
+   "unit": "text",
+   "loinc": "5804-0",
+   "loinc_name": "Protein [Mass/volume] in Urine by Test strip",
+   "convert": {}
+  },
+  "lab.urine_glucose": {
+   "label": "Urine glucose (dipstick)",
+   "unit": "text",
+   "loinc": "5792-7",
+   "loinc_name": "Glucose [Mass/volume] in Urine by Test strip",
+   "convert": {}
+  },
+  "lab.urine_ketones": {
+   "label": "Urine ketones (dipstick)",
+   "unit": "text",
+   "loinc": "5797-6",
+   "loinc_name": "Ketones [Mass/volume] in Urine by Test strip",
+   "convert": {}
+  },
+  "lab.urine_blood": {
+   "label": "Urine blood (dipstick)",
+   "unit": "text",
+   "loinc": "5794-3",
+   "loinc_name": "Hemoglobin [Presence] in Urine by Test strip",
+   "convert": {}
+  },
+  "lab.urine_leukocyte_esterase": {
+   "label": "Urine leukocyte esterase",
+   "unit": "text",
+   "loinc": "5799-2",
+   "loinc_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+   "convert": {}
+  },
+  "lab.urine_nitrite": {
+   "label": "Urine nitrite",
+   "unit": "text",
+   "loinc": "5802-4",
+   "loinc_name": "Nitrite [Presence] in Urine by Test strip",
+   "convert": {}
+  },
+  "lab.urine_bilirubin": {
+   "label": "Urine bilirubin",
+   "unit": "text",
+   "loinc": "5770-3",
+   "loinc_name": "Bilirubin.total [Presence] in Urine by Test strip",
+   "convert": {}
+  },
+  "lab.urine_urobilinogen": {
+   "label": "Urine urobilinogen",
+   "unit": "text",
+   "loinc": "5818-0",
+   "loinc_name": "Urobilinogen [Presence] in Urine by Test strip",
+   "convert": {}
+  },
+  "lab.urine_color": {
+   "label": "Urine colour",
+   "unit": "text",
+   "loinc": "5778-6",
+   "loinc_name": "Color of Urine",
+   "convert": {}
+  },
+  "lab.urine_appearance": {
+   "label": "Urine appearance",
+   "unit": "text",
+   "loinc": "5767-9",
+   "loinc_name": "Appearance of Urine",
+   "convert": {}
+  },
+  "lab.urine_wbc": {
+   "label": "Urine white cells (microscopy)",
+   "unit": "text",
+   "loinc": "5821-4",
+   "loinc_name": "Leukocytes [#/area] in Urine sediment by Microscopy high power field",
+   "convert": {}
+  },
+  "lab.urine_rbc": {
+   "label": "Urine red cells (microscopy)",
+   "unit": "text",
+   "loinc": "13945-1",
+   "loinc_name": "Erythrocytes [#/area] in Urine sediment by Microscopy high power field",
+   "convert": {}
+  },
+  "lab.urine_albumin": {
+   "label": "Urine albumin",
+   "unit": "mg_L",
+   "loinc": "14957-5",
+   "loinc_name": "Microalbumin [Mass/volume] in Urine",
+   "convert": {
+    "mg_dL": 10,
+    "ug_mL": 1
+   }
+  },
+  "lab.urine_creatinine": {
+   "label": "Urine creatinine",
+   "unit": "mg_dL",
+   "loinc": "2161-8",
+   "loinc_name": "Creatinine [Mass/volume] in Urine",
+   "convert": {
+    "mmol_L": 11.31,
+    "umol_L": 0.01131
+   }
+  },
+  "lab.urine_acr": {
+   "label": "Urine albumin to creatinine ratio",
+   "unit": "mg_g",
+   "loinc": "9318-7",
+   "loinc_name": "Albumin/Creatinine [Mass Ratio] in Urine",
+   "convert": {
+    "ug_mg": 1,
+    "mg_mmol": 8.84
+   }
+  },
+  "lab.hiv": {
+   "label": "HIV test",
+   "unit": "text",
+   "loinc": "56888-1",
+   "loinc_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma by Immunoassay",
+   "convert": {}
+  },
+  "lab.rpr": {
+   "label": "RPR or VDRL (syphilis screen)",
+   "unit": "text",
+   "loinc": "20507-0",
+   "loinc_name": "Reagin Ab [Presence] in Serum by RPR",
+   "convert": {}
+  },
+  "lab.syphilis_tp_ab": {
+   "label": "Syphilis antibodies (treponemal)",
+   "unit": "text",
+   "loinc": "47236-5",
+   "loinc_name": "Treponema pallidum IgG+IgM Ab [Presence] in Serum or Plasma by Immunoassay",
+   "convert": {}
+  },
+  "lab.chlamydia": {
+   "label": "Chlamydia test",
+   "unit": "text",
+   "loinc": "43304-5",
+   "loinc_name": "Chlamydia trachomatis rRNA [Presence] in Specimen by NAA with probe detection",
+   "convert": {}
+  },
+  "lab.gonorrhea": {
+   "label": "Gonorrhea test",
+   "unit": "text",
+   "loinc": "43305-2",
+   "loinc_name": "Neisseria gonorrhoeae rRNA [Presence] in Specimen by NAA with probe detection",
+   "convert": {}
+  },
+  "lab.hsv1_igg": {
+   "label": "Herpes simplex 1 antibodies (IgG)",
+   "unit": "text",
+   "loinc": "51916-5",
+   "loinc_name": "Herpes simplex virus 1 IgG Ab [Presence] in Serum or Plasma by Immunoassay",
+   "convert": {}
+  },
+  "lab.hsv2_igg": {
+   "label": "Herpes simplex 2 antibodies (IgG)",
+   "unit": "text",
+   "loinc": "43180-9",
+   "loinc_name": "Herpes simplex virus 2 IgG Ab [Presence] in Serum or Plasma by Immunoassay",
+   "convert": {}
+  },
+  "lab.hpv_high_risk": {
+   "label": "HPV (high risk)",
+   "unit": "text",
+   "loinc": "30167-1",
+   "loinc_name": "Human papilloma virus 16+18+31+33+35+39+45+51+52+56+58+59+68 DNA [Presence] in Cervix by Probe with signal amplification",
+   "convert": {}
+  },
+  "lab.trichomonas": {
+   "label": "Trichomonas test",
+   "unit": "text",
+   "loinc": "46154-1",
+   "loinc_name": "Trichomonas vaginalis rRNA [Presence] in Specimen by NAA with probe detection",
+   "convert": {}
+  },
+  "lab.hep_b_sag": {
+   "label": "Hepatitis B surface antigen",
+   "unit": "text",
+   "loinc": "5196-1",
+   "loinc_name": "Hepatitis B virus surface Ag [Presence] in Serum or Plasma by Immunoassay",
+   "convert": {}
+  },
+  "lab.hep_b_sab": {
+   "label": "Hepatitis B surface antibodies",
+   "unit": "text",
+   "loinc": "10900-9",
+   "loinc_name": "Hepatitis B virus surface Ab [Presence] in Serum by Immunoassay",
+   "convert": {}
+  },
+  "lab.hep_c_ab": {
+   "label": "Hepatitis C antibodies",
+   "unit": "text",
+   "loinc": "13955-0",
+   "loinc_name": "Hepatitis C virus Ab [Presence] in Serum or Plasma by Immunoassay",
+   "convert": {}
+  },
+  "lab.blood_type": {
+   "label": "Blood type (ABO and Rh)",
+   "unit": "text",
+   "loinc": "882-1",
+   "loinc_name": "ABO and Rh group [Type] in Blood",
+   "convert": {}
+  },
+  "lab.abo": {
+   "label": "ABO group",
+   "unit": "text",
+   "loinc": "883-9",
+   "loinc_name": "ABO group [Type] in Blood",
+   "convert": {}
+  },
+  "lab.rh": {
+   "label": "Rh type",
+   "unit": "text",
+   "loinc": "10331-7",
+   "loinc_name": "Rh [Type] in Blood",
+   "convert": {}
+  },
+  "lab.lead": {
+   "label": "Lead (blood)",
+   "unit": "ug_dL",
+   "loinc": "5671-3",
+   "loinc_name": "Lead [Mass/volume] in Blood",
+   "convert": {
+    "umol_L": 20.72
+   }
+  },
+  "lab.mercury": {
+   "label": "Mercury (blood)",
+   "unit": "ug_L",
+   "loinc": "5685-3",
+   "loinc_name": "Mercury [Mass/volume] in Blood",
+   "convert": {
+    "nmol_L": 0.2006
+   }
+  },
+  "lab.apoe_genotype": {
+   "label": "APOE genotype",
+   "unit": "text",
+   "loinc": "21619-2",
+   "loinc_name": "APOE gene mutations found [Identifier] in Blood or Tissue by Targeted gene mutation analysis Nominal",
+   "convert": {}
+  }
+ }
+}

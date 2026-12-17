@@ -1,0 +1,5 @@
+Workout Timestamp,Live/On-Demand,Instructor Name,Length (minutes),Fitness Discipline,Type,Title,Class Timestamp,Total Output,Avg. Watts,Avg. Resistance,Avg. Cadence (RPM),Avg. Speed (mph),Distance (mi),Calories Burned,Avg. Heartrate,Avg. Incline,Avg. Pace (min/mi)
+2026-11-01 07:36 (EST),On Demand,Instructor A,30,Cycling,Intervals,30 min Intervals Ride,2026-10-28 06:00 (EDT),313,174,49%,80,19.63,9.82,430,148.34,,
+2026-11-01 08:10 (-05),On Demand,Instructor B,10,Stretching,Post-Ride Stretch,10 min Post-Ride Stretch,2026-10-20 06:00 (-04),,,,,,,22,,,
+2026-11-02 19:11 (-05),Live,Instructor C,20,Running,Intervals,20 min Intervals Run,2026-11-02 19:00 (-05),403,,,,7.62,2.54,278,144.82,1.21,7:52
+2026-11-02 21:30 (-05),On Demand,Instructor D,5,Meditation,Sleep,5 min Sleep Meditation,2026-10-01 21:00 (-04),,,,,,,,,,

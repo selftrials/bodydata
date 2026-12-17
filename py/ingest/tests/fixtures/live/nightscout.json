@@ -1,0 +1,149 @@
+{
+ "entries": [
+  {
+   "_id": "e1796821500000sgv",
+   "type": "sgv",
+   "date": 1796821500000,
+   "dateString": "2026-12-09T08:05:00-05:00",
+   "device": "xDrip-DexcomG6",
+   "utcOffset": -300,
+   "sgv": 131,
+   "direction": "Flat"
+  },
+  {
+   "_id": "e1796821200000sgv",
+   "type": "sgv",
+   "date": 1796821200000,
+   "dateString": "2026-12-09T08:00:00-05:00",
+   "device": "xDrip-DexcomG6",
+   "utcOffset": -300,
+   "sgv": 124,
+   "direction": "Flat"
+  },
+  {
+   "_id": "e1796821200000sgv",
+   "type": "sgv",
+   "date": 1796821200000,
+   "dateString": "2026-12-09T08:00:00-05:00",
+   "device": "xDrip-DexcomG6",
+   "utcOffset": -300,
+   "sgv": 124,
+   "direction": "Flat"
+  },
+  {
+   "_id": "e1796820900000sgv",
+   "type": "sgv",
+   "date": 1796820900000,
+   "dateString": "2026-12-09T07:55:00-05:00",
+   "device": "xDrip-DexcomG6",
+   "utcOffset": -300,
+   "sgv": 5,
+   "direction": "Flat"
+  },
+  {
+   "_id": "e1796790600000sgv",
+   "type": "sgv",
+   "date": 1796790600000,
+   "dateString": "2026-12-08T23:30:00-05:00",
+   "device": "loop://Ana's iPhone",
+   "utcOffset": -300,
+   "sgv": 98,
+   "direction": "Flat"
+  },
+  {
+   "_id": "e1796749800000mbg",
+   "type": "mbg",
+   "date": 1796749800000,
+   "dateString": "2026-12-08T12:10:00-05:00",
+   "device": "xDrip-DexcomG6",
+   "utcOffset": -300,
+   "mbg": 140
+  },
+  {
+   "_id": "e1796749200000cal",
+   "type": "cal",
+   "date": 1796749200000,
+   "dateString": "2026-12-08T12:00:00-05:00",
+   "device": "xDrip-DexcomG6",
+   "utcOffset": -300,
+   "slope": 1000
+  },
+  {
+   "_id": "e-nooffset",
+   "type": "sgv",
+   "sgv": 88,
+   "date": 1796727600000,
+   "dateString": "2026-12-08T11:00:00.000Z",
+   "device": "share2"
+  }
+ ],
+ "treatments": [
+  {
+   "_id": "t1",
+   "created_at": "2026-12-09T12:30:00.000Z",
+   "enteredBy": "loop://Ana's iPhone",
+   "utcOffset": 0,
+   "eventType": "Meal Bolus",
+   "carbs": 45,
+   "insulin": 4.5
+  },
+  {
+   "_id": "t1",
+   "created_at": "2026-12-09T12:30:00.000Z",
+   "enteredBy": "loop://Ana's iPhone",
+   "utcOffset": 0,
+   "eventType": "Meal Bolus",
+   "carbs": 45,
+   "insulin": 4.5
+  },
+  {
+   "_id": "t2",
+   "created_at": "2026-12-08T23:00:00.000Z",
+   "enteredBy": "loop://Ana's iPhone",
+   "utcOffset": 0,
+   "eventType": "Carb Correction",
+   "carbs": 15
+  },
+  {
+   "_id": "t3",
+   "created_at": "2026-12-09T03:30:00.000Z",
+   "enteredBy": "loop://Ana's iPhone",
+   "utcOffset": 0,
+   "eventType": "Snack Bolus",
+   "carbs": 20,
+   "insulin": 1.0
+  },
+  {
+   "_id": "t4",
+   "created_at": "2026-12-09T14:00:00.000Z",
+   "enteredBy": "loop://Ana's iPhone",
+   "utcOffset": 0,
+   "eventType": "Correction Bolus",
+   "insulin": 1.2
+  },
+  {
+   "_id": "t5",
+   "created_at": "2026-12-10T13:00:00.000Z",
+   "enteredBy": "loop://Ana's iPhone",
+   "utcOffset": 0,
+   "eventType": "Meal Bolus",
+   "carbs": 60,
+   "insulin": 6
+  },
+  {
+   "_id": "t6",
+   "created_at": "2026-12-08T14:00:00.000Z",
+   "enteredBy": "loop://Ana's iPhone",
+   "utcOffset": 0,
+   "eventType": "Temp Basal",
+   "duration": 30,
+   "absolute": 0.4
+  }
+ ],
+ "days": [
+  {
+   "start": "2026-12-08",
+   "end": "2026-12-09"
+  }
+ ]
+}

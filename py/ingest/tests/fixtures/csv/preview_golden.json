@@ -1,0 +1,220 @@
+{
+ "files": [
+  {
+   "file": "scale_wide.csv",
+   "mapping": {
+    "timestamp": "Time of Measurement",
+    "tz": "Europe/London",
+    "measures": [
+     {
+      "value": "Weight(lb)",
+      "type": "weight",
+      "unit": "lb"
+     },
+     {
+      "value": "Body Fat(%)",
+      "type": "body_fat",
+      "unit": "%"
+     }
+    ]
+   },
+   "rows": [
+    {
+     "shape": "sample",
+     "type": "weight",
+     "local": "2026-01-05T07:12:44",
+     "value": 83.188840658
+    },
+    {
+     "shape": "sample",
+     "type": "body_fat",
+     "local": "2026-01-05T07:12:44",
+     "value": 24.1
+    },
+    {
+     "shape": "sample",
+     "type": "weight",
+     "local": "2026-01-06T07:08:10",
+     "value": 82.962044473
+    },
+    {
+     "shape": "sample",
+     "type": "body_fat",
+     "local": "2026-01-06T07:08:10",
+     "value": 24
+    },
+    {
+     "shape": "sample",
+     "type": "weight",
+     "local": "2026-01-07T07:15:02",
+     "value": 83.052762947
+    },
+    {
+     "shape": "sample",
+     "type": "body_fat",
+     "local": "2026-01-07T07:15:02",
+     "value": 24.2
+    },
+    {
+     "shape": "sample",
+     "type": "weight",
+     "local": "2026-01-08T06:59:37",
+     "value": 82.644529814
+    },
+    {
+     "shape": "sample",
+     "type": "body_fat",
+     "local": "2026-01-08T06:59:37",
+     "value": 23.9
+    }
+   ]
+  },
+  {
+   "file": "health_long.csv",
+   "mapping": {
+    "timestamp": "date",
+    "value": "value",
+    "type_column": "type",
+    "unit_column": "unit",
+    "device_column": "source",
+    "tz": "Europe/Berlin",
+    "type_map": {
+     "HeartRate": "hr",
+     "HeartRateVariabilitySDNN": "hrv.sdnn",
+     "BodyMass": "weight",
+     "BodyFatPercentage": "body_fat",
+     "StepCount": "steps",
+     "OxygenSaturation": "spo2",
+     "RespiratoryRate": "resp_rate",
+     "BloodGlucose": "glucose"
+    }
+   },
+   "rows": [
+    {
+     "shape": "sample",
+     "type": "hr",
+     "local": "2026-02-02T06:58:00",
+     "value": 61
+    },
+    {
+     "shape": "sample",
+     "type": "hrv.sdnn",
+     "local": "2026-02-02T06:58:00",
+     "value": 48
+    },
+    {
+     "shape": "sample",
+     "type": "weight",
+     "local": "2026-02-02T07:05:00",
+     "value": 80.6
+    },
+    {
+     "shape": "sample",
+     "type": "body_fat",
+     "local": "2026-02-02T07:05:00",
+     "value": 21.4
+    },
+    {
+     "shape": "interval",
+     "type": "steps",
+     "local": "2026-02-02T08:00:00",
+     "value": 812
+    },
+    {
+     "shape": "sample",
+     "type": "spo2",
+     "local": "2026-02-02T23:40:00",
+     "value": 97
+    },
+    {
+     "shape": "sample",
+     "type": "resp_rate",
+     "local": "2026-02-02T23:40:00",
+     "value": 14.5
+    },
+    {
+     "shape": "sample",
+     "type": "glucose",
+     "local": "2026-02-03T07:10:00",
+     "value": 97.28424
+    }
+   ]
+  },
+  {
+   "file": "thermo_odd.csv",
+   "mapping": {
+    "timestamp": "Recorded",
+    "format": "%b %d, %Y %I:%M %p",
+    "tz": "America/Chicago",
+    "skip_rows": 2,
+    "measures": [
+     {
+      "value": "Temp (°F)",
+      "type": "body_temp",
+      "unit": "°F"
+     },
+     {
+      "value": "Weight (lbs)",
+      "type": "weight",
+      "unit": "lbs"
+     },
+     {
+      "value": "Resting pulse",
+      "type": "hr.resting",
+      "unit": "bpm"
+     }
+    ]
+   },
+   "rows": [
+    {
+     "shape": "sample",
+     "type": "body_temp",
+     "local": "2026-01-05T06:42:00",
+     "value": 36.4
+    },
+    {
+     "shape": "sample",
+     "type": "weight",
+     "local": "2026-01-05T06:42:00",
+     "value": 74.116993258
+    },
+    {
+     "shape": "daily",
+     "type": "hr.resting",
+     "local": "2026-01-05T06:42:00",
+     "value": 56
+    },
+    {
+     "shape": "sample",
+     "type": "body_temp",
+     "local": "2026-01-06T06:51:00",
+     "value": 36.45
+    },
+    {
+     "shape": "sample",
+     "type": "weight",
+     "local": "2026-01-06T06:51:00",
+     "value": 73.93555631
+    },
+    {
+     "shape": "daily",
+     "type": "hr.resting",
+     "local": "2026-01-06T06:51:00",
+     "value": 55
+    },
+    {
+     "shape": "sample",
+     "type": "body_temp",
+     "local": "2026-01-07T06:38:00",
+     "value": 36.35
+    },
+    {
+     "shape": "daily",
+     "type": "hr.resting",
+     "local": "2026-01-07T06:38:00",
+     "value": 57
+    }
+   ]
+  }
+ ]
+}

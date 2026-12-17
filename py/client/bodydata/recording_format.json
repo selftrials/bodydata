@@ -1,0 +1,1148 @@
+{
+ "format": "selftrials-paired-recording",
+ "format_version": "0.2.0",
+ "versions": [
+  "0.1.0",
+  "0.2.0"
+ ],
+ "sites": [
+  "finger",
+  "wrist",
+  "forearm",
+  "upper-arm",
+  "chest",
+  "waist",
+  "hip",
+  "lower-back",
+  "thigh",
+  "ankle",
+  "head",
+  "ear",
+  "other"
+ ],
+ "sides": [
+  "left",
+  "right"
+ ],
+ "site_words": {
+  "finger": [
+   "finger",
+   "fingertip",
+   "thumb"
+  ],
+  "wrist": [
+   "wrist"
+  ],
+  "forearm": [
+   "forearm"
+  ],
+  "upper-arm": [
+   "upper arm",
+   "upper-arm",
+   "bicep",
+   "biceps"
+  ],
+  "chest": [
+   "chest",
+   "sternum"
+  ],
+  "waist": [
+   "waist",
+   "belt"
+  ],
+  "hip": [
+   "hip"
+  ],
+  "lower-back": [
+   "lower back",
+   "lower-back",
+   "lumbar"
+  ],
+  "thigh": [
+   "thigh"
+  ],
+  "ankle": [
+   "ankle"
+  ],
+  "head": [
+   "head",
+   "forehead",
+   "scalp"
+  ],
+  "ear": [
+   "ear",
+   "earlobe",
+   "ear lobe"
+  ]
+ },
+ "form_factors": [
+  "ring",
+  "watch",
+  "band",
+  "armband",
+  "chest-strap",
+  "patch",
+  "headband",
+  "earbud",
+  "clip",
+  "research-logger",
+  "bedside",
+  "annotation"
+ ],
+ "sensor_kinds": [
+  "ppg",
+  "imu",
+  "ecg",
+  "temperature",
+  "eda",
+  "eeg",
+  "respiration",
+  "gas-analyser",
+  "other"
+ ],
+ "lights": [
+  "green",
+  "red",
+  "infrared",
+  "ambient"
+ ],
+ "processing": [
+  "raw",
+  "device-filtered",
+  "unknown"
+ ],
+ "polarity": [
+  "pulse-up",
+  "pulse-down",
+  "unknown"
+ ],
+ "settings": [
+  "lab",
+  "home",
+  "free-living"
+ ],
+ "hands": [
+  "left",
+  "right"
+ ],
+ "consent_bases": [
+  "written",
+  "dataset-licence",
+  "own"
+ ],
+ "session_kinds": [
+  "night",
+  "session"
+ ],
+ "roles": [
+  "reference",
+  "device"
+ ],
+ "made_by": [
+  "as-sold",
+  "reference",
+  "algorithm"
+ ],
+ "clock_kinds": [
+  "device",
+  "phone",
+  "logger"
+ ],
+ "scorers": [
+  "psg",
+  "eeg-headband"
+ ],
+ "stages": {
+  "wake": "wake",
+  "n1": "light",
+  "n2": "light",
+  "n3": "deep",
+  "light": "light",
+  "deep": "deep",
+  "rem": "rem",
+  "asleep": "asleep",
+  "unknown": "unknown"
+ },
+ "conditions": [
+  "sleep",
+  "rest",
+  "sedentary",
+  "walk",
+  "run",
+  "cycle",
+  "stairs",
+  "household",
+  "stress-task",
+  "free-living",
+  "other"
+ ],
+ "respiratory_events": [
+  "apnea-obstructive",
+  "apnea-central",
+  "apnea-mixed",
+  "hypopnea",
+  "desaturation",
+  "arousal",
+  "unknown"
+ ],
+ "energy_parts": [
+  "active",
+  "total"
+ ],
+ "rhythms": {
+  "sinus": "normal",
+  "sinus-bradycardia": "normal",
+  "atrial-fibrillation": "af",
+  "atrial-flutter": "other",
+  "atrial-bigeminy": "other",
+  "supraventricular-tachycardia": "other",
+  "junctional": "other",
+  "ventricular-bigeminy": "other",
+  "ventricular-trigeminy": "other",
+  "ventricular-tachycardia": "other",
+  "idioventricular": "other",
+  "paced": "other",
+  "other": "other",
+  "noise": "unreadable",
+  "unknown": "unreadable"
+ },
+ "kinds": {
+  "heart-rate": {
+   "label": "Heart rate",
+   "columns": [
+    [
+     "value",
+     "float64",
+     false
+    ]
+   ],
+   "units": [
+    "bpm"
+   ],
+   "timing": "grain",
+   "record": "hr",
+   "since": "0.1.0"
+  },
+  "beat-intervals": {
+   "label": "Beat-to-beat intervals",
+   "columns": [
+    [
+     "ms",
+     "float64",
+     false
+    ]
+   ],
+   "units": [
+    "ms"
+   ],
+   "timing": "beats",
+   "record": "hr.beat_interval",
+   "since": "0.1.0"
+  },
+  "hrv-rmssd": {
+   "label": "A device's own HRV over its own windows",
+   "columns": [
+    [
+     "value",
+     "float64",
+     false
+    ]
+   ],
+   "units": [
+    "ms"
+   ],
+   "timing": "grain",
+   "record": "hrv.rmssd",
+   "since": "0.1.0"
+  },
+  "ppg": {
+   "label": "Raw light (PPG)",
+   "columns": "channels",
+   "units": null,
+   "timing": "rate",
+   "record": null,
+   "since": "0.1.0"
+  },
+  "ecg": {
+   "label": "ECG",
+   "columns": "channels",
+   "units": [
+    "uV",
+    "mV"
+   ],
+   "timing": "rate",
+   "record": null,
+   "since": "0.1.0"
+  },
+  "motion": {
+   "label": "Acceleration",
+   "columns": [
+    [
+     "x",
+     "float64",
+     false
+    ],
+    [
+     "y",
+     "float64",
+     false
+    ],
+    [
+     "z",
+     "float64",
+     false
+    ]
+   ],
+   "units": [
+    "g",
+    "mg",
+    "m/s2",
+    "g/64"
+   ],
+   "timing": "rate",
+   "record": null,
+   "since": "0.1.0"
+  },
+  "sleep-stage": {
+   "label": "Sleep stages",
+   "columns": [
+    [
+     "end",
+     "timestamp",
+     false
+    ],
+    [
+     "stage",
+     "string",
+     false
+    ]
+   ],
+   "units": [
+    "stage"
+   ],
+   "timing": "spans",
+   "record": [
+    "sleep.stage.awake",
+    "sleep.stage.light",
+    "sleep.stage.deep",
+    "sleep.stage.rem",
+    "sleep.stage.asleep"
+   ],
+   "since": "0.1.0"
+  },
+  "spo2": {
+   "label": "Blood oxygen",
+   "columns": [
+    [
+     "value",
+     "float64",
+     false
+    ]
+   ],
+   "units": [
+    "%"
+   ],
+   "timing": "grain",
+   "record": "spo2",
+   "since": "0.1.0"
+  },
+  "skin-temperature": {
+   "label": "Skin temperature",
+   "columns": [
+    [
+     "value",
+     "float64",
+     false
+    ]
+   ],
+   "units": [
+    "degC"
+   ],
+   "timing": "grain",
+   "record": "skin_temp",
+   "since": "0.1.0"
+  },
+  "gyro": {
+   "label": "Rotation (gyroscope)",
+   "columns": [
+    [
+     "x",
+     "float64",
+     false
+    ],
+    [
+     "y",
+     "float64",
+     false
+    ],
+    [
+     "z",
+     "float64",
+     false
+    ]
+   ],
+   "units": [
+    "deg/s",
+    "rad/s"
+   ],
+   "timing": "rate",
+   "record": null,
+   "since": "0.2.0"
+  },
+  "eda": {
+   "label": "Skin conductance (EDA)",
+   "columns": [
+    [
+     "value",
+     "float64",
+     false
+    ]
+   ],
+   "units": [
+    "uS"
+   ],
+   "timing": "rate",
+   "record": "eda",
+   "since": "0.2.0"
+  },
+  "eeg": {
+   "label": "EEG",
+   "columns": "channels",
+   "units": [
+    "uV",
+    "mV"
+   ],
+   "timing": "rate",
+   "record": null,
+   "since": "0.2.0"
+  },
+  "steps": {
+   "label": "Steps counted over each grain",
+   "columns": [
+    [
+     "value",
+     "float64",
+     false
+    ]
+   ],
+   "units": [
+    "count"
+   ],
+   "timing": "grain",
+   "record": "steps",
+   "since": "0.2.0"
+  },
+  "step-events": {
+   "label": "The moment of each step, such as observers counting video",
+   "columns": [],
+   "units": [
+    "step"
+   ],
+   "timing": "events",
+   "record": null,
+   "since": "0.2.0"
+  },
+  "resp-rate": {
+   "label": "Breathing rate",
+   "columns": [
+    [
+     "value",
+     "float64",
+     false
+    ]
+   ],
+   "units": [
+    "breaths/min"
+   ],
+   "timing": "grain",
+   "record": "resp_rate",
+   "since": "0.2.0"
+  },
+  "breathing": {
+   "label": "Breathing waveform (belt, flow or nasal pressure)",
+   "columns": "channels",
+   "units": null,
+   "timing": "rate",
+   "record": null,
+   "since": "0.2.0"
+  },
+  "respiratory-event": {
+   "label": "Breathing events (apneas, hypopneas, desaturations)",
+   "columns": [
+    [
+     "end",
+     "timestamp",
+     false
+    ],
+    [
+     "event",
+     "string",
+     false
+    ]
+   ],
+   "units": [
+    "event"
+   ],
+   "timing": "spans",
+   "record": null,
+   "since": "0.2.0"
+  },
+  "energy": {
+   "label": "Energy burned over each grain",
+   "columns": [
+    [
+     "value",
+     "float64",
+     false
+    ]
+   ],
+   "units": [
+    "kcal"
+   ],
+   "timing": "grain",
+   "record": [
+    "active_energy",
+    "energy"
+   ],
+   "since": "0.2.0"
+  },
+  "gas-exchange": {
+   "label": "Oxygen taken up and carbon dioxide breathed out, per breath or per average the cart wrote",
+   "columns": [
+    [
+     "vo2",
+     "float64",
+     false
+    ],
+    [
+     "vco2",
+     "float64",
+     false
+    ]
+   ],
+   "units": [
+    "mL/min"
+   ],
+   "timing": "events",
+   "record": null,
+   "since": "0.2.0"
+  },
+  "condition": {
+   "label": "What the person was doing, from a fixed list, with the dataset's own words beside it",
+   "columns": [
+    [
+     "end",
+     "timestamp",
+     false
+    ],
+    [
+     "condition",
+     "string",
+     false
+    ],
+    [
+     "words",
+     "string",
+     true
+    ]
+   ],
+   "units": [
+    "condition"
+   ],
+   "timing": "spans",
+   "record": null,
+   "since": "0.2.0"
+  },
+  "rhythm": {
+   "label": "Heart rhythm over each span, from a fixed list, with the annotator's own code beside it",
+   "columns": [
+    [
+     "end",
+     "timestamp",
+     false
+    ],
+    [
+     "rhythm",
+     "string",
+     false
+    ],
+    [
+     "words",
+     "string",
+     true
+    ]
+   ],
+   "units": [
+    "rhythm"
+   ],
+   "timing": "spans",
+   "record": [
+    "rhythm.af",
+    "rhythm.normal",
+    "rhythm.other",
+    "rhythm.unreadable"
+   ],
+   "since": "0.2.0"
+  },
+  "label": {
+   "label": "Labelled spans in a named vocabulary (activity codes, protocol phases, rhythm annotations)",
+   "columns": [
+    [
+     "end",
+     "timestamp",
+     false
+    ],
+    [
+     "label",
+     "string",
+     false
+    ]
+   ],
+   "units": [
+    "label"
+   ],
+   "timing": "spans",
+   "record": null,
+   "since": "0.2.0"
+  },
+  "rating": {
+   "label": "A rating the person gave at a moment, on the scale the entry gives",
+   "columns": [
+    [
+     "value",
+     "float64",
+     false
+    ]
+   ],
+   "units": [
+    "level"
+   ],
+   "timing": "events",
+   "record": null,
+   "since": "0.2.0"
+  },
+  "record": {
+   "label": "A device's own numbers as Body Data Standard rows, typed from types.yaml",
+   "columns": [
+    [
+     "end",
+     "timestamp",
+     true
+    ],
+    [
+     "date",
+     "date",
+     true
+    ],
+    [
+     "type",
+     "string",
+     false
+    ],
+    [
+     "value",
+     "float64",
+     true
+    ],
+    [
+     "unit",
+     "string",
+     false
+    ],
+    [
+     "attrs",
+     "string",
+     true
+    ]
+   ],
+   "units": [
+    "record"
+   ],
+   "timing": "records",
+   "record": "any",
+   "since": "0.2.0"
+  }
+ },
+ "record_types": {
+  "hr": [
+   "sample",
+   "bpm"
+  ],
+  "hrv.rmssd": [
+   "sample",
+   "ms"
+  ],
+  "hrv.sdnn": [
+   "sample",
+   "ms"
+  ],
+  "spo2": [
+   "sample",
+   "pct"
+  ],
+  "resp_rate": [
+   "sample",
+   "breaths_min"
+  ],
+  "skin_temp": [
+   "sample",
+   "degC"
+  ],
+  "body_temp": [
+   "sample",
+   "degC"
+  ],
+  "weight": [
+   "sample",
+   "kg"
+  ],
+  "body_fat": [
+   "sample",
+   "pct"
+  ],
+  "bp.systolic": [
+   "sample",
+   "mmHg"
+  ],
+  "bp.diastolic": [
+   "sample",
+   "mmHg"
+  ],
+  "vo2max": [
+   "sample",
+   "ml_kg_min"
+  ],
+  "glucose": [
+   "sample",
+   "mg_dL"
+  ],
+  "basal_body_temp": [
+   "sample",
+   "degC"
+  ],
+  "lean_mass": [
+   "sample",
+   "kg"
+  ],
+  "fat_mass": [
+   "sample",
+   "kg"
+  ],
+  "muscle_mass": [
+   "sample",
+   "kg"
+  ],
+  "bone_mass": [
+   "sample",
+   "kg"
+  ],
+  "bone_density": [
+   "sample",
+   "g_cm2"
+  ],
+  "body_water": [
+   "sample",
+   "pct"
+  ],
+  "visceral_fat.mass": [
+   "sample",
+   "kg"
+  ],
+  "visceral_fat_level.inbody": [
+   "sample",
+   "score"
+  ],
+  "hr.beat_interval": [
+   "sample",
+   "ms"
+  ],
+  "hr.recovery": [
+   "sample",
+   "bpm"
+  ],
+  "cadence": [
+   "sample",
+   "steps_min"
+  ],
+  "met": [
+   "sample",
+   "met"
+  ],
+  "eda": [
+   "sample",
+   "uS"
+  ],
+  "sleep.session": [
+   "interval",
+   "s"
+  ],
+  "sleep.stage.awake": [
+   "interval",
+   "s"
+  ],
+  "sleep.stage.light": [
+   "interval",
+   "s"
+  ],
+  "sleep.stage.deep": [
+   "interval",
+   "s"
+  ],
+  "sleep.stage.rem": [
+   "interval",
+   "s"
+  ],
+  "sleep.stage.asleep": [
+   "interval",
+   "s"
+  ],
+  "workout": [
+   "interval",
+   "s"
+  ],
+  "steps": [
+   "interval",
+   "count"
+  ],
+  "active_energy": [
+   "interval",
+   "kcal"
+  ],
+  "energy": [
+   "interval",
+   "kcal"
+  ],
+  "distance": [
+   "interval",
+   "m"
+  ],
+  "mindful": [
+   "interval",
+   "s"
+  ],
+  "route": [
+   "interval",
+   "m"
+  ],
+  "ecg.recording": [
+   "interval",
+   "s"
+  ],
+  "rhythm.af": [
+   "interval",
+   "s"
+  ],
+  "rhythm.normal": [
+   "interval",
+   "s"
+  ],
+  "rhythm.other": [
+   "interval",
+   "s"
+  ],
+  "rhythm.unreadable": [
+   "interval",
+   "s"
+  ],
+  "rhythm.irregular_alert": [
+   "interval",
+   "s"
+  ],
+  "cycle.phase.menstrual": [
+   "interval",
+   "s"
+  ],
+  "cycle.phase.follicular": [
+   "interval",
+   "s"
+  ],
+  "cycle.phase.luteal": [
+   "interval",
+   "s"
+  ],
+  "steps.total": [
+   "daily",
+   "count"
+  ],
+  "active_energy.total": [
+   "daily",
+   "kcal"
+  ],
+  "sleep.duration": [
+   "daily",
+   "min"
+  ],
+  "sleep.stage.deep.duration": [
+   "daily",
+   "min"
+  ],
+  "sleep.stage.rem.duration": [
+   "daily",
+   "min"
+  ],
+  "sleep.stage.light.duration": [
+   "daily",
+   "min"
+  ],
+  "sleep.latency": [
+   "daily",
+   "min"
+  ],
+  "sleep.efficiency": [
+   "daily",
+   "pct"
+  ],
+  "sleep.midpoint": [
+   "daily",
+   "min"
+  ],
+  "hrv.rmssd.nightly": [
+   "daily",
+   "ms"
+  ],
+  "hr.resting": [
+   "daily",
+   "bpm"
+  ],
+  "hr.lowest.nightly": [
+   "daily",
+   "bpm"
+  ],
+  "rhythm.af_burden": [
+   "daily",
+   "pct"
+  ],
+  "resp_rate.nightly": [
+   "daily",
+   "breaths_min"
+  ],
+  "skin_temp.deviation": [
+   "daily",
+   "degC"
+  ],
+  "readiness.oura": [
+   "daily",
+   "score"
+  ],
+  "sleep_score.oura": [
+   "daily",
+   "score"
+  ],
+  "activity_score.oura": [
+   "daily",
+   "score"
+  ],
+  "recovery.whoop": [
+   "daily",
+   "pct"
+  ],
+  "strain.whoop": [
+   "daily",
+   "score"
+  ],
+  "sleep_performance.whoop": [
+   "daily",
+   "pct"
+  ],
+  "body_battery.garmin": [
+   "daily",
+   "score"
+  ],
+  "menstrual.flow": [
+   "daily",
+   "level"
+  ],
+  "mood": [
+   "daily",
+   "level"
+  ],
+  "strength.volume": [
+   "daily",
+   "kg"
+  ],
+  "energy.total": [
+   "daily",
+   "kcal"
+  ],
+  "active_minutes": [
+   "daily",
+   "min"
+  ],
+  "active_zone_minutes.fitbit": [
+   "daily",
+   "min"
+  ],
+  "intensity_minutes.garmin": [
+   "daily",
+   "min"
+  ],
+  "exercise_minutes.apple": [
+   "daily",
+   "min"
+  ],
+  "sleep.waso": [
+   "daily",
+   "min"
+  ],
+  "sleep.in_bed": [
+   "daily",
+   "min"
+  ],
+  "ahi": [
+   "daily",
+   "per_h"
+  ],
+  "odi": [
+   "daily",
+   "per_h"
+  ],
+  "ovulation.lh_test": [
+   "daily",
+   "level"
+  ],
+  "ovulation.day": [
+   "daily",
+   "level"
+  ],
+  "nutrition.energy": [
+   "daily",
+   "kcal"
+  ],
+  "nutrition.protein": [
+   "daily",
+   "g"
+  ],
+  "nutrition.carbs": [
+   "daily",
+   "g"
+  ],
+  "nutrition.fat": [
+   "daily",
+   "g"
+  ],
+  "nutrition.fiber": [
+   "daily",
+   "g"
+  ],
+  "nutrition.sugar": [
+   "daily",
+   "g"
+  ],
+  "nutrition.alcohol": [
+   "daily",
+   "g"
+  ],
+  "nutrition.sodium": [
+   "daily",
+   "mg"
+  ],
+  "nutrition.caffeine": [
+   "daily",
+   "mg"
+  ],
+  "nutrition.water": [
+   "daily",
+   "ml"
+  ],
+  "rating.energy": [
+   "daily",
+   "level"
+  ],
+  "rating.focus": [
+   "daily",
+   "level"
+  ],
+  "rating.soreness": [
+   "daily",
+   "level"
+  ],
+  "rating.stress": [
+   "daily",
+   "level"
+  ],
+  "rating.sleep_quality": [
+   "daily",
+   "level"
+  ],
+  "rating.bloating": [
+   "daily",
+   "level"
+  ],
+  "rating.heartburn": [
+   "daily",
+   "level"
+  ],
+  "rating.aches": [
+   "daily",
+   "level"
+  ],
+  "rating.itch": [
+   "daily",
+   "level"
+  ],
+  "rating.headache_day": [
+   "daily",
+   "yes_no"
+  ],
+  "spo2.nightly": [
+   "daily",
+   "pct"
+  ],
+  "skin_temp.nightly": [
+   "daily",
+   "degC"
+  ],
+  "sleep_score.garmin": [
+   "daily",
+   "score"
+  ],
+  "sleep_score.polar": [
+   "daily",
+   "score"
+  ],
+  "nightly_recharge.polar": [
+   "daily",
+   "score"
+  ],
+  "ans_charge.polar": [
+   "daily",
+   "score"
+  ],
+  "stress.garmin": [
+   "daily",
+   "score"
+  ],
+  "stress.fitbit": [
+   "daily",
+   "score"
+  ],
+  "stress.samsung": [
+   "daily",
+   "score"
+  ],
+  "stress.whoop": [
+   "daily",
+   "score"
+  ],
+  "readiness.fitbit": [
+   "daily",
+   "score"
+  ],
+  "energy_score.samsung": [
+   "daily",
+   "score"
+  ],
+  "training_readiness.garmin": [
+   "daily",
+   "score"
+  ],
+  "training_load.garmin": [
+   "daily",
+   "score"
+  ],
+  "training_load.polar": [
+   "daily",
+   "score"
+  ]
+ }
+}

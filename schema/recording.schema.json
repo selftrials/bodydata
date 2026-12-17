@@ -1,0 +1,1416 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://selftrials.com/schema/recording.schema.json",
+  "title": "Paired recording description (recording.json), format 0.2.0",
+  "description": "Written from schema/recording.yaml. One person's night or session, worn with several devices beside a reference. docs/paired-recording.md is the spec; bodydata.recording.check also checks the stream files, their hashes and their columns, which a schema cannot.",
+  "type": "object",
+  "required": [
+    "format",
+    "format_version",
+    "id",
+    "person",
+    "session",
+    "devices",
+    "reference",
+    "clocks",
+    "streams",
+    "licence",
+    "consent",
+    "digest",
+    "written_at",
+    "written_by"
+  ],
+  "properties": {
+    "format": {
+      "const": "selftrials-paired-recording"
+    },
+    "format_version": {
+      "type": "string",
+      "pattern": "^0\\.[0-9]+\\.[0-9]+$"
+    },
+    "id": {
+      "$ref": "#/$defs/slug"
+    },
+    "person": {
+      "type": "object",
+      "required": [
+        "pseudonym"
+      ],
+      "properties": {
+        "pseudonym": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$"
+        },
+        "sex": {
+          "enum": [
+            "female",
+            "male",
+            "other",
+            null
+          ]
+        },
+        "age_band": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{1,3}-[0-9]{1,3}$"
+        },
+        "skin_tone": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "scale",
+            "value"
+          ],
+          "properties": {
+            "scale": {
+              "enum": [
+                "MST",
+                "Fitzpatrick",
+                "ITA"
+              ]
+            },
+            "value": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          }
+        },
+        "dominant_hand": {
+          "enum": [
+            "left",
+            "right",
+            null
+          ]
+        },
+        "mass_kg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "session": {
+      "type": "object",
+      "required": [
+        "kind",
+        "start",
+        "end",
+        "tz_offset_min"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "night",
+            "session"
+          ]
+        },
+        "start": {
+          "$ref": "#/$defs/utc"
+        },
+        "end": {
+          "$ref": "#/$defs/utc"
+        },
+        "tz_offset_min": {
+          "type": "integer",
+          "minimum": -840,
+          "maximum": 840
+        },
+        "note": {
+          "type": "string"
+        },
+        "setting": {
+          "enum": [
+            "lab",
+            "home",
+            "free-living"
+          ]
+        },
+        "protocol": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "devices": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "model",
+          "firmware",
+          "role",
+          "route"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/slug"
+          },
+          "model": {
+            "type": "string",
+            "minLength": 1
+          },
+          "maker": {
+            "type": "string"
+          },
+          "firmware": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "worn": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "enum": [
+              "reference",
+              "device"
+            ]
+          },
+          "route": {
+            "type": "object",
+            "required": [
+              "name",
+              "tool",
+              "tool_version"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "tool": {
+                "type": "string"
+              },
+              "tool_version": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "form_factor": {
+            "enum": [
+              "ring",
+              "watch",
+              "band",
+              "armband",
+              "chest-strap",
+              "patch",
+              "headband",
+              "earbud",
+              "clip",
+              "research-logger",
+              "bedside",
+              "annotation"
+            ]
+          },
+          "placement": {
+            "type": "object",
+            "required": [
+              "site"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "site": {
+                "enum": [
+                  "finger",
+                  "wrist",
+                  "forearm",
+                  "upper-arm",
+                  "chest",
+                  "waist",
+                  "hip",
+                  "lower-back",
+                  "thigh",
+                  "ankle",
+                  "head",
+                  "ear",
+                  "other"
+                ]
+              },
+              "side": {
+                "enum": [
+                  "left",
+                  "right",
+                  null
+                ]
+              },
+              "dominant": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "detail": {
+                "type": "string"
+              }
+            }
+          },
+          "sensors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "kind"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/slug"
+                },
+                "kind": {
+                  "enum": [
+                    "ppg",
+                    "imu",
+                    "ecg",
+                    "temperature",
+                    "eda",
+                    "eeg",
+                    "respiration",
+                    "gas-analyser",
+                    "other"
+                  ]
+                },
+                "model": {
+                  "type": "string"
+                },
+                "maker": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "form_factor": {
+              "const": "annotation"
+            }
+          },
+          "required": [
+            "form_factor"
+          ]
+        },
+        "then": {
+          "properties": {
+            "route": {
+              "properties": {
+                "name": {
+                  "const": "annotated"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "required": [
+            "worn"
+          ]
+        }
+      }
+    },
+    "reference": {
+      "$ref": "#/$defs/slug"
+    },
+    "references": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/slug"
+      }
+    },
+    "clocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "to_utc_ms"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "device",
+              "phone",
+              "logger"
+            ]
+          },
+          "to_utc_ms": {
+            "type": "integer"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "streams": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "device",
+          "kind",
+          "made_by",
+          "unit",
+          "clock",
+          "file",
+          "rows",
+          "sha256",
+          "first",
+          "last"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}\\.[a-z0-9][a-z0-9-]{0,63}$"
+          },
+          "device": {
+            "$ref": "#/$defs/slug"
+          },
+          "kind": {
+            "enum": [
+              "heart-rate",
+              "beat-intervals",
+              "hrv-rmssd",
+              "ppg",
+              "ecg",
+              "motion",
+              "sleep-stage",
+              "spo2",
+              "skin-temperature",
+              "gyro",
+              "eda",
+              "eeg",
+              "steps",
+              "step-events",
+              "resp-rate",
+              "breathing",
+              "respiratory-event",
+              "energy",
+              "gas-exchange",
+              "condition",
+              "rhythm",
+              "label",
+              "rating",
+              "record"
+            ]
+          },
+          "made_by": {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "as-sold",
+                  "reference",
+                  "algorithm"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "from": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              }
+            },
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "algorithm"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "name",
+                "version",
+                "from"
+              ]
+            }
+          },
+          "unit": {
+            "type": "string"
+          },
+          "clock": {
+            "type": "string"
+          },
+          "sensor": {
+            "$ref": "#/$defs/slug"
+          },
+          "rate_hz": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "even": {
+            "type": "boolean"
+          },
+          "grain_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "stamp": {
+            "enum": [
+              "start",
+              "end"
+            ]
+          },
+          "channels": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "unit"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]{0,31}$"
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "light": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "wavelength_nm": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "led": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                },
+                "photodiode": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                }
+              }
+            }
+          },
+          "processing": {
+            "enum": [
+              "raw",
+              "device-filtered",
+              "unknown"
+            ]
+          },
+          "polarity": {
+            "enum": [
+              "pulse-up",
+              "pulse-down",
+              "unknown"
+            ]
+          },
+          "range_g": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "axes": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scored_by": {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "psg",
+                  "eeg-headband"
+                ]
+              },
+              "rules": {
+                "type": "string"
+              },
+              "scorers": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "part": {
+            "enum": [
+              "active",
+              "total"
+            ]
+          },
+          "vocabulary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scale": {
+            "type": "object",
+            "required": [
+              "min",
+              "max"
+            ],
+            "properties": {
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              }
+            }
+          },
+          "status_ok": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "note": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^streams/[a-z0-9.-]+\\.parquet$"
+          },
+          "rows": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "first": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/utc"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "last": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/utc"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "heart-rate",
+                    "hrv-rmssd",
+                    "spo2",
+                    "skin-temperature",
+                    "steps",
+                    "resp-rate",
+                    "energy"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "grain_s",
+                "stamp"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "ppg",
+                    "ecg",
+                    "motion",
+                    "gyro",
+                    "eda",
+                    "eeg",
+                    "breathing"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "rate_hz"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "ppg",
+                    "ecg",
+                    "eeg",
+                    "breathing"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "channels"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "heart-rate"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "bpm"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "beat-intervals"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "ms"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "hrv-rmssd"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "ms"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "ecg"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "uV",
+                    "mV"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "motion"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "g",
+                    "mg",
+                    "m/s2",
+                    "g/64"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "sleep-stage"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "stage"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "spo2"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "%"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "skin-temperature"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "degC"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "gyro"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "deg/s",
+                    "rad/s"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "eda"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "uS"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "eeg"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "uV",
+                    "mV"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "steps"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "count"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "step-events"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "step"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "resp-rate"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "breaths/min"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "respiratory-event"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "event"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "energy"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "kcal"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "gas-exchange"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "mL/min"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "condition"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "condition"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "rhythm"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "rhythm"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "label"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "label"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "rating"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "level"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "record"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "record"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "energy"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "part"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "label"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "vocabulary"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "rating"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "question",
+                "scale"
+              ]
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "kind",
+                "made_by"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "sleep-stage"
+                },
+                "made_by": {
+                  "properties": {
+                    "kind": {
+                      "const": "reference"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "scored_by"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "licence": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string"
+        }
+      }
+    },
+    "consent": {
+      "type": "object",
+      "required": [
+        "public",
+        "basis"
+      ],
+      "properties": {
+        "public": {
+          "type": "boolean"
+        },
+        "basis": {
+          "enum": [
+            "written",
+            "dataset-licence",
+            "own"
+          ]
+        },
+        "date": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "dataset": {
+          "type": "string"
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cite": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "originals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string"
+              },
+              "bytes": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "written_at": {
+      "$ref": "#/$defs/utc"
+    },
+    "written_by": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ]
+    }
+  },
+  "if": {
+    "properties": {
+      "format_version": {
+        "not": {
+          "pattern": "^0\\.1\\."
+        }
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "devices": {
+        "items": {
+          "if": {
+            "not": {
+              "required": [
+                "form_factor"
+              ],
+              "properties": {
+                "form_factor": {
+                  "const": "annotation"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "placement"
+            ]
+          }
+        }
+      },
+      "streams": {
+        "items": {
+          "properties": {
+            "channels": {
+              "items": {
+                "properties": {
+                  "light": {
+                    "enum": [
+                      "green",
+                      "red",
+                      "infrared",
+                      "ambient",
+                      null
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "ppg"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "channels": {
+                "items": {
+                  "required": [
+                    "light"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
+    }
+  }
+}

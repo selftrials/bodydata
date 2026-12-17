@@ -1,0 +1,438 @@
+# Each type in types.yaml beside its nearest equivalent in four other standards; `standards` says what each key holds.
+# This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.
+checked: "2026-12-10"
+standards:
+  omh:
+    name: Open mHealth / IEEE 1752.1
+    url: https://github.com/openmhealth/schemas
+    id: "An Open mHealth schema id (omh:<name>:<version>), or the IEEE 1752.1 schema that replaced a deprecated one (opensource.ieee.org/omh/1752)"
+  loinc:
+    name: FHIR Observation (LOINC)
+    url: https://loinc.org
+    id: "The LOINC code a FHIR Observation carries as its code, with LOINC's long common name; its valueQuantity takes the UCUM code of the type's unit. Checked against LOINC 2.83 on tx.fhir.org"
+  healthkit:
+    name: Apple HealthKit
+    url: https://developer.apple.com/documentation/healthkit
+    id: "The identifier's raw string, as Health's export.xml writes it; Swift names it in lower camel case (HKQuantityTypeIdentifierHeartRate is .heartRate)"
+  health_connect:
+    name: Android Health Connect
+    url: https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/package-summary
+    id: "A record class in androidx.health.connect.client.records"
+qualifiers:
+  field: The part of the schema or record that holds the value
+  value: The category or enum value the schema or record must have
+  note: Where the equivalent differs from the type
+none: A type with no equivalent in any of the four says why; a standard left out of a type has no equivalent for it
+labs: Lab markers carry their LOINC codes in labs.yaml under each marker's `loinc`
+
+types:
+  # --- samples ---
+  hr:
+    omh: {id: "omh:heart-rate:3.0"}
+    loinc: {code: "8867-4", name: Heart rate}
+    healthkit: {id: HKQuantityTypeIdentifierHeartRate}
+    health_connect: {id: HeartRateRecord}
+  hrv.rmssd:
+    healthkit: {id: HKQuantityTypeIdentifierHeartRateVariabilityRMSSD, note: New in iOS 27}
+    health_connect: {id: HeartRateVariabilityRmssdRecord}
+  hrv.sdnn:
+    loinc: {code: "112429-6", name: "Heart rate variability SDNN [Time]"}
+    healthkit: {id: HKQuantityTypeIdentifierHeartRateVariabilitySDNN}
+  spo2:
+    omh: {id: "omh:oxygen-saturation:3.0"}
+    loinc: {code: "59408-5", name: Oxygen saturation in Arterial blood by Pulse oximetry}
+    healthkit: {id: HKQuantityTypeIdentifierOxygenSaturation, note: HealthKit stores a fraction from 0 to 1}
+    health_connect: {id: OxygenSaturationRecord}
+  resp_rate:
+    omh: {id: "omh:respiratory-rate:3.0"}
+    loinc: {code: "9279-1", name: Respiratory rate}
+    healthkit: {id: HKQuantityTypeIdentifierRespiratoryRate}
+    health_connect: {id: RespiratoryRateRecord}
+  skin_temp:
+    omh: {id: "omh:body-temperature:4.0", field: measurement_location, value: wrist}
+    loinc: {code: "39106-0", name: Temperature of Skin}
+    healthkit: {id: HKQuantityTypeIdentifierAppleSleepingWristTemperature, note: Taken during sleep only}
+  body_temp:
+    omh: {id: "omh:body-temperature:4.0"}
+    loinc: {code: "8310-5", name: Body temperature}
+    healthkit: {id: HKQuantityTypeIdentifierBodyTemperature}
+    health_connect: {id: BodyTemperatureRecord}
+  weight:
+    omh: {id: "omh:body-weight:3.0"}
+    loinc: {code: "29463-7", name: Body weight}
+    healthkit: {id: HKQuantityTypeIdentifierBodyMass}
+    health_connect: {id: WeightRecord}
+  body_fat:
+    omh: {id: "omh:body-fat-percentage:2.0"}
+    loinc: {code: "41982-0", name: Percentage of body fat Measured}
+    healthkit: {id: HKQuantityTypeIdentifierBodyFatPercentage, note: HealthKit stores a fraction from 0 to 1}
+    health_connect: {id: BodyFatRecord}
+  bp.systolic:
+    omh: {id: "omh:blood-pressure:4.0", field: systolic_blood_pressure}
+    loinc: {code: "8480-6", name: Systolic blood pressure}
+    healthkit: {id: HKQuantityTypeIdentifierBloodPressureSystolic}
+    health_connect: {id: BloodPressureRecord, field: systolic}
+  bp.diastolic:
+    omh: {id: "omh:blood-pressure:4.0", field: diastolic_blood_pressure}
+    loinc: {code: "8462-4", name: Diastolic blood pressure}
+    healthkit: {id: HKQuantityTypeIdentifierBloodPressureDiastolic}
+    health_connect: {id: BloodPressureRecord, field: diastolic}
+  vo2max:
+    loinc: {code: "94122-9", name: "Oxygen consumption (VO2)/Body weight [Volume Rate Content] --peak during exercise", note: Watches estimate it rather than measure a peak}
+    healthkit: {id: HKQuantityTypeIdentifierVO2Max}
+    health_connect: {id: Vo2MaxRecord}
+  glucose:
+    omh: {id: "omh:blood-glucose:4.0"}
+    loinc: {code: "99504-3", name: "Glucose [Mass/volume] in Interstitial fluid", note: "A continuous monitor reads interstitial fluid; a fingerstick reading is 2339-0, Glucose [Mass/volume] in Blood"}
+    healthkit: {id: HKQuantityTypeIdentifierBloodGlucose}
+    health_connect: {id: BloodGlucoseRecord}
+  basal_body_temp:
+    omh: {id: "omh:body-temperature:4.0", field: temporal_relationship_to_sleep, value: on waking}
+    loinc: {code: "8310-5", name: Body temperature, note: LOINC has no code for a basal temperature; this one is taken on waking}
+    healthkit: {id: HKQuantityTypeIdentifierBasalBodyTemperature}
+    health_connect: {id: BasalBodyTemperatureRecord}
+  lean_mass:
+    loinc: {code: "91557-9", name: Lean body weight}
+    healthkit: {id: HKQuantityTypeIdentifierLeanBodyMass}
+    health_connect: {id: LeanBodyMassRecord}
+  fat_mass:
+    loinc: {code: "73708-0", name: "Body fat [Mass] Calculated"}
+  muscle_mass:
+    loinc: {code: "73964-9", name: Body muscle mass Calculated}
+  bone_mass:
+    loinc: {code: "101685-6", name: Body bone mass}
+    health_connect: {id: BoneMassRecord}
+  bone_density:
+    loinc: {code: "46383-6", name: "DXA Bone [Mass/Area] Bone density"}
+  body_water:
+    loinc: {code: "101684-9", name: Percentage of body water}
+  visceral_fat.mass:
+    none: No standard records visceral fat as a mass; LOINC's visceral fat code is an area on a scan
+  visceral_fat_level.inbody:
+    none: InBody's own level on its own scale, which no standard carries
+  hr.beat_interval:
+    omh: {id: "omh:rr-interval:2.0", field: rr_interval}
+    loinc: {code: "8637-1", name: R-R interval by EKG, note: "A watch times beats by light at the wrist, not by EKG"}
+    healthkit: {id: HKDataTypeIdentifierHeartbeatSeries, note: "Health's export.xml writes the beats as InstantaneousBeatsPerMinute inside each HKQuantityTypeIdentifierHeartRateVariabilitySDNN record"}
+
+  # --- intervals ---
+  sleep.session:
+    omh: {id: "https://w3id.org/ieee/ieee-1752-schema/sleep-episode.json"}
+    loinc: {code: "93832-4", name: Sleep duration}
+    healthkit: {id: HKCategoryTypeIdentifierSleepAnalysis}
+    health_connect: {id: SleepSessionRecord}
+  sleep.stage.awake:
+    omh: {id: "https://w3id.org/ieee/ieee-1752-schema/sleep-stage-summary.json", field: sleep_stage_episodes, value: Awake}
+    healthkit: {id: HKCategoryTypeIdentifierSleepAnalysis, value: HKCategoryValueSleepAnalysisAwake}
+    health_connect: {id: SleepSessionRecord, field: stages, value: STAGE_TYPE_AWAKE}
+  sleep.stage.light:
+    omh: {id: "https://w3id.org/ieee/ieee-1752-schema/sleep-stage-summary.json", field: sleep_stage_episodes, value: Light_sleep}
+    loinc: {code: "93830-8", name: Light sleep duration}
+    healthkit: {id: HKCategoryTypeIdentifierSleepAnalysis, value: HKCategoryValueSleepAnalysisAsleepCore, note: Apple calls light sleep core}
+    health_connect: {id: SleepSessionRecord, field: stages, value: STAGE_TYPE_LIGHT}
+  sleep.stage.deep:
+    omh: {id: "https://w3id.org/ieee/ieee-1752-schema/sleep-stage-summary.json", field: sleep_stage_episodes, value: Deep_sleep}
+    loinc: {code: "93831-6", name: Deep sleep duration}
+    healthkit: {id: HKCategoryTypeIdentifierSleepAnalysis, value: HKCategoryValueSleepAnalysisAsleepDeep}
+    health_connect: {id: SleepSessionRecord, field: stages, value: STAGE_TYPE_DEEP}
+  sleep.stage.rem:
+    omh: {id: "https://w3id.org/ieee/ieee-1752-schema/sleep-stage-summary.json", field: sleep_stage_episodes, value: REM_sleep}
+    loinc: {code: "93829-0", name: REM sleep duration}
+    healthkit: {id: HKCategoryTypeIdentifierSleepAnalysis, value: HKCategoryValueSleepAnalysisAsleepREM}
+    health_connect: {id: SleepSessionRecord, field: stages, value: STAGE_TYPE_REM}
+  workout:
+    omh: {id: "https://w3id.org/ieee/ieee-1752-schema/physical-activity.json"}
+    loinc: {code: "55411-3", name: Exercise duration}
+    healthkit: {id: HKWorkoutTypeIdentifier}
+    health_connect: {id: ExerciseSessionRecord}
+  steps:
+    omh: {id: "https://w3id.org/ieee/ieee-1752-schema/physical-activity.json", field: base_movement_quantity, value: steps}
+    loinc: {code: "55423-8", name: Number of steps in unspecified time Pedometer}
+    healthkit: {id: HKQuantityTypeIdentifierStepCount}
+    health_connect: {id: StepsRecord}
+  active_energy:
+    omh: {id: "omh:calories-burned:3.0"}
+    loinc: {code: "41981-2", name: Calories burned}
+    healthkit: {id: HKQuantityTypeIdentifierActiveEnergyBurned}
+    health_connect: {id: ActiveCaloriesBurnedRecord}
+  distance:
+    omh: {id: "https://w3id.org/ieee/ieee-1752-schema/physical-activity.json", field: distance}
+    loinc: {code: "112427-0", name: Distance walking or running}
+    healthkit: {id: HKQuantityTypeIdentifierDistanceWalkingRunning, note: Apple keeps cycling and swimming distance apart}
+    health_connect: {id: DistanceRecord}
+  mindful:
+    healthkit: {id: HKCategoryTypeIdentifierMindfulSession}
+    health_connect: {id: MindfulnessSessionRecord}
+  route:
+    omh: {id: "omh:geoposition:2.0", note: One data point per position}
+    healthkit: {id: HKWorkoutRouteTypeIdentifier}
+    health_connect: {id: ExerciseSessionRecord, field: exerciseRouteResult}
+  ecg.recording:
+    loinc: {code: "11524-6", name: EKG study, note: The value here is the recording's length; the waveform is not kept}
+    healthkit: {id: HKElectrocardiogramType, note: "A sample type rather than an identifier string: HKObjectType.electrocardiogramType()"}
+
+  # --- daily summaries ---
+  steps.total:
+    omh: {id: "https://w3id.org/ieee/ieee-1752-schema/physical-activity.json", field: base_movement_quantity, value: steps, note: Summed over the day}
+    loinc: {code: "41950-7", name: Number of steps in 24 hour Measured}
+    healthkit: {id: HKQuantityTypeIdentifierStepCount, note: Summed over the day}
+    health_connect: {id: StepsRecord, note: The COUNT_TOTAL aggregate over the day}
+  active_energy.total:
+    omh: {id: "omh:calories-burned:3.0"}
+    loinc: {code: "41981-2", name: Calories burned}
+    healthkit: {id: HKQuantityTypeIdentifierActiveEnergyBurned, note: Summed over the day}
+    health_connect: {id: ActiveCaloriesBurnedRecord, note: The ACTIVE_CALORIES_TOTAL aggregate over the day}
+  sleep.duration:
+    omh: {id: "https://w3id.org/ieee/ieee-1752-schema/total-sleep-time.json"}
+    loinc: {code: "93832-4", name: Sleep duration}
+    healthkit: {id: HKCategoryTypeIdentifierSleepAnalysis, note: The asleep stages summed over the night}
+    health_connect: {id: SleepSessionRecord, note: The SLEEP_DURATION_TOTAL aggregate over the night}
+  sleep.stage.deep.duration:
+    omh: {id: "https://w3id.org/ieee/ieee-1752-schema/deep-sleep.json"}
+    loinc: {code: "93831-6", name: Deep sleep duration}
+    healthkit: {id: HKCategoryTypeIdentifierSleepAnalysis, value: HKCategoryValueSleepAnalysisAsleepDeep, note: Summed over the night}
+    health_connect: {id: SleepSessionRecord, field: stages, value: STAGE_TYPE_DEEP, note: Summed over the night}
+  sleep.stage.rem.duration:
+    omh: {id: "https://w3id.org/ieee/ieee-1752-schema/sleep-episode.json", field: rem_sleep_duration}
+    loinc: {code: "93829-0", name: REM sleep duration}
+    healthkit: {id: HKCategoryTypeIdentifierSleepAnalysis, value: HKCategoryValueSleepAnalysisAsleepREM, note: Summed over the night}
+    health_connect: {id: SleepSessionRecord, field: stages, value: STAGE_TYPE_REM, note: Summed over the night}
+  sleep.stage.light.duration:
+    omh: {id: "https://w3id.org/ieee/ieee-1752-schema/light-sleep.json"}
+    loinc: {code: "93830-8", name: Light sleep duration}
+    healthkit: {id: HKCategoryTypeIdentifierSleepAnalysis, value: HKCategoryValueSleepAnalysisAsleepCore, note: Summed over the night}
+    health_connect: {id: SleepSessionRecord, field: stages, value: STAGE_TYPE_LIGHT, note: Summed over the night}
+  sleep.latency:
+    omh: {id: "https://w3id.org/ieee/ieee-1752-schema/sleep-onset-latency.json"}
+  sleep.efficiency:
+    omh: {id: "https://w3id.org/ieee/ieee-1752-schema/sleep-episode.json", field: sleep_efficiency_percentage}
+  sleep.midpoint:
+    none: A selftrials measure, minutes after local midnight, that no standard defines
+  hrv.rmssd.nightly:
+    healthkit: {id: HKQuantityTypeIdentifierHeartRateVariabilityRMSSD, note: New in iOS 27; readings taken in the night}
+    health_connect: {id: HeartRateVariabilityRmssdRecord, note: Readings taken in the night}
+  hr.resting:
+    omh: {id: "omh:heart-rate:3.0", field: temporal_relationship_to_physical_activity, value: at rest}
+    loinc: {code: "40443-4", name: Heart rate --resting}
+    healthkit: {id: HKQuantityTypeIdentifierRestingHeartRate}
+    health_connect: {id: RestingHeartRateRecord}
+  resp_rate.nightly:
+    omh: {id: "omh:respiratory-rate:3.0"}
+    loinc: {code: "9279-1", name: Respiratory rate}
+    healthkit: {id: HKQuantityTypeIdentifierRespiratoryRate, note: Readings taken in the night}
+    health_connect: {id: RespiratoryRateRecord, note: Readings taken in the night}
+  skin_temp.deviation:
+    health_connect: {id: SkinTemperatureRecord, field: deltas}
+  readiness.oura:
+    none: Oura's own score on its own scale, which no standard carries
+  sleep_score.oura:
+    none: Oura's own score on its own scale, which no standard carries
+  activity_score.oura:
+    none: Oura's own score on its own scale, which no standard carries
+  recovery.whoop:
+    none: WHOOP's own score on its own scale, which no standard carries
+  strain.whoop:
+    none: WHOOP's own score on its own scale, which no standard carries
+  sleep_performance.whoop:
+    none: WHOOP's own score on its own scale, which no standard carries
+  body_battery.garmin:
+    none: Garmin's own score on its own scale, which no standard carries
+  menstrual.flow:
+    healthkit: {id: HKCategoryTypeIdentifierMenstrualFlow, note: Its categories map to levels 0 to 3}
+    health_connect: {id: MenstruationFlowRecord, note: Its FLOW_ constants map to levels 1 to 3}
+  mood:
+    healthkit: {id: HKDataTypeIdentifierStateOfMind, note: A valence from -1 to 1 rather than a level}
+  strength.volume:
+    none: Weight times repetitions summed over a day, which no standard defines
+
+  # --- nutrition, summed over the local day ---
+  nutrition.energy:
+    loinc: {code: "75302-0", name: Calorie intake 24 hour}
+    healthkit: {id: HKQuantityTypeIdentifierDietaryEnergyConsumed}
+    health_connect: {id: NutritionRecord, field: energy}
+  nutrition.protein:
+    loinc: {code: "9085-2", name: Protein intake 24 hour}
+    healthkit: {id: HKQuantityTypeIdentifierDietaryProtein}
+    health_connect: {id: NutritionRecord, field: protein}
+  nutrition.carbs:
+    loinc: {code: "9065-4", name: Carbohydrate intake 24 hour}
+    healthkit: {id: HKQuantityTypeIdentifierDietaryCarbohydrates}
+    health_connect: {id: NutritionRecord, field: totalCarbohydrate}
+  nutrition.fat:
+    loinc: {code: "9072-0", name: Fat intake 24 hour}
+    healthkit: {id: HKQuantityTypeIdentifierDietaryFatTotal}
+    health_connect: {id: NutritionRecord, field: totalFat}
+  nutrition.fiber:
+    loinc: {code: "81133-1", name: Fiber intake 24 hour Estimated}
+    healthkit: {id: HKQuantityTypeIdentifierDietaryFiber}
+    health_connect: {id: NutritionRecord, field: dietaryFiber}
+  nutrition.sugar:
+    healthkit: {id: HKQuantityTypeIdentifierDietarySugar}
+    health_connect: {id: NutritionRecord, field: sugar}
+  nutrition.alcohol:
+    none: HealthKit counts drinks rather than grams, and LOINC's daily alcohol code covers spirits only
+  nutrition.sodium:
+    loinc: {code: "81011-9", name: Sodium intake 24 hour Estimated}
+    healthkit: {id: HKQuantityTypeIdentifierDietarySodium}
+    health_connect: {id: NutritionRecord, field: sodium}
+  nutrition.caffeine:
+    loinc: {code: "80489-8", name: Caffeine intake 24 hour Estimated}
+    healthkit: {id: HKQuantityTypeIdentifierDietaryCaffeine}
+    health_connect: {id: NutritionRecord, field: caffeine}
+  nutrition.water:
+    loinc: {code: "8990-4", name: Fluid intake 24 hour, note: "Every drink counts as fluid, not only water"}
+    healthkit: {id: HKQuantityTypeIdentifierDietaryWater}
+    health_connect: {id: HydrationRecord}
+
+  # --- check-in ratings ---
+  rating.energy:
+    none: A 1 to 5 rating from the selftrials check-in, which no standard defines
+  rating.focus:
+    none: A 1 to 5 rating from the selftrials check-in, which no standard defines
+  rating.soreness:
+    none: A 1 to 5 rating from the selftrials check-in, which no standard defines
+  rating.stress:
+    none: A 1 to 5 rating from the selftrials check-in, which no standard defines
+  rating.sleep_quality:
+    none: A 1 to 5 rating from the selftrials check-in, which no standard defines
+  rating.bloating:
+    healthkit: {id: HKCategoryTypeIdentifierBloating, note: "Apple's severity runs not present, mild, moderate, severe"}
+  rating.heartburn:
+    healthkit: {id: HKCategoryTypeIdentifierHeartburn, note: "Apple's severity runs not present, mild, moderate, severe"}
+  rating.aches:
+    healthkit: {id: HKCategoryTypeIdentifierGeneralizedBodyAche, note: "Apple's severity runs not present, mild, moderate, severe"}
+  rating.itch:
+    none: A 1 to 5 rating from the selftrials check-in; Apple has symptoms for dry skin but none for itching
+  rating.headache_day:
+    healthkit: {id: HKCategoryTypeIdentifierHeadache, note: A day is yes when it has a headache sample above not present}
+
+  # --- nightly summaries ---
+  spo2.nightly:
+    omh: {id: "omh:oxygen-saturation:3.0"}
+    loinc: {code: "59408-5", name: Oxygen saturation in Arterial blood by Pulse oximetry}
+    healthkit: {id: HKQuantityTypeIdentifierOxygenSaturation, note: A fraction from 0 to 1; readings taken in the night}
+    health_connect: {id: OxygenSaturationRecord, note: Readings taken in the night}
+  skin_temp.nightly:
+    omh: {id: "omh:body-temperature:4.0", field: temporal_relationship_to_sleep, value: during sleep}
+    loinc: {code: "39106-0", name: Temperature of Skin}
+    healthkit: {id: HKQuantityTypeIdentifierAppleSleepingWristTemperature}
+  sleep_score.garmin:
+    none: Garmin's own score on its own scale, which no standard carries
+  sleep_score.polar:
+    none: Polar's own score on its own scale, which no standard carries
+  nightly_recharge.polar:
+    none: Polar's own score on its own scale, which no standard carries
+  ans_charge.polar:
+    none: Polar's own score on its own scale, which no standard carries
+
+  # --- added in 1.2.0, for the bench's tasks ---
+  hr.recovery:
+    healthkit: {id: HKQuantityTypeIdentifierHeartRateRecoveryOneMinute}
+  cadence:
+    health_connect: {id: StepsCadenceRecord}
+  met:
+    healthkit: {id: HKQuantityTypeIdentifierPhysicalEffort, note: "Apple's unit, kcal per kg per hour, is one MET"}
+  eda:
+    healthkit: {id: HKQuantityTypeIdentifierElectrodermalActivity, note: HealthKit stores siemens}
+  sleep.stage.asleep:
+    healthkit: {id: HKCategoryTypeIdentifierSleepAnalysis, value: HKCategoryValueSleepAnalysisAsleepUnspecified}
+    health_connect: {id: SleepSessionRecord, field: stages, value: STAGE_TYPE_SLEEPING}
+  energy:
+    health_connect: {id: TotalCaloriesBurnedRecord}
+  rhythm.af:
+    healthkit: {id: HKElectrocardiogramType, field: classification, value: atrialFibrillation, note: One call for a 30-second recording}
+  rhythm.normal:
+    healthkit: {id: HKElectrocardiogramType, field: classification, value: sinusRhythm, note: One call for a 30-second recording}
+  rhythm.other:
+    none: A rhythm that is neither normal nor AF; Apple's calls fold it into inconclusive or unrecognized
+  rhythm.unreadable:
+    healthkit: {id: HKElectrocardiogramType, field: classification, value: inconclusivePoorReading, note: One call for a 30-second recording}
+  rhythm.irregular_alert:
+    healthkit: {id: HKCategoryTypeIdentifierIrregularHeartRhythmEvent}
+  cycle.phase.menstrual:
+    none: A maker's own call of the cycle's phase, which no standard carries
+  cycle.phase.follicular:
+    none: A maker's own call of the cycle's phase, which no standard carries
+  cycle.phase.luteal:
+    none: A maker's own call of the cycle's phase, which no standard carries
+  hr.lowest.nightly:
+    none: Each maker's lowest heart rate of the night by its own window, which no standard defines
+  rhythm.af_burden:
+    healthkit: {id: HKQuantityTypeIdentifierAtrialFibrillationBurden, note: Weekly}
+  energy.total:
+    health_connect: {id: TotalCaloriesBurnedRecord, note: The ENERGY_TOTAL aggregate over the day}
+  active_minutes:
+    none: Minutes at 3 METs or more; every standard that counts active minutes counts them by its maker's own rule
+  active_zone_minutes.fitbit:
+    none: Fitbit's own count by its own heart-rate zones, which no standard carries
+  intensity_minutes.garmin:
+    none: Garmin's own count by its own rule, which no standard carries
+  exercise_minutes.apple:
+    healthkit: {id: HKQuantityTypeIdentifierAppleExerciseTime, note: Summed over the day}
+  sleep.waso:
+    omh: {id: "https://w3id.org/ieee/ieee-1752-schema/sleep-episode.json", field: wake_after_sleep_onset}
+  sleep.in_bed:
+    omh: {id: "https://w3id.org/ieee/ieee-1752-schema/time-in-bed.json"}
+    healthkit: {id: HKCategoryTypeIdentifierSleepAnalysis, value: HKCategoryValueSleepAnalysisInBed, note: Summed over the night}
+  ahi:
+    loinc: {code: "69990-0", name: Apnea hypopnea index 24 hour, note: A night's index counts over the hours asleep}
+  odi:
+    loinc: {code: "90567-9", name: Oxygen desaturation index}
+  ovulation.lh_test:
+    healthkit: {id: HKCategoryTypeIdentifierOvulationTestResult, note: "Negative, estrogen surge and LH surge map to levels 0, 1 and 2"}
+    health_connect: {id: OvulationTestRecord, note: "RESULT_NEGATIVE, RESULT_HIGH and RESULT_POSITIVE map to levels 0, 1 and 2"}
+  ovulation.day:
+    none: An estimated day; HealthKit and Health Connect keep test results, not the day itself
+  stress.garmin:
+    none: Garmin's own score on its own scale, which no standard carries
+  stress.fitbit:
+    none: Fitbit's own score on its own scale, which no standard carries
+  stress.samsung:
+    none: Samsung's own score on its own scale, which no standard carries
+  stress.whoop:
+    none: WHOOP's own score on its own scale, which no standard carries
+  readiness.fitbit:
+    none: Fitbit's own score on its own scale, which no standard carries
+  energy_score.samsung:
+    none: Samsung's own score on its own scale, which no standard carries
+  training_readiness.garmin:
+    none: Garmin's own score on its own scale, which no standard carries
+  training_load.garmin:
+    none: Garmin's own load on its own scale, which no standard carries
+  training_load.polar:
+    none: Polar's own load on its own scale, which no standard carries
+
+# Each recording site (schema/recording.yaml) beside HealthKit's heart-rate sensor location
+# (HKMetadataKeyHeartRateSensorLocation) and Health Connect's measurement locations, where either has one.
+placement:
+  finger:
+    healthkit: {value: HKHeartRateSensorLocationFinger}
+    health_connect: {value: MEASUREMENT_LOCATION_FINGER, note: SkinTemperatureRecord and BodyTemperatureMeasurementLocation}
+  wrist:
+    healthkit: {value: HKHeartRateSensorLocationWrist}
+    health_connect: {value: MEASUREMENT_LOCATION_WRIST, note: "SkinTemperatureRecord and BodyTemperatureMeasurementLocation; BloodPressureRecord splits it into LEFT_WRIST and RIGHT_WRIST by side"}
+  forearm:
+    healthkit: {value: HKHeartRateSensorLocationOther}
+  upper-arm:
+    healthkit: {value: HKHeartRateSensorLocationOther}
+    health_connect: {value: MEASUREMENT_LOCATION_LEFT_UPPER_ARM, note: BloodPressureRecord only; MEASUREMENT_LOCATION_RIGHT_UPPER_ARM for the right side}
+  chest:
+    healthkit: {value: HKHeartRateSensorLocationChest}
+  waist:
+    healthkit: {value: HKHeartRateSensorLocationOther}
+  hip:
+    healthkit: {value: HKHeartRateSensorLocationOther}
+  lower-back:
+    healthkit: {value: HKHeartRateSensorLocationOther}
+  thigh:
+    healthkit: {value: HKHeartRateSensorLocationOther}
+  ankle:
+    healthkit: {value: HKHeartRateSensorLocationOther, note: Apple's foot is nearest}
+  head:
+    healthkit: {value: HKHeartRateSensorLocationOther}
+    health_connect: {value: MEASUREMENT_LOCATION_FOREHEAD, note: BodyTemperatureMeasurementLocation only}
+  ear:
+    healthkit: {value: HKHeartRateSensorLocationEarLobe}
+    health_connect: {value: MEASUREMENT_LOCATION_EAR, note: BodyTemperatureMeasurementLocation only}
+  other:
+    healthkit: {value: HKHeartRateSensorLocationOther}

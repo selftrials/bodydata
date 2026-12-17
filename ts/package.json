@@ -1,0 +1,28 @@
+{
+  "name": "@selftrials/methods",
+  "version": "0.1.0",
+  "description": "selftrials' formula language, open scores and usual-range maths: pure functions of one person's own days",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./formula": { "types": "./dist/formula.d.ts", "default": "./dist/formula.js" },
+    "./scores": { "types": "./dist/scores.d.ts", "default": "./dist/scores.js" },
+    "./usual": { "types": "./dist/usual.d.ts", "default": "./dist/usual.js" },
+    "./shared": { "types": "./dist/shared.d.ts", "default": "./dist/shared.js" }
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "typescript": "5.9.3",
+    "vitest": "5.1.0",
+    "yaml": "^2.9.1"
+  },
+  "engines": { "node": ">=22" },
+  "packageManager": "pnpm@11.15.1"
+}

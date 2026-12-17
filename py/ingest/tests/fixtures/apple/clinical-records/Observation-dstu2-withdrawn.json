@@ -1,0 +1,19 @@
+{
+  "resourceType": "Observation",
+  "id": "dstu2-withdrawn",
+  "status": "entered-in-error",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "2345-7"
+      }
+    ],
+    "text": "GLUCOSE"
+  },
+  "effectiveDateTime": "2025-11-20T07:40:00-05:00",
+  "valueQuantity": {
+    "value": 540,
+    "unit": "mg/dL"
+  }
+}

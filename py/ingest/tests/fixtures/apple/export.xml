@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HealthData [
+<!-- HealthKit Export Version: 14 -->
+<!ELEMENT HealthData (ExportDate,Me,(Record|Correlation|Workout|ActivitySummary|ClinicalRecord|Audiogram|VisionPrescription)*)>
+<!ATTLIST HealthData
+  locale CDATA #REQUIRED
+>
+<!ELEMENT ExportDate EMPTY>
+<!ATTLIST ExportDate
+  value CDATA #REQUIRED
+>
+<!ELEMENT Me EMPTY>
+<!ATTLIST Me
+  HKCharacteristicTypeIdentifierDateOfBirth                   CDATA #REQUIRED
+  HKCharacteristicTypeIdentifierBiologicalSex                 CDATA #REQUIRED
+  HKCharacteristicTypeIdentifierBloodType                     CDATA #REQUIRED
+  HKCharacteristicTypeIdentifierFitzpatrickSkinType           CDATA #REQUIRED
+  HKCharacteristicTypeIdentifierCardioFitnessMedicationsUse   CDATA #IMPLIED
+>
+<!ELEMENT Record ((MetadataEntry|HeartRateVariabilityMetadataList)*)>
+<!ATTLIST Record
+  type          CDATA #REQUIRED
+  unit          CDATA #IMPLIED
+  value         CDATA #IMPLIED
+  sourceName    CDATA #REQUIRED
+  sourceVersion CDATA #IMPLIED
+  device        CDATA #IMPLIED
+  creationDate  CDATA #IMPLIED
+  startDate     CDATA #REQUIRED
+  endDate       CDATA #REQUIRED
+>
+<!-- Note: Any Records that appear as children of a correlation also appear as top-level records in this document. -->
+<!ELEMENT Correlation ((MetadataEntry|Record)*)>
+<!ATTLIST Correlation
+  type          CDATA #REQUIRED
+  sourceName    CDATA #REQUIRED
+  sourceVersion CDATA #IMPLIED
+  device        CDATA #IMPLIED
+  creationDate  CDATA #IMPLIED
+  startDate     CDATA #REQUIRED
+  endDate       CDATA #REQUIRED
+>
+<!ELEMENT Workout ((MetadataEntry|WorkoutEvent|WorkoutRoute|WorkoutStatistics)*)>
+<!ATTLIST Workout
+  workoutActivityType   CDATA #REQUIRED
+  duration              CDATA #IMPLIED
+  durationUnit          CDATA #IMPLIED
+  totalDistance         CDATA #IMPLIED
+  totalDistanceUnit     CDATA #IMPLIED
+  totalEnergyBurned     CDATA #IMPLIED
+  totalEnergyBurnedUnit CDATA #IMPLIED
+  sourceName            CDATA #REQUIRED
+  sourceVersion         CDATA #IMPLIED
+  device                CDATA #IMPLIED
+  creationDate          CDATA #IMPLIED
+  startDate             CDATA #REQUIRED
+  endDate               CDATA #REQUIRED
+>
+<!ELEMENT WorkoutRoute ((MetadataEntry|FileReference)*)>
+<!ELEMENT ActivitySummary EMPTY>
+<!ELEMENT ClinicalRecord EMPTY>
+<!ATTLIST ClinicalRecord
+  type              CDATA #REQUIRED
+  identifier        CDATA #REQUIRED
+  sourceName        CDATA #REQUIRED
+  sourceURL         CDATA #REQUIRED
+  fhirVersion       CDATA #REQUIRED
+  receivedDate      CDATA #REQUIRED
+  resourceFilePath  CDATA #REQUIRED
+>
+]>
+<HealthData locale="en_US">
+ <ExportDate value="2026-01-07 09:00:00 -0500"/>
+ <Me HKCharacteristicTypeIdentifierDateOfBirth="1991-04-02" HKCharacteristicTypeIdentifierBiologicalSex="HKBiologicalSexFemale" HKCharacteristicTypeIdentifierBloodType="HKBloodTypeNotSet" HKCharacteristicTypeIdentifierFitzpatrickSkinType="HKFitzpatrickSkinTypeNotSet" HKCharacteristicTypeIdentifierCardioFitnessMedicationsUse="None"/>
+ <Record type="HKQuantityTypeIdentifierHeartRate" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" unit="count/min" creationDate="2026-01-05 07:31:02 -0500" startDate="2026-01-05 07:30:00 -0500" endDate="2026-01-05 07:30:00 -0500" value="62">
+  <MetadataEntry key="HKMetadataKeyHeartRateMotionContext" value="0"/>
+ </Record>
+ <Record type="HKQuantityTypeIdentifierHeartRate" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" unit="count/min" creationDate="2026-01-05 07:36:10 -0500" startDate="2026-01-05 07:35:00 -0500" endDate="2026-01-05 07:35:00 -0500" value="64.5"/>
+ <Record type="HKQuantityTypeIdentifierHeartRate" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" unit="count/min" creationDate="2026-01-06 22:11:40 -0800" startDate="2026-01-06 22:10:00 -0800" endDate="2026-01-06 22:10:00 -0800" value="58"/>
+ <Record type="HKQuantityTypeIdentifierHeartRateVariabilitySDNN" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" unit="ms" creationDate="2026-01-05 07:32:00 -0500" startDate="2026-01-05 07:31:00 -0500" endDate="2026-01-05 07:32:00 -0500" value="45.2">
+  <HeartRateVariabilityMetadataList>
+   <InstantaneousBeatsPerMinute bpm="61" time="7:31:01.23 AM"/>
+   <InstantaneousBeatsPerMinute bpm="63" time="7:31:02.18 AM"/>
+  </HeartRateVariabilityMetadataList>
+ </Record>
+ <Record type="HKQuantityTypeIdentifierRestingHeartRate" sourceName="Avery’s Apple Watch" sourceVersion="10.2" unit="count/min" creationDate="2026-01-05 23:59:01 -0500" startDate="2026-01-05 00:04:11 -0500" endDate="2026-01-05 23:58:36 -0500" value="52"/>
+ <Record type="HKQuantityTypeIdentifierRestingHeartRate" sourceName="Avery’s Apple Watch" sourceVersion="10.2" unit="count/min" creationDate="2026-01-06 23:59:01 -0800" startDate="2026-01-06 00:02:10 -0800" endDate="2026-01-06 23:57:00 -0800" value="54"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" unit="count" creationDate="2026-01-05 08:11:00 -0500" startDate="2026-01-05 08:00:00 -0500" endDate="2026-01-05 08:10:00 -0500" value="1200"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" unit="count" creationDate="2026-01-05 18:11:00 -0500" startDate="2026-01-05 18:00:00 -0500" endDate="2026-01-05 18:10:00 -0500" value="800"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" unit="count" creationDate="2026-01-05 23:41:00 -0500" startDate="2026-01-05 23:30:00 -0500" endDate="2026-01-05 23:40:00 -0500" value="100"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" unit="count" creationDate="2026-01-06 09:16:00 -0800" startDate="2026-01-06 09:00:00 -0800" endDate="2026-01-06 09:15:00 -0800" value="500"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Avery’s iPhone" sourceVersion="18.2" device="&lt;&lt;HKDevice: 0x283e2b100&gt;, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone16,1, software:18.2&gt;" unit="count" creationDate="2026-01-05 08:12:00 -0500" startDate="2026-01-05 08:00:00 -0500" endDate="2026-01-05 08:10:00 -0500" value="1150"/>
+ <Record type="HKQuantityTypeIdentifierActiveEnergyBurned" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" unit="Cal" creationDate="2026-01-05 08:11:00 -0500" startDate="2026-01-05 08:00:00 -0500" endDate="2026-01-05 08:10:00 -0500" value="50.5"/>
+ <Record type="HKQuantityTypeIdentifierActiveEnergyBurned" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" unit="kJ" creationDate="2026-01-05 18:11:00 -0500" startDate="2026-01-05 18:00:00 -0500" endDate="2026-01-05 18:10:00 -0500" value="418.4"/>
+ <Record type="HKQuantityTypeIdentifierBasalEnergyBurned" sourceName="Avery’s Apple Watch" sourceVersion="10.2" unit="Cal" creationDate="2026-01-05 08:11:00 -0500" startDate="2026-01-05 08:00:00 -0500" endDate="2026-01-05 08:10:00 -0500" value="11.2"/>
+ <Record type="HKQuantityTypeIdentifierBasalEnergyBurned" sourceName="Avery’s Apple Watch" sourceVersion="10.2" unit="Cal" creationDate="2026-01-05 18:11:00 -0500" startDate="2026-01-05 18:00:00 -0500" endDate="2026-01-05 18:10:00 -0500" value="11.4"/>
+ <Record type="HKQuantityTypeIdentifierDietaryWater" sourceName="Health" sourceVersion="18.2" unit="mL" creationDate="2026-01-05 12:00:00 -0500" startDate="2026-01-05 12:00:00 -0500" endDate="2026-01-05 12:00:00 -0500" value="500"/>
+ <Record type="HKQuantityTypeIdentifierDietaryWater" sourceName="Health" sourceVersion="18.2" unit="mL" creationDate="2026-01-05 15:00:00 -0500" startDate="2026-01-05 15:00:00 -0500" endDate="2026-01-05 15:00:00 -0500" value="250"/>
+ <Record type="HKQuantityTypeIdentifierDietaryEnergyConsumed" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="kcal" creationDate="2026-01-05 08:00:00 -0500" startDate="2026-01-05 08:00:00 -0500" endDate="2026-01-05 08:00:00 -0500" value="450"/>
+ <Record type="HKQuantityTypeIdentifierDietaryProtein" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="g" creationDate="2026-01-05 08:00:00 -0500" startDate="2026-01-05 08:00:00 -0500" endDate="2026-01-05 08:00:00 -0500" value="20"/>
+ <Record type="HKQuantityTypeIdentifierDietaryCarbohydrates" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="g" creationDate="2026-01-05 08:00:00 -0500" startDate="2026-01-05 08:00:00 -0500" endDate="2026-01-05 08:00:00 -0500" value="55"/>
+ <Record type="HKQuantityTypeIdentifierDietaryFatTotal" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="g" creationDate="2026-01-05 08:00:00 -0500" startDate="2026-01-05 08:00:00 -0500" endDate="2026-01-05 08:00:00 -0500" value="15"/>
+ <Record type="HKQuantityTypeIdentifierDietaryFiber" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="g" creationDate="2026-01-05 08:00:00 -0500" startDate="2026-01-05 08:00:00 -0500" endDate="2026-01-05 08:00:00 -0500" value="6"/>
+ <Record type="HKQuantityTypeIdentifierDietarySugar" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="g" creationDate="2026-01-05 08:00:00 -0500" startDate="2026-01-05 08:00:00 -0500" endDate="2026-01-05 08:00:00 -0500" value="12"/>
+ <Record type="HKQuantityTypeIdentifierDietarySodium" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="mg" creationDate="2026-01-05 08:00:00 -0500" startDate="2026-01-05 08:00:00 -0500" endDate="2026-01-05 08:00:00 -0500" value="400"/>
+ <Record type="HKQuantityTypeIdentifierDietaryEnergyConsumed" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="kcal" creationDate="2026-01-05 12:30:00 -0500" startDate="2026-01-05 12:30:00 -0500" endDate="2026-01-05 12:30:00 -0500" value="700"/>
+ <Record type="HKQuantityTypeIdentifierDietaryProtein" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="g" creationDate="2026-01-05 12:30:00 -0500" startDate="2026-01-05 12:30:00 -0500" endDate="2026-01-05 12:30:00 -0500" value="35"/>
+ <Record type="HKQuantityTypeIdentifierDietaryCarbohydrates" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="g" creationDate="2026-01-05 12:30:00 -0500" startDate="2026-01-05 12:30:00 -0500" endDate="2026-01-05 12:30:00 -0500" value="80"/>
+ <Record type="HKQuantityTypeIdentifierDietaryFatTotal" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="g" creationDate="2026-01-05 12:30:00 -0500" startDate="2026-01-05 12:30:00 -0500" endDate="2026-01-05 12:30:00 -0500" value="25"/>
+ <Record type="HKQuantityTypeIdentifierDietaryFiber" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="g" creationDate="2026-01-05 12:30:00 -0500" startDate="2026-01-05 12:30:00 -0500" endDate="2026-01-05 12:30:00 -0500" value="9"/>
+ <Record type="HKQuantityTypeIdentifierDietarySugar" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="g" creationDate="2026-01-05 12:30:00 -0500" startDate="2026-01-05 12:30:00 -0500" endDate="2026-01-05 12:30:00 -0500" value="10"/>
+ <Record type="HKQuantityTypeIdentifierDietarySodium" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="mg" creationDate="2026-01-05 12:30:00 -0500" startDate="2026-01-05 12:30:00 -0500" endDate="2026-01-05 12:30:00 -0500" value="900"/>
+ <Record type="HKQuantityTypeIdentifierDietaryEnergyConsumed" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="Cal" creationDate="2026-01-05 23:30:00 -0500" startDate="2026-01-05 23:30:00 -0500" endDate="2026-01-05 23:30:00 -0500" value="120"/>
+ <Record type="HKQuantityTypeIdentifierDietaryProtein" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="g" creationDate="2026-01-05 23:30:00 -0500" startDate="2026-01-05 23:30:00 -0500" endDate="2026-01-05 23:30:00 -0500" value="4"/>
+ <Record type="HKQuantityTypeIdentifierDietaryCarbohydrates" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="g" creationDate="2026-01-05 23:30:00 -0500" startDate="2026-01-05 23:30:00 -0500" endDate="2026-01-05 23:30:00 -0500" value="18"/>
+ <Record type="HKQuantityTypeIdentifierDietaryFatTotal" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="g" creationDate="2026-01-05 23:30:00 -0500" startDate="2026-01-05 23:30:00 -0500" endDate="2026-01-05 23:30:00 -0500" value="3.5"/>
+ <Record type="HKQuantityTypeIdentifierDietaryFiber" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="g" creationDate="2026-01-05 23:30:00 -0500" startDate="2026-01-05 23:30:00 -0500" endDate="2026-01-05 23:30:00 -0500" value="2"/>
+ <Record type="HKQuantityTypeIdentifierDietarySugar" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="g" creationDate="2026-01-05 23:30:00 -0500" startDate="2026-01-05 23:30:00 -0500" endDate="2026-01-05 23:30:00 -0500" value="9"/>
+ <Record type="HKQuantityTypeIdentifierDietarySodium" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="mg" creationDate="2026-01-05 23:30:00 -0500" startDate="2026-01-05 23:30:00 -0500" endDate="2026-01-05 23:30:00 -0500" value="85"/>
+ <Record type="HKQuantityTypeIdentifierDietaryCaffeine" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="mg" creationDate="2026-01-05 08:00:00 -0500" startDate="2026-01-05 08:00:00 -0500" endDate="2026-01-05 08:00:00 -0500" value="95"/>
+ <Record type="HKQuantityTypeIdentifierDietaryVitaminC" sourceName="MyFitnessPal" sourceVersion="24.1.0" unit="mg" creationDate="2026-01-05 12:30:00 -0500" startDate="2026-01-05 12:30:00 -0500" endDate="2026-01-05 12:30:00 -0500" value="30"/>
+ <Record type="HKQuantityTypeIdentifierDistanceWalkingRunning" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" unit="km" creationDate="2026-01-05 08:11:00 -0500" startDate="2026-01-05 08:00:00 -0500" endDate="2026-01-05 08:10:00 -0500" value="0.85"/>
+ <Record type="HKQuantityTypeIdentifierDistanceWalkingRunning" sourceName="Avery’s iPhone" sourceVersion="18.2" device="&lt;&lt;HKDevice: 0x283e2b100&gt;, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone16,1, software:18.2&gt;" unit="mi" creationDate="2026-01-05 08:12:00 -0500" startDate="2026-01-05 08:00:00 -0500" endDate="2026-01-05 08:10:00 -0500" value="0.5"/>
+ <Record type="HKQuantityTypeIdentifierVO2Max" sourceName="Avery’s Apple Watch" sourceVersion="10.2" unit="mL/min·kg" creationDate="2026-01-05 18:40:00 -0500" startDate="2026-01-05 18:20:00 -0500" endDate="2026-01-05 18:20:00 -0500" value="48.3">
+  <MetadataEntry key="HKVO2MaxTestType" value="2"/>
+ </Record>
+ <Record type="HKQuantityTypeIdentifierBodyMass" sourceName="Health" sourceVersion="18.2" unit="lb" creationDate="2026-01-05 07:05:00 -0500" startDate="2026-01-05 07:05:00 -0500" endDate="2026-01-05 07:05:00 -0500" value="165"/>
+ <Record type="HKQuantityTypeIdentifierBodyFatPercentage" sourceName="Health" sourceVersion="18.2" unit="%" creationDate="2026-01-05 07:05:00 -0500" startDate="2026-01-05 07:05:00 -0500" endDate="2026-01-05 07:05:00 -0500" value="0.182"/>
+ <Record type="HKQuantityTypeIdentifierBodyTemperature" sourceName="Health" sourceVersion="18.2" unit="degF" creationDate="2026-01-05 07:06:00 -0500" startDate="2026-01-05 07:06:00 -0500" endDate="2026-01-05 07:06:00 -0500" value="98.2"/>
+ <Record type="HKQuantityTypeIdentifierAppleSleepingWristTemperature" sourceName="Avery’s Apple Watch" sourceVersion="10.2" unit="degC" creationDate="2026-01-05 07:00:00 -0500" startDate="2026-01-04 23:30:00 -0500" endDate="2026-01-05 06:30:00 -0500" value="35.12"/>
+ <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" unit="%" creationDate="2026-01-05 03:12:00 -0500" startDate="2026-01-05 03:11:00 -0500" endDate="2026-01-05 03:11:00 -0500" value="0.97"/>
+ <Record type="HKQuantityTypeIdentifierRespiratoryRate" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" unit="count/min" creationDate="2026-01-05 03:20:00 -0500" startDate="2026-01-05 03:18:00 -0500" endDate="2026-01-05 03:19:30 -0500" value="14.5"/>
+ <Record type="HKQuantityTypeIdentifierBloodGlucose" sourceName="Health" sourceVersion="18.2" unit="mmol&lt;180.15588000005408&gt;/L" creationDate="2026-01-05 08:30:00 -0500" startDate="2026-01-05 08:30:00 -0500" endDate="2026-01-05 08:30:00 -0500" value="5.5"/>
+ <Record type="HKQuantityTypeIdentifierLeanBodyMass" sourceName="Withings" sourceVersion="6.4.1" unit="lb" creationDate="2026-01-05 07:10:30 -0500" startDate="2026-01-05 07:10:00 -0500" endDate="2026-01-05 07:10:00 -0500" value="125"/>
+ <Correlation type="HKCorrelationTypeIdentifierBloodPressure" sourceName="Withings" sourceVersion="6.4.1" creationDate="2026-01-05 07:10:30 -0500" startDate="2026-01-05 07:10:00 -0500" endDate="2026-01-05 07:10:00 -0500">
+  <MetadataEntry key="HKWasUserEntered" value="0"/>
+  <Record type="HKQuantityTypeIdentifierBloodPressureSystolic" sourceName="Withings" sourceVersion="6.4.1" unit="mmHg" creationDate="2026-01-05 07:10:30 -0500" startDate="2026-01-05 07:10:00 -0500" endDate="2026-01-05 07:10:00 -0500" value="118"/>
+  <Record type="HKQuantityTypeIdentifierBloodPressureDiastolic" sourceName="Withings" sourceVersion="6.4.1" unit="mmHg" creationDate="2026-01-05 07:10:30 -0500" startDate="2026-01-05 07:10:00 -0500" endDate="2026-01-05 07:10:00 -0500" value="76"/>
+ </Correlation>
+ <Record type="HKQuantityTypeIdentifierBloodPressureSystolic" sourceName="Withings" sourceVersion="6.4.1" unit="mmHg" creationDate="2026-01-05 07:10:30 -0500" startDate="2026-01-05 07:10:00 -0500" endDate="2026-01-05 07:10:00 -0500" value="118"/>
+ <Record type="HKQuantityTypeIdentifierBloodPressureDiastolic" sourceName="Withings" sourceVersion="6.4.1" unit="mmHg" creationDate="2026-01-05 07:10:30 -0500" startDate="2026-01-05 07:10:00 -0500" endDate="2026-01-05 07:10:00 -0500" value="76"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Avery’s iPhone" sourceVersion="18.2" creationDate="2026-01-05 06:51:00 -0500" startDate="2026-01-04 22:30:00 -0500" endDate="2026-01-05 06:50:00 -0500" value="HKCategoryValueSleepAnalysisInBed"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" creationDate="2026-01-05 06:50:00 -0500" startDate="2026-01-04 23:00:00 -0500" endDate="2026-01-04 23:20:00 -0500" value="HKCategoryValueSleepAnalysisAsleepCore"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" creationDate="2026-01-05 06:50:00 -0500" startDate="2026-01-04 23:20:00 -0500" endDate="2026-01-05 00:10:00 -0500" value="HKCategoryValueSleepAnalysisAsleepDeep"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" creationDate="2026-01-05 06:50:00 -0500" startDate="2026-01-05 00:10:00 -0500" endDate="2026-01-05 00:15:00 -0500" value="HKCategoryValueSleepAnalysisAwake"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" creationDate="2026-01-05 06:50:00 -0500" startDate="2026-01-05 00:15:00 -0500" endDate="2026-01-05 02:00:00 -0500" value="HKCategoryValueSleepAnalysisAsleepCore"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" creationDate="2026-01-05 06:50:00 -0500" startDate="2026-01-05 02:00:00 -0500" endDate="2026-01-05 02:40:00 -0500" value="HKCategoryValueSleepAnalysisAsleepREM"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" creationDate="2026-01-05 06:50:00 -0500" startDate="2026-01-05 02:40:00 -0500" endDate="2026-01-05 06:30:00 -0500" value="HKCategoryValueSleepAnalysisAsleepCore"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" creationDate="2026-01-05 06:50:00 -0500" startDate="2026-01-05 06:30:00 -0500" endDate="2026-01-05 06:45:00 -0500" value="HKCategoryValueSleepAnalysisAsleepREM"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Oura" sourceVersion="5.42" creationDate="2026-01-05 07:02:00 -0500" startDate="2026-01-04 22:50:00 -0500" endDate="2026-01-05 06:50:00 -0500" value="HKCategoryValueSleepAnalysisInBed"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Oura" sourceVersion="5.42" creationDate="2026-01-05 07:02:00 -0500" startDate="2026-01-04 23:10:00 -0500" endDate="2026-01-05 06:30:00 -0500" value="HKCategoryValueSleepAnalysisAsleep"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" creationDate="2026-01-05 14:31:00 -0500" startDate="2026-01-05 14:00:00 -0500" endDate="2026-01-05 14:30:00 -0500" value="HKCategoryValueSleepAnalysisAsleepCore"/>
+ <Record type="HKCategoryTypeIdentifierMindfulSession" sourceName="Avery’s Apple Watch" sourceVersion="10.2" creationDate="2026-01-05 07:10:00 -0500" startDate="2026-01-05 07:00:00 -0500" endDate="2026-01-05 07:10:00 -0500"/>
+ <Workout workoutActivityType="HKWorkoutActivityTypeRunning" duration="30.5" durationUnit="min" sourceName="Avery’s Apple Watch" sourceVersion="10.2" device="&lt;&lt;HKDevice: 0x283e2a580&gt;, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,2, software:10.2&gt;" creationDate="2026-01-05 18:32:30 -0500" startDate="2026-01-05 18:00:00 -0500" endDate="2026-01-05 18:32:00 -0500">
+  <MetadataEntry key="HKIndoorWorkout" value="0"/>
+  <MetadataEntry key="HKTimeZone" value="America/New_York"/>
+  <MetadataEntry key="HKElevationAscended" value="4120 cm"/>
+  <WorkoutEvent type="HKWorkoutEventTypeSegment" date="2026-01-05 18:00:00 -0500" duration="8.1" durationUnit="min"/>
+  <WorkoutStatistics type="HKQuantityTypeIdentifierActiveEnergyBurned" startDate="2026-01-05 18:00:00 -0500" endDate="2026-01-05 18:32:00 -0500" sum="320.5" unit="Cal"/>
+  <WorkoutStatistics type="HKQuantityTypeIdentifierBasalEnergyBurned" startDate="2026-01-05 18:00:00 -0500" endDate="2026-01-05 18:32:00 -0500" sum="41.9" unit="Cal"/>
+  <WorkoutStatistics type="HKQuantityTypeIdentifierDistanceWalkingRunning" startDate="2026-01-05 18:00:00 -0500" endDate="2026-01-05 18:32:00 -0500" sum="5.01" unit="km"/>
+  <WorkoutStatistics type="HKQuantityTypeIdentifierHeartRate" startDate="2026-01-05 18:00:00 -0500" endDate="2026-01-05 18:32:00 -0500" average="152" minimum="120" maximum="175" unit="count/min"/>
+  <WorkoutRoute sourceName="Avery’s Apple Watch" sourceVersion="10.2" creationDate="2026-01-05 18:32:40 -0500" startDate="2026-01-05 18:00:01 -0500" endDate="2026-01-05 18:31:58 -0500">
+   <MetadataEntry key="HKMetadataKeySyncVersion" value="2"/>
+   <MetadataEntry key="HKMetadataKeySyncIdentifier" value="7C4A1F3E-2B9D-4E61-8F0A-5D2C3B1A9E77"/>
+   <FileReference path="/workout-routes/route_2026-01-05_6.32pm.gpx"/>
+  </WorkoutRoute>
+ </Workout>
+ <Workout workoutActivityType="HKWorkoutActivityTypeCycling" duration="45" durationUnit="min" totalDistance="12.4" totalDistanceUnit="mi" totalEnergyBurned="410" totalEnergyBurnedUnit="kcal" sourceName="Avery’s Apple Watch" sourceVersion="9.1" creationDate="2026-01-06 07:46:00 -0500" startDate="2026-01-06 07:00:00 -0500" endDate="2026-01-06 07:45:00 -0500">
+  <MetadataEntry key="HKIndoorWorkout" value="1"/>
+ </Workout>
+ <ActivitySummary dateComponents="2026-01-05" activeEnergyBurned="471" activeEnergyBurnedGoal="500" activeEnergyBurnedUnit="Cal" appleMoveTime="0" appleMoveTimeGoal="0" appleExerciseTime="31" appleExerciseTimeGoal="30" appleStandHours="11" appleStandHoursGoal="12"/>
+ <ClinicalRecord type="HKClinicalTypeIdentifierLabResultRecord" identifier="r4-ldl" sourceName="Example Diagnostics" sourceURL="https://fhir.example-diagnostics.test/r4/" fhirVersion="4.0.1" receivedDate="2026-01-04 18:20:11 -0500" resourceFilePath="/clinical-records/Observation-r4-ldl.json"/>
+ <ClinicalRecord type="HKClinicalTypeIdentifierLabResultRecord" identifier="r4-hscrp" sourceName="Example Diagnostics" sourceURL="https://fhir.example-diagnostics.test/r4/" fhirVersion="4.0.1" receivedDate="2026-01-04 18:20:11 -0500" resourceFilePath="/clinical-records/Observation-r4-hscrp.json"/>
+ <ClinicalRecord type="HKClinicalTypeIdentifierLabResultRecord" identifier="r4-hbsag" sourceName="Example Diagnostics" sourceURL="https://fhir.example-diagnostics.test/r4/" fhirVersion="4.0.1" receivedDate="2026-01-04 18:20:11 -0500" resourceFilePath="/clinical-records/Observation-r4-hbsag.json"/>
+ <ClinicalRecord type="HKClinicalTypeIdentifierLabResultRecord" identifier="r4-urine-color" sourceName="Example Diagnostics" sourceURL="https://fhir.example-diagnostics.test/r4/" fhirVersion="4.0.1" receivedDate="2026-01-04 18:20:11 -0500" resourceFilePath="/clinical-records/Observation-r4-urine-color.json"/>
+ <ClinicalRecord type="HKClinicalTypeIdentifierLabResultRecord" identifier="r4-hcg" sourceName="Example Diagnostics" sourceURL="https://fhir.example-diagnostics.test/r4/" fhirVersion="4.0.1" receivedDate="2026-01-04 18:20:11 -0500" resourceFilePath="/clinical-records/Observation-r4-hcg.json"/>
+ <ClinicalRecord type="HKClinicalTypeIdentifierLabResultRecord" identifier="r4-lipid" sourceName="Example Diagnostics" sourceURL="https://fhir.example-diagnostics.test/r4/" fhirVersion="4.0.1" receivedDate="2026-01-04 18:20:11 -0500" resourceFilePath="/clinical-records/DiagnosticReport-r4-lipid.json"/>
+ <ClinicalRecord type="HKClinicalTypeIdentifierLabResultRecord" identifier="r4-missing" sourceName="Example Diagnostics" sourceURL="https://fhir.example-diagnostics.test/r4/" fhirVersion="4.0.1" receivedDate="2026-01-04 18:20:11 -0500" resourceFilePath="/clinical-records/Observation-r4-missing.json"/>
+ <ClinicalRecord type="HKClinicalTypeIdentifierLabResultRecord" identifier="dstu2-glucose" sourceName="Lakeside Clinic" sourceURL="https://portal.lakeside-clinic.test/dstu2/" fhirVersion="1.0.2" receivedDate="2025-11-21 09:02:45 -0500" resourceFilePath="/clinical-records/Observation-dstu2-glucose.json"/>
+ <ClinicalRecord type="HKClinicalTypeIdentifierLabResultRecord" identifier="dstu2-a1c" sourceName="Lakeside Clinic" sourceURL="https://portal.lakeside-clinic.test/dstu2/" fhirVersion="1.0.2" receivedDate="2025-11-21 09:02:45 -0500" resourceFilePath="/clinical-records/Observation-dstu2-a1c.json"/>
+ <ClinicalRecord type="HKClinicalTypeIdentifierLabResultRecord" identifier="dstu2-withdrawn" sourceName="Lakeside Clinic" sourceURL="https://portal.lakeside-clinic.test/dstu2/" fhirVersion="1.0.2" receivedDate="2025-11-21 09:02:45 -0500" resourceFilePath="/clinical-records/Observation-dstu2-withdrawn.json"/>
+ <ClinicalRecord type="HKClinicalTypeIdentifierLabResultRecord" identifier="dstu2-iron" sourceName="Lakeside Clinic" sourceURL="https://portal.lakeside-clinic.test/dstu2/" fhirVersion="1.0.2" receivedDate="2025-11-21 09:02:45 -0500" resourceFilePath="/clinical-records/DiagnosticReport-dstu2-iron.json"/>
+ <ClinicalRecord type="HKClinicalTypeIdentifierConditionRecord" identifier="dstu2-1" sourceName="Lakeside Clinic" sourceURL="https://portal.lakeside-clinic.test/dstu2/" fhirVersion="1.0.2" receivedDate="2025-11-21 09:02:45 -0500" resourceFilePath="/clinical-records/Condition-dstu2-1.json"/>
+ <ClinicalRecord type="HKClinicalTypeIdentifierMedicationRecord" identifier="dstu2-2" sourceName="Lakeside Clinic" sourceURL="https://portal.lakeside-clinic.test/dstu2/" fhirVersion="1.0.2" receivedDate="2025-11-21 09:02:45 -0500" resourceFilePath="/clinical-records/MedicationOrder-dstu2-2.json"/>
+ <ClinicalRecord type="HKClinicalTypeIdentifierVitalSignRecord" identifier="dstu2-3" sourceName="Lakeside Clinic" sourceURL="https://portal.lakeside-clinic.test/dstu2/" fhirVersion="1.0.2" receivedDate="2025-11-21 09:02:45 -0500" resourceFilePath="/clinical-records/Observation-dstu2-3.json"/>
+</HealthData>

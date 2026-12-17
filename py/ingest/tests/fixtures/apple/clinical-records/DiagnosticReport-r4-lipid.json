@@ -1,0 +1,25 @@
+{
+  "resourceType": "DiagnosticReport",
+  "id": "r4-lipid",
+  "status": "final",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "57698-3",
+        "display": "Lipid panel with direct LDL - Serum or Plasma"
+      }
+    ],
+    "text": "Lipid Panel"
+  },
+  "subject": {
+    "reference": "Patient/example-1",
+    "display": "Example Patient"
+  },
+  "effectiveDateTime": "2026-01-03T08:15:00-05:00",
+  "result": [
+    {
+      "reference": "Observation/r4-ldl"
+    }
+  ]
+}

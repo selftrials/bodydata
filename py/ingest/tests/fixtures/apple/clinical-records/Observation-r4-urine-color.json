@@ -1,0 +1,32 @@
+{
+  "resourceType": "Observation",
+  "id": "r4-urine-color",
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "5778-6",
+        "display": "Color of Urine"
+      }
+    ],
+    "text": "Color, Urine"
+  },
+  "subject": {
+    "reference": "Patient/example-1",
+    "display": "Example Patient"
+  },
+  "effectiveDateTime": "2026-01-03T08:15:00-05:00",
+  "valueString": "YELLOW"
+}

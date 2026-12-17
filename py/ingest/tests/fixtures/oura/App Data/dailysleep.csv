@@ -1,0 +1,3 @@
+id;contributors;day;score;timestamp
+2a3b4c5d-6e7f-4a8b-9c0d-1e2f3a4b5c11;{"deep_sleep": 98, "efficiency": 96, "latency": 88, "rem_sleep": 93, "restfulness": 79, "timing": 100, "total_sleep": 84};2026-01-05;84;2026-01-05T00:00:00.000+00:00
+3b4c5d6e-7f8a-4b9c-8d1e-2f3a4b5c6d12;{"deep_sleep": 96, "efficiency": 95, "latency": 81, "rem_sleep": 90, "restfulness": 70, "timing": 62, "total_sleep": 84};2026-01-06;77;2026-01-06T00:00:00.000+00:00

@@ -1,0 +1,8 @@
+when,metric,reading,units
+2026-03-07 07:00,Weight,165.2,lb
+2026-03-07 07:00,Body fat,18.5,%
+2026-03-09 07:00,Weight,75.1,kg
+2026-03-09 07:05,Systolic,118,mmHg
+2026-03-09 07:05,Resting HR,52,bpm
+2026-03-10 07:00,Weight,abc,kg
+2026-03-10 07:00,Steps,9000,count

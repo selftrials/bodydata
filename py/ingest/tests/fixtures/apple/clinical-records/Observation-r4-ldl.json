@@ -1,0 +1,63 @@
+{
+  "resourceType": "Observation",
+  "id": "r4-ldl",
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "13457-7",
+        "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by calculation"
+      }
+    ],
+    "text": "LDL-Cholesterol (calc)"
+  },
+  "subject": {
+    "reference": "Patient/example-1",
+    "display": "Example Patient"
+  },
+  "effectiveDateTime": "2026-01-03T08:15:00-05:00",
+  "issued": "2026-01-04T10:02:00-05:00",
+  "performer": [
+    {
+      "reference": "Organization/qd-1",
+      "display": "Example Diagnostics, Teterboro"
+    }
+  ],
+  "valueQuantity": {
+    "value": 112,
+    "unit": "mg/dL",
+    "system": "http://unitsofmeasure.org",
+    "code": "mg/dL"
+  },
+  "interpretation": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+          "code": "H"
+        }
+      ]
+    }
+  ],
+  "referenceRange": [
+    {
+      "high": {
+        "value": 99,
+        "unit": "mg/dL"
+      },
+      "text": "<100"
+    }
+  ]
+}

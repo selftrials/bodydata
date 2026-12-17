@@ -1,0 +1,106 @@
+# Reproductive and sexual health data, which selftrials never collects unless the member turns collection on
+# (Virginia SB 754; docs/legal/README.md §3.3 and open decision 16; Privacy §4). py/ and web/ both read this file.
+# A record is in the category when its registry type says `category: reproductive` in types.yaml, or as below.
+
+# HealthKit identifiers. With collection on, flow becomes `menstrual.flow`, basal temperature `basal_body_temp`,
+# and every other one a tag named after it (SexualActivity -> sexual_activity) whose value is the reading.
+apple:
+  - HKCategoryTypeIdentifierMenstrualFlow
+  - HKCategoryTypeIdentifierIntermenstrualBleeding
+  - HKCategoryTypeIdentifierInfrequentMenstrualCycles
+  - HKCategoryTypeIdentifierIrregularMenstrualCycles
+  - HKCategoryTypeIdentifierPersistentIntermenstrualBleeding
+  - HKCategoryTypeIdentifierProlongedMenstrualPeriods
+  - HKCategoryTypeIdentifierOvulationTestResult
+  - HKCategoryTypeIdentifierCervicalMucusQuality
+  - HKCategoryTypeIdentifierSexualActivity
+  - HKCategoryTypeIdentifierContraceptive
+  - HKCategoryTypeIdentifierPregnancy
+  - HKCategoryTypeIdentifierPregnancyTestResult
+  - HKCategoryTypeIdentifierProgesteroneTestResult
+  - HKCategoryTypeIdentifierLactation
+  - HKCategoryTypeIdentifierBleedingDuringPregnancy
+  - HKCategoryTypeIdentifierBleedingAfterPregnancy
+  - HKCategoryTypeIdentifierVaginalDryness
+  - HKCategoryTypeIdentifierHotFlashes
+  - HKQuantityTypeIdentifierBasalBodyTemperature
+
+# Tags, journal questions, CSV labels and file names, split into words: a word counts when listed or starting with a
+# prefix, unless inside an `except` phrase ("rest period") that no `still` phrase holds ("first time period"); a phrase
+# counts, written as one word too ("birthcontrol"). In `except` and `still`, "periods" reads as "period".
+words: [period, periods, menses, sex, sexual, sexually, intercourse, condom, condoms, pms, pmdd, iud, ivf, iui, spotting,
+  cervix, libido, abortion, abortions, abortifacient, uterus, uterine, vagina, vaginal, ovary, ovaries, ovarian, pcos,
+  prenatal, postpartum, ttc, intermenstrual, bbt, luteal, conceive, conceived, conceiving, conception, estrogen,
+  oestrogen, estradiol, oestradiol, hcg, fsh, sti, stis, std, stds, hiv, hpv, chlamydia, gonorrhea, gonorrhoea,
+  syphilis, trichomonas, trichomoniasis, trachomatis, gonorrhoeae, gonorrheae, treponema, treponemal, pallidum,
+  genitalium, rpr, vdrl]
+prefixes: [menstru, premenstru, amenorrh, dysmenorrh, oligomenorrh, menorrhag, ovulat, pregnan, lactati, contracep,
+  menopaus, perimenopaus, postmenopaus, breastfe, miscarr, endometri, erecti, ejaculat, orgasm, masturbat, gynec, gynaec,
+  obstet, fertil, infertil, progester]
+phrases: [birth_control, morning_after, hot_flash, hot_flashes, hot_flush, hot_flushes, breast_feeding, basal_body,
+  basal_temp, basal_temperature, bb_temp, follicular_phase, sexual_activity, sex_drive, cervical_mucus, cervical_fluid,
+  cervical_position, cervical_cap, cervical_os, cervical_cancer, cervical_screening, cervical_smear, cervical_discharge,
+  egg_white_discharge, lh_surge, lh_test, h_cg]
+except: [rest_period, fasting_period, time_period, trial_period, washout_period, waiting_period, grace_period,
+  baseline_period, control_period, study_period, recovery_period, training_period, sleep_period, eating_period,
+  feeding_period, long_period, latency_period, work_period, follow_up_period, intervention_period, exposure_period,
+  measurement_period, observation_period, reporting_period, billing_period, incubation_period, refractory_period,
+  deload_period, taper_period, cooldown_period, lockdown_period, lunch_period, peak_period, off_period, exam_period,
+  holiday_period, period_of_rest, period_of_time, period_of_fasting, period_of_sleep, period_of_recovery,
+  sex_m, sex_f, sex_male, sex_female, biological_sex, sex_at_birth]
+still: [first_time_period, last_time_period]
+same: {periods: period}
+
+# Apps and makers known for cycle, fertility or contraception, as phrases. They count in the name of a source or a
+# device ("apple.flo", "Ovia Fertility Thermometer"), never in words a member writes, where "clue" or "flo" mean other
+# things. Without collection, a source so named becomes "<vendor>.app" and a device so named is dropped.
+brands: [flo, flo_health, clue, natural_cycles, ovia, mirena, kyleena, skyla, liletta, paragard, nexplanon, nuva_ring,
+  depo_provera, kindara, premom, tempdrop, daysy, femometer, inito, proov, clearblue, kegg, elvie, what_to_expect,
+  baby_center, nurx, planned_parenthood]
+
+# Oura names its export files without separators (dailycyclephases), so these are looked for inside the name.
+# "period" is not one of them: Oura's restmodeperiod is about rest days.
+oura_files: [cycle, menstru, pregnan, ovulat, fertil, menopaus]
+
+# A match and a miss for each line above, which both test suites check (`brands` as names, the rest as words). Cramps,
+# discharge and hormone levels count only beside a word that makes them reproductive ("menstrual cramps", "estrogen
+# level"): a judgment for the owner or counsel, docs/reproductive-data.md.
+examples:
+  words:
+    match: ["period", "did_you_have_your_period", "C. trachomatis, NAA", "Treponema pallidum Ab", "Mycoplasma genitalium", "RPR (Monitor)", "Have sex?", "Sexually active?", "IUD check", "BBT", "BBTemp",
+      "IUDCheck", "PMSSymptoms", "HKMenstrualCycleStart", "hCG", "hCG test", "Trying to conceive?", "ovarian cyst", "luteal phase", "period cramps", "abortions", "estrogen level", "Period started",
+      "period_day", "sex2", "PMS2", "ＰＥＲＩＯＤ", "pe­riod", "period​", "Period day", "late PMS",
+      "late PMS symptoms", "Late PMS cramps", "LATE PMS", "very late PMS this month"]
+    miss: ["periodization", "restmodeperiod", "essex", "sextant", "alcohol", "late_meal", "caffeine_after_2pm", "sick",
+      "stress", "Magnesium Glycinate", "Read (non-screen device) while in bed?", "cramps", "discharge", "bodily discharge",
+      "hormone levels", "Flo", "Clue", "Mirena", "Natural Cycles", "Ovia"]
+  prefixes:
+    match: ["menstrual.flow", "Menstrual flow", "OvulationTestResult", "ovulation_test_result", "pregnant", "Breastfeeding",
+      "intermenstrual_bleeding", "progesterone_test_result", "Infertility treatment", "premenstrual", "Premenstrual syndrome",
+      "amenorrhea", "amenorrhoea", "dysmenorrhea", "menorrhagia", "lactation", "lactating"]
+    miss: ["physiological_cycles", "cycle", "pregame", "lactate", "Lactate threshold", "blood lactate", "lactate_mmol",
+      "Lactate (mmol/L)", "lactose"]
+  phrases:
+    match: ["on_birth_control", "birthcontrol", "Hot flashes", "hotflash", "Hot flushes", "Took Plan B? Morning-after pill",
+      "Breast feeding", "basal_body_temp_for_fertility", "Basal body temperature", "basal temperature", "basal temp",
+      "follicular_phase", "sexual_activity", "sexualactivity", "tag_generic_sexualactivity", "tag_generic_birthcontrol",
+      "tag_generic_hotflash", "Sex drive", "sexdrive", "cervical_mucus_quality", "cervical mucus", "LH surge", "cervical discharge",
+      "egg white discharge"]
+    miss: ["BasalEnergyBurned", "basal metabolic rate", "hot_shower", "hot flashcards", "birth weight", "cervical spine",
+      "cervical collar", "cervical disc", "cervical pain", "cervical_rom", "LH"]
+  except:
+    match: ["My period", "period?", "on my period", "period started late", "first period", "period starts", "period start",
+      "period_start", "period_end", "Did your period start today?", "Period of heavy bleeding", "Period start date"]
+    miss: ["fasting period", "fasting periods", "rest period", "rest periods", "Rest periods between sets", "restPeriod",
+      "Time period", "time periods", "lunch period", "holiday period", "washout_period", "trial period", "sleep period", "Sleep period id",
+      "period of rest", "Period of rest between sets", "period of time", "a period of fasting", "Period of sleep",
+      "period of recovery", "follow-up period", "Sex (M/F)", "Sex: male", "biological sex",
+      "BiologicalSex", "HKCharacteristicTypeIdentifierBiologicalSex", "sex_at_birth"]
+  still:
+    match: ["first time period started", "Last time period came", "first_time_period"]
+    miss: ["time period", "a time period", "rest period"]
+  brands:
+    match: ["apple.flo", "Flo", "Flo Health", "apple.clue", "Clue", "apple.natural_cycles", "Natural Cycles", "Ovia",
+      "Ovia Fertility Thermometer (T1), software 1.0", "Mirena", "apple.what_to_expect", "naturalcycles"]
+    miss: ["apple.apple_watch", "apple.iphone", "oura", "Apple Watch (Watch6,2), software 10.2", "apple.flow_meditation",
+      "Clueless Labs", "apple.app"]

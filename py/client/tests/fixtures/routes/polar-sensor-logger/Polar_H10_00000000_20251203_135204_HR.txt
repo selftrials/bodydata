@@ -1,0 +1,4 @@
+Phone timestamp;HR [bpm];HRV [ms];Breathing interval [rpm];
+2026-01-05T07:10:05.981;51
+2026-01-05T07:10:07.056;50;
+2026-01-05T07:10:07.959;50;19

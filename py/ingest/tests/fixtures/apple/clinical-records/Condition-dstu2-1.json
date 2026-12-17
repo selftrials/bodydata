@@ -1,0 +1,8 @@
+{
+  "resourceType": "Condition",
+  "id": "dstu2-1",
+  "code": {
+    "text": "Seasonal allergic rhinitis"
+  },
+  "clinicalStatus": "active"
+}

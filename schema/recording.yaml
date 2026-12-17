@@ -1,0 +1,260 @@
+# The paired-recording format, the raw side of the Body Data Standard; each kind names its record type in types.yaml.
+# `python -m selftrials_core.spec --write` (py/core) writes recording.schema.json, a FORMAT.md section and
+# py/client/bodydata/recording_format.json from this file; tests fail when any of them no longer matches it.
+format: selftrials-paired-recording
+format_version: "0.2.0"
+# Versions the reader and writer know. A kind or field added in a minor version is refused in a file that claims an
+# older one; a reader takes any version with the same first number.
+versions: ["0.1.0", "0.2.0"]
+
+# Where on the body a device sat. `site` is one of these; `worn` stays beside it as the writer's own words.
+sites: [finger, wrist, forearm, upper-arm, chest, waist, hip, lower-back, thigh, ankle, head, ear, other]
+sides: [left, right]
+# How a 0.1 recording's `worn` words become a site: the one site whose words appear, else other. Matched as whole words.
+site_words:
+  finger: [finger, fingertip, thumb]
+  wrist: [wrist]
+  forearm: [forearm]
+  upper-arm: [upper arm, upper-arm, bicep, biceps]
+  chest: [chest, sternum]
+  waist: [waist, belt]
+  hip: [hip]
+  lower-back: [lower back, lower-back, lumbar]
+  thigh: [thigh]
+  ankle: [ankle]
+  head: [head, forehead, scalp]
+  ear: [ear, earlobe, ear lobe]
+
+# What kind of thing a device is. web/lib/wearables.ts's kinds (ring, band, watch) are among these; its `reference` is
+# a role, not a form factor. `annotation` is a reference made by people: video counted by observers, a lab's scoring.
+form_factors: [ring, watch, band, armband, chest-strap, patch, headband, earbud, clip, research-logger, bedside, annotation]
+sensor_kinds: [ppg, imu, ecg, temperature, eda, eeg, respiration, gas-analyser, other]
+# A PPG channel's light. From 0.2.0 every channel says one; null when the maker does not document it.
+lights: [green, red, infrared, ambient]
+processing: [raw, device-filtered, unknown]
+# Whether each pulse is a peak (the light falls as blood rises, so the signal was flipped or is absorbance) or a trough.
+polarity: [pulse-up, pulse-down, unknown]
+settings: [lab, home, free-living]
+hands: [left, right]
+consent_bases: [written, dataset-licence, own]
+session_kinds: [night, session]
+roles: [reference, device]
+made_by: [as-sold, reference, algorithm]
+clock_kinds: [device, phone, logger]
+scorers: [psg, eeg-headband]
+
+# Sleep stages a sleep-stage stream may hold, and what each collapses to on a four-stage scale (wake, light, deep, rem):
+# a lab's n1 and n2 are light sleep and n3 is deep, as consumer devices report them.
+stages:
+  wake: wake
+  n1: light
+  n2: light
+  n3: deep
+  light: light
+  deep: deep
+  rem: rem
+  asleep: asleep
+  unknown: unknown
+
+conditions: [sleep, rest, sedentary, walk, run, cycle, stairs, household, stress-task, free-living, other]
+respiratory_events: [apnea-obstructive, apnea-central, apnea-mixed, hypopnea, desaturation, arousal, unknown]
+# Heart rhythms a rhythm span may hold, and the types.yaml record each is (rhythm.af, .normal, .other or .unreadable):
+# a Holter's own codes keep their meaning, and atrial flutter stays apart from AF, as an annotator scores it.
+rhythms:
+  sinus: normal
+  sinus-bradycardia: normal
+  atrial-fibrillation: af
+  atrial-flutter: other
+  atrial-bigeminy: other
+  supraventricular-tachycardia: other
+  junctional: other
+  ventricular-bigeminy: other
+  ventricular-trigeminy: other
+  ventricular-tachycardia: other
+  idioventricular: other
+  paced: other
+  other: other
+  noise: unreadable
+  unknown: unreadable
+energy_parts: [active, total]
+
+# How a kind's times relate to what it measures.
+timings:
+  grain: Each value covers grain_s seconds, stamped at the start or end of them (stamp)
+  rate: Samples come about rate_hz a second, each with its own time
+  beats: Each row is one beat, stamped at the beat that closes the interval
+  spans: Each row runs from t to end
+  events: Each row happens at t
+  records: Body Data Standard rows, each laid out by its own type's shape
+
+# Columns after `t` ("channels": one per channel the entry lists; `?` may be empty), units (null: each channel gives its
+# own), timing, the record type in types.yaml its values are (null: none; any: each row names one), and its first version.
+kinds:
+  heart-rate:
+    label: Heart rate
+    columns: {value: float64}
+    units: [bpm]
+    timing: grain
+    record: hr
+    since: "0.1.0"
+  beat-intervals:
+    label: Beat-to-beat intervals
+    columns: {ms: float64}
+    units: [ms]
+    timing: beats
+    record: hr.beat_interval
+    since: "0.1.0"
+  hrv-rmssd:
+    label: A device's own HRV over its own windows
+    columns: {value: float64}
+    units: [ms]
+    timing: grain
+    record: hrv.rmssd
+    since: "0.1.0"
+  ppg:
+    label: Raw light (PPG)
+    columns: channels
+    units: null
+    timing: rate
+    record: null
+    since: "0.1.0"
+  ecg:
+    label: ECG
+    columns: channels
+    units: [uV, mV]
+    timing: rate
+    record: null
+    since: "0.1.0"
+  motion:
+    label: Acceleration
+    columns: {x: float64, y: float64, z: float64}
+    units: [g, mg, m/s2, g/64]
+    timing: rate
+    record: null
+    since: "0.1.0"
+  sleep-stage:
+    label: Sleep stages
+    columns: {end: timestamp, stage: string}
+    units: [stage]
+    timing: spans
+    record: [sleep.stage.awake, sleep.stage.light, sleep.stage.deep, sleep.stage.rem, sleep.stage.asleep]
+    since: "0.1.0"
+  spo2:
+    label: Blood oxygen
+    columns: {value: float64}
+    units: ["%"]
+    timing: grain
+    record: spo2
+    since: "0.1.0"
+  skin-temperature:
+    label: Skin temperature
+    columns: {value: float64}
+    units: [degC]
+    timing: grain
+    record: skin_temp
+    since: "0.1.0"
+  gyro:
+    label: Rotation (gyroscope)
+    columns: {x: float64, y: float64, z: float64}
+    units: [deg/s, rad/s]
+    timing: rate
+    record: null
+    since: "0.2.0"
+  eda:
+    label: Skin conductance (EDA)
+    columns: {value: float64}
+    units: [uS]
+    timing: rate
+    record: eda
+    since: "0.2.0"
+  eeg:
+    label: EEG
+    columns: channels
+    units: [uV, mV]
+    timing: rate
+    record: null
+    since: "0.2.0"
+  steps:
+    label: Steps counted over each grain
+    columns: {value: float64}
+    units: [count]
+    timing: grain
+    record: steps
+    since: "0.2.0"
+  step-events:
+    label: The moment of each step, such as observers counting video
+    columns: {}
+    units: [step]
+    timing: events
+    record: null
+    since: "0.2.0"
+  resp-rate:
+    label: Breathing rate
+    columns: {value: float64}
+    units: [breaths/min]
+    timing: grain
+    record: resp_rate
+    since: "0.2.0"
+  breathing:
+    label: Breathing waveform (belt, flow or nasal pressure)
+    columns: channels
+    units: null
+    timing: rate
+    record: null
+    since: "0.2.0"
+  respiratory-event:
+    label: Breathing events (apneas, hypopneas, desaturations)
+    columns: {end: timestamp, event: string}
+    units: [event]
+    timing: spans
+    record: null
+    since: "0.2.0"
+  energy:
+    label: Energy burned over each grain
+    columns: {value: float64}
+    units: [kcal]
+    timing: grain
+    record: [active_energy, energy]
+    since: "0.2.0"
+  gas-exchange:
+    label: Oxygen taken up and carbon dioxide breathed out, per breath or per average the cart wrote
+    columns: {vo2: float64, vco2: float64}
+    units: [mL/min]
+    timing: events
+    record: null
+    since: "0.2.0"
+  condition:
+    label: What the person was doing, from a fixed list, with the dataset's own words beside it
+    columns: {end: timestamp, condition: string, words: "string?"}
+    units: [condition]
+    timing: spans
+    record: null
+    since: "0.2.0"
+  rhythm:
+    label: Heart rhythm over each span, from a fixed list, with the annotator's own code beside it
+    columns: {end: timestamp, rhythm: string, words: "string?"}
+    units: [rhythm]
+    timing: spans
+    record: [rhythm.af, rhythm.normal, rhythm.other, rhythm.unreadable]
+    since: "0.2.0"
+  label:
+    label: Labelled spans in a named vocabulary (activity codes, protocol phases, rhythm annotations)
+    columns: {end: timestamp, label: string}
+    units: [label]
+    timing: spans
+    record: null
+    since: "0.2.0"
+  rating:
+    label: A rating the person gave at a moment, on the scale the entry gives
+    columns: {value: float64}
+    units: [level]
+    timing: events
+    record: null
+    since: "0.2.0"
+  record:
+    label: A device's own numbers as Body Data Standard rows, typed from types.yaml
+    columns: {end: "timestamp?", date: "date?", type: string, value: "float64?", unit: string, attrs: "string?"}
+    units: [record]
+    timing: records
+    record: any
+    since: "0.2.0"

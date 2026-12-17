@@ -1,0 +1,35 @@
+{
+  "sleep": [
+    {"polar_user": "https://www.polaraccesslink.com/v3/users/90000042", "date": "2026-01-05",
+     "sleep_start_time": "2026-01-05T14:00:00-05:00", "sleep_end_time": "2026-01-05T14:40:00-05:00", "device_id": "1111AAAA",
+     "continuity": 3.4, "continuity_class": 3, "light_sleep": 2100, "deep_sleep": 0, "rem_sleep": 0,
+     "unrecognized_sleep_stage": 0, "sleep_score": 52, "total_interruption_duration": 300, "sleep_charge": 2,
+     "sleep_goal": 28800, "sleep_rating": 2, "short_interruption_duration": 300, "long_interruption_duration": 0,
+     "sleep_cycles": 0, "group_duration_score": 20.0, "group_solidity_score": 60.0, "group_regeneration_score": 10.0,
+     "hypnogram": {"14:00": 2, "14:35": 0}, "heart_rate_samples": {"14:05": 61}},
+    {"polar_user": "https://www.polaraccesslink.com/v3/users/90000042", "date": "2026-01-05",
+     "sleep_start_time": "2026-01-04T23:10:00-05:00", "sleep_end_time": "2026-01-05T06:40:00-05:00", "device_id": "1111AAAA",
+     "continuity": 2.9, "continuity_class": 3, "light_sleep": 12600, "deep_sleep": 6000, "rem_sleep": 6600,
+     "unrecognized_sleep_stage": 900, "sleep_score": 81, "total_interruption_duration": 1800, "sleep_charge": 3,
+     "sleep_goal": 28800, "sleep_rating": 3, "short_interruption_duration": 1200, "long_interruption_duration": 600,
+     "sleep_cycles": 5, "group_duration_score": 100.0, "group_solidity_score": 75.0, "group_regeneration_score": 54.2,
+     "hypnogram": {"23:10": 2, "23:40": 4, "01:20": 3, "03:30": 5, "03:45": 1, "05:35": 3, "06:20": 0},
+     "heart_rate_samples": {"23:15": 62, "00:15": 55, "02:15": 52}}
+  ],
+  "nightly_recharge": [
+    {"polar_user": "https://www.polaraccesslink.com/v3/users/90000042", "date": "2026-01-05", "heart_rate_avg": 58,
+     "beat_to_beat_avg": 1034, "heart_rate_variability_avg": 61, "breathing_rate_avg": 14.6, "nightly_recharge_status": 4,
+     "ans_charge": 3.2, "ans_charge_status": 4, "hrv_samples": {"23:15": 58, "23:20": 63}, "breathing_samples": {"23:15": 14.4}}
+  ],
+  "exercises": [
+    {"id": "aQlC83", "upload_time": "2026-01-05T18:10:00.000Z", "polar_user": "https://www.polaraccesslink.com/v3/users/90000042",
+     "device": "Polar Vantage V3", "device_id": "1111AAAA", "start_time": "2026-01-05T12:15:00", "start_time_utc_offset": -300,
+     "duration": "PT45M30S", "calories": 512, "distance": 8046.7, "heart_rate": {"average": 148, "maximum": 176},
+     "training_load": 96.4, "sport": "RUNNING", "has_route": true, "detailed_sport_info": "RUNNING"}
+  ],
+  "activities": [
+    {"start_time": "2026-01-05T08:15:30", "end_time": "2026-01-05T23:59:59", "active_duration": "PT3H11M",
+     "inactive_duration": "PT18H23M30S", "daily_activity": 89.1, "calories": 2500, "active_calories": 612, "steps": 9876,
+     "inactivity_alert_count": 1, "distance_from_steps": 6912.5}
+  ]
+}

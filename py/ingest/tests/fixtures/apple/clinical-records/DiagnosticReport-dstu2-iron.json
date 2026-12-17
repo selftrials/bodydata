@@ -1,0 +1,49 @@
+{
+  "resourceType": "DiagnosticReport",
+  "id": "dstu2-iron",
+  "status": "final",
+  "code": {
+    "text": "IRON STUDIES"
+  },
+  "subject": {
+    "reference": "Patient/example-1",
+    "display": "Example Patient"
+  },
+  "effectiveDateTime": "2025-11-20T07:40:00-05:00",
+  "contained": [
+    {
+      "resourceType": "Observation",
+      "id": "ferritin",
+      "status": "final",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "2276-4"
+          }
+        ],
+        "text": "FERRITIN"
+      },
+      "effectiveDateTime": "2025-11-20T07:40:00-05:00",
+      "valueQuantity": {
+        "value": 48,
+        "unit": "ng/mL"
+      },
+      "referenceRange": [
+        {
+          "low": {
+            "value": 15
+          },
+          "high": {
+            "value": 150
+          }
+        }
+      ]
+    }
+  ],
+  "result": [
+    {
+      "reference": "#ferritin"
+    }
+  ]
+}

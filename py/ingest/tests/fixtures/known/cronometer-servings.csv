@@ -1,0 +1,5 @@
+Day,Time,Group,Food Name,Amount,Energy (kcal),Alcohol (g),Caffeine (mg),Water (g),Sodium (mg),Carbs (g),Fiber (g),Sugars (g),Net Carbs (g),Fat (g),Protein (g),Category
+2026-11-01,7:30 AM,"Breakfast","Oats, Rolled, Dry","40.00 g",152.00,0.00,0.00,3.48,2.00,27.20,4.00,0.40,23.20,2.60,5.30,"Cereal Grains and Pasta"
+2026-11-01,7:30 AM,"Breakfast","Coffee, Brewed","1.00 cup",2.40,0.00,95.00,235.00,5.00,0.00,0.00,0.00,0.00,0.05,0.30,"Beverages"
+2026-11-01,7:00 PM,"Dinner","Red Wine","150.00 ml",125.00,15.80,,130.00,6.00,3.80,,0.90,3.80,,0.10,"Beverages"
+2026-11-02,12:15 PM,"Lunch","Lentil Soup","1.00 bowl",320.00,0.00,0.00,410.00,780.00,48.00,15.00,4.50,33.00,6.20,18.00,"Soups"

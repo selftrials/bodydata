@@ -1,0 +1,37 @@
+{
+  "resourceType": "Observation",
+  "id": "dstu2-a1c",
+  "status": "final",
+  "category": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/observation-category",
+        "code": "laboratory"
+      }
+    ],
+    "text": "Laboratory"
+  },
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "4548-4"
+      }
+    ],
+    "text": "HEMOGLOBIN A1C"
+  },
+  "subject": {
+    "reference": "Patient/example-1",
+    "display": "Example Patient"
+  },
+  "effectiveDateTime": "2025-11-20",
+  "valueQuantity": {
+    "value": 5.6,
+    "unit": "%"
+  },
+  "referenceRange": [
+    {
+      "text": "4.8-5.6"
+    }
+  ]
+}

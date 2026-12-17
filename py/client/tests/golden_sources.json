@@ -1,0 +1,498 @@
+{
+ "order": {
+  "sleep.duration": [
+   "apple"
+  ],
+  "hr.resting": [
+   "whoop",
+   "apple"
+  ]
+ },
+ "orderKey": "hr.resting=whoop,apple;sleep.duration=apple",
+ "rows": [
+  {
+   "date": "2026-03-01",
+   "type": "sleep.duration",
+   "value": 400,
+   "unit": "min",
+   "source": "oura"
+  },
+  {
+   "date": "2026-03-02",
+   "type": "sleep.duration",
+   "value": 401,
+   "unit": "min",
+   "source": "oura"
+  },
+  {
+   "date": "2026-03-03",
+   "type": "sleep.duration",
+   "value": 402,
+   "unit": "min",
+   "source": "oura"
+  },
+  {
+   "date": "2026-03-04",
+   "type": "sleep.duration",
+   "value": 403,
+   "unit": "min",
+   "source": "oura"
+  },
+  {
+   "date": "2026-03-05",
+   "type": "sleep.duration",
+   "value": 404,
+   "unit": "min",
+   "source": "oura"
+  },
+  {
+   "date": "2026-03-06",
+   "type": "sleep.duration",
+   "value": 405,
+   "unit": "min",
+   "source": "oura"
+  },
+  {
+   "date": "2026-03-07",
+   "type": "sleep.duration",
+   "value": 406,
+   "unit": "min",
+   "source": "oura"
+  },
+  {
+   "date": "2026-03-08",
+   "type": "sleep.duration",
+   "value": 407,
+   "unit": "min",
+   "source": "oura"
+  },
+  {
+   "date": "2026-03-01",
+   "type": "hr.resting",
+   "value": 50,
+   "unit": "bpm",
+   "source": "oura"
+  },
+  {
+   "date": "2026-03-02",
+   "type": "hr.resting",
+   "value": 51,
+   "unit": "bpm",
+   "source": "oura"
+  },
+  {
+   "date": "2026-03-03",
+   "type": "hr.resting",
+   "value": 52,
+   "unit": "bpm",
+   "source": "oura"
+  },
+  {
+   "date": "2026-03-04",
+   "type": "hr.resting",
+   "value": 50,
+   "unit": "bpm",
+   "source": "oura"
+  },
+  {
+   "date": "2026-03-05",
+   "type": "hr.resting",
+   "value": 51,
+   "unit": "bpm",
+   "source": "oura"
+  },
+  {
+   "date": "2026-03-06",
+   "type": "hr.resting",
+   "value": 52,
+   "unit": "bpm",
+   "source": "oura"
+  },
+  {
+   "date": "2026-03-07",
+   "type": "hr.resting",
+   "value": 50,
+   "unit": "bpm",
+   "source": "oura"
+  },
+  {
+   "date": "2026-03-08",
+   "type": "hr.resting",
+   "value": 51,
+   "unit": "bpm",
+   "source": "oura"
+  },
+  {
+   "date": "2026-03-01",
+   "type": "sleep.duration",
+   "value": 430,
+   "unit": "min",
+   "source": "apple.watch"
+  },
+  {
+   "date": "2026-03-02",
+   "type": "sleep.duration",
+   "value": 431,
+   "unit": "min",
+   "source": "apple.watch"
+  },
+  {
+   "date": "2026-03-03",
+   "type": "sleep.duration",
+   "value": 432,
+   "unit": "min",
+   "source": "apple.watch"
+  },
+  {
+   "date": "2026-03-04",
+   "type": "sleep.duration",
+   "value": 433,
+   "unit": "min",
+   "source": "apple.watch"
+  },
+  {
+   "date": "2026-03-05",
+   "type": "sleep.duration",
+   "value": 434,
+   "unit": "min",
+   "source": "apple.watch"
+  },
+  {
+   "date": "2026-03-06",
+   "type": "sleep.duration",
+   "value": 435,
+   "unit": "min",
+   "source": "apple.watch"
+  },
+  {
+   "date": "2026-03-07",
+   "type": "sleep.duration",
+   "value": 436,
+   "unit": "min",
+   "source": "apple.watch"
+  },
+  {
+   "date": "2026-03-08",
+   "type": "sleep.duration",
+   "value": 437,
+   "unit": "min",
+   "source": "apple.watch"
+  },
+  {
+   "date": "2026-03-09",
+   "type": "sleep.duration",
+   "value": 438,
+   "unit": "min",
+   "source": "apple.watch"
+  },
+  {
+   "date": "2026-03-10",
+   "type": "sleep.duration",
+   "value": 439,
+   "unit": "min",
+   "source": "apple.watch"
+  },
+  {
+   "date": "2026-03-01",
+   "type": "hr.resting",
+   "value": 56,
+   "unit": "bpm",
+   "source": "apple.watch"
+  },
+  {
+   "date": "2026-03-02",
+   "type": "hr.resting",
+   "value": 57,
+   "unit": "bpm",
+   "source": "apple.watch"
+  },
+  {
+   "date": "2026-03-03",
+   "type": "hr.resting",
+   "value": 56,
+   "unit": "bpm",
+   "source": "apple.watch"
+  },
+  {
+   "date": "2026-03-04",
+   "type": "hr.resting",
+   "value": 57,
+   "unit": "bpm",
+   "source": "apple.watch"
+  },
+  {
+   "date": "2026-03-05",
+   "type": "hr.resting",
+   "value": 56,
+   "unit": "bpm",
+   "source": "apple.watch"
+  },
+  {
+   "date": "2026-03-06",
+   "type": "hr.resting",
+   "value": 57,
+   "unit": "bpm",
+   "source": "apple.watch"
+  },
+  {
+   "date": "2026-03-07",
+   "type": "hr.resting",
+   "value": 56,
+   "unit": "bpm",
+   "source": "apple.watch"
+  },
+  {
+   "date": "2026-03-08",
+   "type": "hr.resting",
+   "value": 57,
+   "unit": "bpm",
+   "source": "apple.watch"
+  },
+  {
+   "date": "2026-03-09",
+   "type": "hr.resting",
+   "value": 56,
+   "unit": "bpm",
+   "source": "apple.watch"
+  },
+  {
+   "date": "2026-03-10",
+   "type": "hr.resting",
+   "value": 57,
+   "unit": "bpm",
+   "source": "apple.watch"
+  },
+  {
+   "date": "2026-03-04",
+   "type": "hr.resting",
+   "value": 51,
+   "unit": "bpm",
+   "source": "whoop"
+  },
+  {
+   "date": "2026-03-05",
+   "type": "hr.resting",
+   "value": 52,
+   "unit": "bpm",
+   "source": "whoop"
+  },
+  {
+   "date": "2026-03-06",
+   "type": "hr.resting",
+   "value": 53,
+   "unit": "bpm",
+   "source": "whoop"
+  },
+  {
+   "date": "2026-03-01",
+   "type": "hrv.rmssd.nightly",
+   "value": 40,
+   "unit": "ms",
+   "source": "whoop"
+  },
+  {
+   "date": "2026-03-02",
+   "type": "hrv.rmssd.nightly",
+   "value": 41,
+   "unit": "ms",
+   "source": "whoop"
+  },
+  {
+   "date": "2026-03-03",
+   "type": "hrv.rmssd.nightly",
+   "value": 42,
+   "unit": "ms",
+   "source": "whoop"
+  },
+  {
+   "date": "2026-03-04",
+   "type": "hrv.rmssd.nightly",
+   "value": 43,
+   "unit": "ms",
+   "source": "whoop"
+  },
+  {
+   "date": "2026-03-05",
+   "type": "hrv.rmssd.nightly",
+   "value": 44,
+   "unit": "ms",
+   "source": "whoop"
+  },
+  {
+   "date": "2026-03-06",
+   "type": "hrv.rmssd.nightly",
+   "value": 45,
+   "unit": "ms",
+   "source": "whoop"
+  },
+  {
+   "date": "2026-03-05",
+   "type": "hrv.rmssd.nightly",
+   "value": 64,
+   "unit": "ms",
+   "source": "polar"
+  },
+  {
+   "date": "2026-03-06",
+   "type": "hrv.rmssd.nightly",
+   "value": 65,
+   "unit": "ms",
+   "source": "polar"
+  },
+  {
+   "date": "2026-03-07",
+   "type": "hrv.rmssd.nightly",
+   "value": 66,
+   "unit": "ms",
+   "source": "polar"
+  },
+  {
+   "date": "2026-03-08",
+   "type": "hrv.rmssd.nightly",
+   "value": 67,
+   "unit": "ms",
+   "source": "polar"
+  },
+  {
+   "date": "2026-03-01",
+   "type": "sleep.duration",
+   "value": 470,
+   "unit": "min",
+   "source": "withings"
+  },
+  {
+   "date": "2026-03-02",
+   "type": "sleep.duration",
+   "value": 471,
+   "unit": "min",
+   "source": "withings"
+  },
+  {
+   "date": "2026-03-03",
+   "type": "sleep.duration",
+   "value": 472,
+   "unit": "min",
+   "source": "withings"
+  }
+ ],
+ "page": {
+  "sleep.duration": [
+   {
+    "date": "2026-03-01",
+    "value": 430
+   },
+   {
+    "date": "2026-03-02",
+    "value": 431
+   },
+   {
+    "date": "2026-03-03",
+    "value": 432
+   },
+   {
+    "date": "2026-03-04",
+    "value": 433
+   },
+   {
+    "date": "2026-03-05",
+    "value": 434
+   },
+   {
+    "date": "2026-03-06",
+    "value": 435
+   },
+   {
+    "date": "2026-03-07",
+    "value": 436
+   },
+   {
+    "date": "2026-03-08",
+    "value": 437
+   },
+   {
+    "date": "2026-03-09",
+    "value": 438
+   },
+   {
+    "date": "2026-03-10",
+    "value": 439
+   }
+  ],
+  "hr.resting": [
+   {
+    "date": "2026-03-01",
+    "value": 56
+   },
+   {
+    "date": "2026-03-02",
+    "value": 57
+   },
+   {
+    "date": "2026-03-03",
+    "value": 56
+   },
+   {
+    "date": "2026-03-04",
+    "value": 51
+   },
+   {
+    "date": "2026-03-05",
+    "value": 52
+   },
+   {
+    "date": "2026-03-06",
+    "value": 53
+   },
+   {
+    "date": "2026-03-07",
+    "value": 56
+   },
+   {
+    "date": "2026-03-08",
+    "value": 57
+   },
+   {
+    "date": "2026-03-09",
+    "value": 56
+   },
+   {
+    "date": "2026-03-10",
+    "value": 57
+   }
+  ],
+  "hrv.rmssd.nightly": [
+   {
+    "date": "2026-03-01",
+    "value": 40
+   },
+   {
+    "date": "2026-03-02",
+    "value": 41
+   },
+   {
+    "date": "2026-03-03",
+    "value": 42
+   },
+   {
+    "date": "2026-03-04",
+    "value": 43
+   },
+   {
+    "date": "2026-03-05",
+    "value": 44
+   },
+   {
+    "date": "2026-03-06",
+    "value": 45
+   },
+   {
+    "date": "2026-03-07",
+    "value": 66
+   },
+   {
+    "date": "2026-03-08",
+    "value": 67
+   }
+  ]
+ }
+}

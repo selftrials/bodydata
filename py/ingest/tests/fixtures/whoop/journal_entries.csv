@@ -1,0 +1,5 @@
+Cycle start time,Cycle end time,Cycle timezone,Question text,Answered yes,Notes
+2026-01-06 23:41:12,,UTC-05:00,Have any alcoholic drinks?,false,
+2026-01-06 23:41:12,,UTC-05:00,Have any caffeine? ,true,Two espressos before noon
+2026-01-05 23:58:03,2026-01-06 23:41:12,UTC-05:00,Have any alcoholic drinks?,true,
+2026-01-05 00:30:10,2026-01-05 23:58:03,UTC-05:00,Read (non-screen device) while in bed?,true,

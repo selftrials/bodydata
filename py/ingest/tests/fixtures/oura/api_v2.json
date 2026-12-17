@@ -1,0 +1,399 @@
+{
+ "sleep": {
+  "data": [
+   {
+    "id": "6f1c2a7e-4b1d-4f0e-9a52-1c3e5b7d9f01",
+    "average_breath": 14.875,
+    "average_heart_rate": 56.5,
+    "average_hrv": 48,
+    "awake_time": 1200,
+    "bedtime_end": "2026-01-05T06:30:00.000-05:00",
+    "bedtime_start": "2026-01-04T23:00:00.000-05:00",
+    "day": "2026-01-05",
+    "deep_sleep_duration": 4800,
+    "efficiency": 96,
+    "heart_rate": {
+     "interval": 300.0,
+     "items": [
+      null,
+      60.0,
+      57.0,
+      55.0
+     ],
+     "timestamp": "2026-01-04T23:00:00.000-05:00"
+    },
+    "hrv": {
+     "interval": 300.0,
+     "items": [
+      null,
+      45.0,
+      52.0,
+      null
+     ],
+     "timestamp": "2026-01-04T23:00:00.000-05:00"
+    },
+    "latency": 600,
+    "light_sleep_duration": 15000,
+    "low_battery_alert": false,
+    "lowest_heart_rate": 51,
+    "movement_30_sec": "1111211121111111",
+    "period": 0,
+    "readiness": {
+     "contributors": {
+      "activity_balance": 88,
+      "body_temperature": 97,
+      "hrv_balance": 79,
+      "previous_day_activity": 91,
+      "previous_night": 84,
+      "recovery_index": 90,
+      "resting_heart_rate": 93,
+      "sleep_balance": 85,
+      "sleep_regularity": 80
+     },
+     "score": 81,
+     "temperature_deviation": -0.12,
+     "temperature_trend_deviation": 0.04
+    },
+    "readiness_score_delta": 0,
+    "rem_sleep_duration": 6000,
+    "restless_periods": 212,
+    "sleep_algorithm_version": "v2",
+    "sleep_analysis_reason": "foreground_sleep_analysis",
+    "sleep_phase_30_sec": "444444444444444444442222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222223333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222221111111111111111111111111111111111111111333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333344444444444444444444",
+    "sleep_phase_5_min": "442222222222111111111111222222222222222222223333333333222222222222222222221111333333333344",
+    "sleep_score_delta": 0,
+    "time_in_bed": 27000,
+    "total_sleep_duration": 25800,
+    "type": "long_sleep"
+   },
+   {
+    "id": "9a8b7c6d-5e4f-4a3b-9c2d-1e0f9a8b7c03",
+    "average_breath": 15.25,
+    "average_heart_rate": 60.25,
+    "average_hrv": 41,
+    "awake_time": 1200,
+    "bedtime_end": "2026-01-06T07:00:00.000-08:00",
+    "bedtime_start": "2026-01-05T23:30:00.000-08:00",
+    "day": "2026-01-06",
+    "deep_sleep_duration": 4800,
+    "efficiency": 95,
+    "heart_rate": {
+     "interval": 300.0,
+     "items": [
+      null,
+      62.0
+     ],
+     "timestamp": "2026-01-05T23:30:00.000-08:00"
+    },
+    "hrv": {
+     "interval": 300.0,
+     "items": [
+      null,
+      39.0
+     ],
+     "timestamp": "2026-01-05T23:30:00.000-08:00"
+    },
+    "latency": 900,
+    "light_sleep_duration": 15000,
+    "low_battery_alert": false,
+    "lowest_heart_rate": 55,
+    "movement_30_sec": "1121111111",
+    "period": 0,
+    "readiness": {
+     "contributors": {
+      "activity_balance": 80,
+      "body_temperature": 86,
+      "hrv_balance": 70,
+      "previous_day_activity": 84,
+      "previous_night": 71,
+      "recovery_index": 66,
+      "resting_heart_rate": 79,
+      "sleep_balance": 82,
+      "sleep_regularity": 74
+     },
+     "score": 70,
+     "temperature_deviation": 0.31,
+     "temperature_trend_deviation": 0.12
+    },
+    "readiness_score_delta": 0,
+    "rem_sleep_duration": 6000,
+    "restless_periods": 240,
+    "sleep_algorithm_version": "v2",
+    "sleep_analysis_reason": "foreground_sleep_analysis",
+    "sleep_phase_30_sec": "444444444444444444442222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111133333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222244444444444444444444",
+    "sleep_phase_5_min": "442222222222222222222222222222222222222222111111111111111133333333333333333333222222222244",
+    "sleep_score_delta": 0,
+    "time_in_bed": 27000,
+    "total_sleep_duration": 25800,
+    "type": "long_sleep"
+   }
+  ],
+  "next_token": null
+ },
+ "daily_sleep": {
+  "data": [
+   {
+    "id": "2a3b4c5d-6e7f-4a8b-9c0d-1e2f3a4b5c11",
+    "contributors": {
+     "deep_sleep": 98,
+     "efficiency": 96,
+     "latency": 88,
+     "rem_sleep": 93,
+     "restfulness": 79,
+     "timing": 100,
+     "total_sleep": 84
+    },
+    "day": "2026-01-05",
+    "score": 84,
+    "timestamp": "2026-01-05T00:00:00.000+00:00"
+   },
+   {
+    "id": "3b4c5d6e-7f8a-4b9c-8d1e-2f3a4b5c6d12",
+    "contributors": {
+     "deep_sleep": 96,
+     "efficiency": 95,
+     "latency": 81,
+     "rem_sleep": 90,
+     "restfulness": 70,
+     "timing": 62,
+     "total_sleep": 84
+    },
+    "day": "2026-01-06",
+    "score": 77,
+    "timestamp": "2026-01-06T00:00:00.000+00:00"
+   }
+  ],
+  "next_token": null
+ },
+ "daily_readiness": {
+  "data": [
+   {
+    "id": "4c5d6e7f-8a9b-4c0d-9e1f-3a4b5c6d7e21",
+    "contributors": {
+     "activity_balance": 88,
+     "body_temperature": 97,
+     "hrv_balance": 79,
+     "previous_day_activity": 91,
+     "previous_night": 84,
+     "recovery_index": 90,
+     "resting_heart_rate": 93,
+     "sleep_balance": 85,
+     "sleep_regularity": 80
+    },
+    "day": "2026-01-05",
+    "score": 81,
+    "temperature_deviation": -0.12,
+    "temperature_trend_deviation": 0.04,
+    "timestamp": "2026-01-05T00:00:00.000+00:00"
+   },
+   {
+    "id": "5d6e7f8a-9b0c-4d1e-8f2a-4b5c6d7e8f22",
+    "contributors": {
+     "activity_balance": 80,
+     "body_temperature": 86,
+     "hrv_balance": 70,
+     "previous_day_activity": 84,
+     "previous_night": 71,
+     "recovery_index": 66,
+     "resting_heart_rate": 79,
+     "sleep_balance": 82,
+     "sleep_regularity": 74
+    },
+    "day": "2026-01-06",
+    "score": 70,
+    "temperature_deviation": 0.31,
+    "temperature_trend_deviation": 0.12,
+    "timestamp": "2026-01-06T00:00:00.000+00:00"
+   }
+  ],
+  "next_token": null
+ },
+ "daily_activity": {
+  "data": [
+   {
+    "id": "6e7f8a9b-0c1d-4e2f-9a3b-5c6d7e8f9a31",
+    "active_calories": 512,
+    "average_met_minutes": 1.65625,
+    "class_5_min": "1111122223333222211110000",
+    "contributors": {
+     "meet_daily_targets": 78,
+     "move_every_hour": 100,
+     "recovery_time": 100,
+     "stay_active": 86,
+     "training_frequency": 96,
+     "training_volume": 98
+    },
+    "day": "2026-01-05",
+    "equivalent_walking_distance": 10120,
+    "high_activity_met_minutes": 21,
+    "high_activity_time": 480,
+    "inactivity_alerts": 0,
+    "low_activity_met_minutes": 198,
+    "low_activity_time": 14100,
+    "medium_activity_met_minutes": 160,
+    "medium_activity_time": 2400,
+    "met": {
+     "interval": 60.0,
+     "items": [
+      0.9,
+      0.9,
+      1.2,
+      3.5
+     ],
+     "timestamp": "2026-01-05T04:00:00.000-05:00"
+    },
+    "meters_to_target": -1100,
+    "non_wear_time": 0,
+    "resting_time": 27600,
+    "score": 88,
+    "sedentary_met_minutes": 12,
+    "sedentary_time": 29400,
+    "steps": 9412,
+    "target_calories": 450,
+    "target_meters": 9000,
+    "timestamp": "2026-01-05T04:00:00.000-05:00",
+    "total_calories": 2391
+   },
+   {
+    "id": "7f8a9b0c-1d2e-4f3a-8b4c-6d7e8f9a0b32",
+    "active_calories": 300,
+    "average_met_minutes": 1.40625,
+    "class_5_min": "111112222333221111",
+    "contributors": {
+     "meet_daily_targets": 78,
+     "move_every_hour": 100,
+     "recovery_time": 100,
+     "stay_active": 86,
+     "training_frequency": 96,
+     "training_volume": 98
+    },
+    "day": "2026-01-06",
+    "equivalent_walking_distance": 6200,
+    "high_activity_met_minutes": 0,
+    "high_activity_time": 0,
+    "inactivity_alerts": 1,
+    "low_activity_met_minutes": 150,
+    "low_activity_time": 11400,
+    "medium_activity_met_minutes": 60,
+    "medium_activity_time": 900,
+    "met": {
+     "interval": 60.0,
+     "items": [
+      0.9,
+      1.0
+     ],
+     "timestamp": "2026-01-06T04:00:00.000-08:00"
+    },
+    "meters_to_target": 2800,
+    "non_wear_time": 3600,
+    "resting_time": 28800,
+    "score": 75,
+    "sedentary_met_minutes": 14,
+    "sedentary_time": 33000,
+    "steps": 6020,
+    "target_calories": 450,
+    "target_meters": 9000,
+    "timestamp": "2026-01-06T04:00:00.000-08:00",
+    "total_calories": 2105
+   }
+  ],
+  "next_token": null
+ },
+ "daily_spo2": {
+  "data": [
+   {
+    "id": "8a9b0c1d-2e3f-4a4b-9c5d-7e8f9a0b1c41",
+    "breathing_disturbance_index": 2,
+    "day": "2026-01-05",
+    "spo2_percentage": {
+     "average": 96.205
+    }
+   }
+  ],
+  "next_token": null
+ },
+ "heartrate": {
+  "data": [
+   {
+    "timestamp": "2026-01-05T17:00:00.000Z",
+    "bpm": 72,
+    "source": "awake"
+   },
+   {
+    "timestamp": "2026-01-05T17:00:05.000Z",
+    "bpm": 74,
+    "source": "awake"
+   },
+   {
+    "timestamp": "2026-01-06T20:00:00.000Z",
+    "bpm": 65,
+    "source": "rest"
+   }
+  ],
+  "next_token": null
+ },
+ "workout": {
+  "data": [
+   {
+    "id": "0c1d2e3f-4a5b-4c6d-9e7f-9a0b1c2d3e51",
+    "activity": "running",
+    "calories": 412.5,
+    "day": "2026-01-05",
+    "distance": 5230.7,
+    "end_datetime": "2026-01-05T18:05:12.500-05:00",
+    "intensity": "moderate",
+    "label": null,
+    "source": "confirmed",
+    "start_datetime": "2026-01-05T17:30:00.000-05:00"
+   },
+   {
+    "id": "1d2e3f4a-5b6c-4d7e-8f9a-0b1c2d3e4f52",
+    "activity": "strengthTraining",
+    "calories": 180.2,
+    "day": "2026-01-06",
+    "distance": null,
+    "end_datetime": "2026-01-06T08:40:00.000-08:00",
+    "intensity": "hard",
+    "label": "Legs",
+    "source": "manual",
+    "start_datetime": "2026-01-06T08:00:00.000-08:00"
+   }
+  ],
+  "next_token": null
+ },
+ "enhanced_tag": {
+  "data": [
+   {
+    "id": "2e3f4a5b-6c7d-4e8f-9a0b-1c2d3e4f5a61",
+    "comment": null,
+    "custom_name": null,
+    "end_day": null,
+    "end_time": null,
+    "start_day": "2026-01-04",
+    "start_time": "2026-01-04T20:00:00.000-05:00",
+    "tag_type_code": "tag_sleep_alcohol"
+   },
+   {
+    "id": "3f4a5b6c-7d8e-4f9a-8b0c-2d3e4f5a6b62",
+    "comment": "400mg",
+    "custom_name": "Magnesium Glycinate",
+    "end_day": null,
+    "end_time": null,
+    "start_day": "2026-01-05",
+    "start_time": "2026-01-05T21:30:00.000-05:00",
+    "tag_type_code": "custom"
+   },
+   {
+    "id": "4a5b6c7d-8e9f-4a0b-9c1d-3e4f5a6b7c63",
+    "comment": null,
+    "custom_name": null,
+    "end_day": "2026-01-06",
+    "end_time": "2026-01-06T10:00:00.000-08:00",
+    "start_day": "2026-01-06",
+    "start_time": "2026-01-06T09:00:00.000-08:00",
+    "tag_type_code": "tag_generic_caffeine"
+   }
+  ],
+  "next_token": null
+ }
+}

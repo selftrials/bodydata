@@ -1,0 +1,462 @@
+# Canonical measurement registry: the one contract every importer, connector, metric and screen reads.
+# Values are always stored in the type's canonical unit; vendor scores carry the vendor as a suffix.
+# The format's version (semver): types are added only in a minor version, renamed or removed only in a major one.
+spec_version: "1.2.0"
+
+units:
+  bpm: beats per minute
+  ms: milliseconds
+  pct: percent (0-100)
+  breaths_min: breaths per minute
+  degC: degrees Celsius
+  kg: kilograms
+  mmHg: millimetres of mercury
+  mg_dL: milligrams per decilitre
+  ml_kg_min: millilitres per kilogram per minute
+  s: seconds
+  min: minutes
+  count: count
+  kcal: kilocalories
+  m: metres
+  score: unitless score on the vendor's own scale
+  level: ordinal level, 0 = none
+  yes_no: 1 = yes, 0 = no for the day; a change is counted in days out of 28
+  g: grams
+  mg: milligrams
+  ml: millilitres
+  g_cm2: grams per square centimetre
+  steps_min: steps per minute
+  met: metabolic equivalents (1 = resting)
+  uS: microsiemens
+  per_h: events per hour
+
+# The UCUM code of each unit, for anyone writing these rows out as FHIR or Open mHealth; lab units are in labs.yaml.
+ucum: {bpm: /min, ms: ms, pct: "%", breaths_min: /min, degC: Cel, kg: kg, mmHg: "mm[Hg]", mg_dL: mg/dL,
+  ml_kg_min: mL/kg/min, s: s, min: min, count: "{count}", kcal: kcal, m: m, score: "{score}", level: "{level}",
+  yes_no: "{yes_no}", g: g, mg: mg, ml: mL, g_cm2: g/cm2,
+  steps_min: "{steps}/min", met: "{MET}", uS: uS, per_h: /h}
+
+# Columns of each shape. `tz` columns hold the local UTC offset in minutes at capture time.
+shapes:
+  sample:
+    - {name: t, type: timestamp_utc}
+    - {name: tz_offset_min, type: int16}
+    - {name: type, type: string}
+    - {name: value, type: float64}
+    - {name: unit, type: string}
+    - {name: source, type: string}
+    - {name: device, type: string, nullable: true}
+  interval:
+    - {name: start, type: timestamp_utc}
+    - {name: end, type: timestamp_utc}
+    - {name: tz_offset_min, type: int16}
+    - {name: type, type: string}
+    - {name: value, type: float64, nullable: true}
+    - {name: unit, type: string}
+    - {name: source, type: string}
+    - {name: device, type: string, nullable: true}
+    - {name: attrs, type: json, nullable: true}
+  daily:
+    - {name: date, type: date}
+    - {name: type, type: string}
+    - {name: value, type: float64}
+    - {name: unit, type: string}
+    - {name: source, type: string}
+  annotation:
+    - {name: date, type: date}
+    - {name: t, type: timestamp_utc, nullable: true}
+    - {name: tz_offset_min, type: int16, nullable: true}
+    - {name: tag, type: string}
+    - {name: value, type: string, nullable: true}
+    - {name: note, type: string, nullable: true}
+    - {name: source, type: string}
+  # A lab value as the lab reported it. `type` is a marker in labs.yaml, or `lab.loinc.<code>` / `lab.other` in the unit
+  # as printed; `text` holds a written result ("Negative"), `comparator` a bound ("<" 0.1). attrs: printed name and unit.
+  result:
+    - {name: date, type: date}
+    - {name: t, type: timestamp_utc, nullable: true}
+    - {name: tz_offset_min, type: int16, nullable: true}
+    - {name: type, type: string}
+    - {name: value, type: float64, nullable: true}
+    - {name: text, type: string, nullable: true}
+    - {name: comparator, type: string, nullable: true}
+    - {name: unit, type: string}
+    - {name: ref_low, type: float64, nullable: true}
+    - {name: ref_high, type: float64, nullable: true}
+    - {name: source, type: string}
+    - {name: attrs, type: json, nullable: true}
+
+# One line on each shape for the readable spec (FORMAT.md and /methods/format).
+shape_notes:
+  sample: A reading taken at one moment, such as a heart rate or a weight.
+  interval: An amount over a span of time, or the span itself when value is empty, such as a sleep stage or a workout.
+  daily: One value for a local day; a night belongs to the day you wake up.
+  annotation: A tag on a day, or on a moment in it, from a check-in or a log.
+  result: A lab value as the lab reported it, with its reference range; a type is a marker in labs.yaml.
+
+# A record's download, as the readable spec describes it: a zip of manifest.json and one Parquet file per shape.
+download:
+  files: >-
+    A zip holding manifest.json and, for each shape with rows, one zstd-compressed Parquet file named after the shape
+    (sample.parquet, interval.parquet, daily.parquet, annotation.parquet, result.parquet). Each file has exactly its
+    shape's columns, in the order above. A shape with no rows has no file, and result.parquet is there only when the
+    owner chose to include lab results.
+  manifest:
+    spec_version: The Body Data Standard version the files follow. A reader refuses a major version it doesn't know.
+    handle: The owner's handle on selftrials.
+    data_version: The version of the record the files were cut from; each import or sync makes a new one.
+    exported_at: When the download was made, in UTC (ISO 8601).
+    dates_shifted: True when every date and time was moved by the same number of days before export.
+    files: "For each shape with a file: {file, rows, types}, where types lists its types (for annotation, its tags)."
+    sources: Every source with rows in the files.
+
+# category groups types on screens; sensitive types stay private even inside a public repo.
+types:
+  # --- samples ---
+  hr:                  {shape: sample, unit: bpm, category: heart, label: Heart rate}
+  hrv.rmssd:           {shape: sample, unit: ms, category: heart, label: HRV (RMSSD)}
+  hrv.sdnn:            {shape: sample, unit: ms, category: heart, label: HRV (SDNN)}
+  spo2:                {shape: sample, unit: pct, category: respiratory, label: Blood oxygen}
+  resp_rate:           {shape: sample, unit: breaths_min, category: respiratory, label: Respiratory rate}
+  skin_temp:           {shape: sample, unit: degC, category: body, label: Skin temperature}
+  body_temp:           {shape: sample, unit: degC, category: body, label: Body temperature}
+  weight:              {shape: sample, unit: kg, category: body, label: Weight}
+  body_fat:            {shape: sample, unit: pct, category: body, label: Body fat}
+  bp.systolic:         {shape: sample, unit: mmHg, category: heart, label: Blood pressure (systolic)}
+  bp.diastolic:        {shape: sample, unit: mmHg, category: heart, label: Blood pressure (diastolic)}
+  vo2max:              {shape: sample, unit: ml_kg_min, category: fitness, label: VO2 max}
+  glucose:             {shape: sample, unit: mg_dL, category: metabolic, label: Glucose, sensitive: true}
+  basal_body_temp:     {shape: sample, unit: degC, category: reproductive, label: Basal body temperature, sensitive: true}
+  lean_mass:           {shape: sample, unit: kg, category: body, label: Lean mass}
+  fat_mass:            {shape: sample, unit: kg, category: body, label: Fat mass}
+  muscle_mass:         {shape: sample, unit: kg, category: body, label: Muscle mass}
+  bone_mass:           {shape: sample, unit: kg, category: body, label: Bone mass}
+  bone_density:        {shape: sample, unit: g_cm2, category: body, label: Bone density}
+  body_water:          {shape: sample, unit: pct, category: body, label: Body water}
+  visceral_fat.mass:   {shape: sample, unit: kg, category: body, label: Visceral fat}
+  visceral_fat_level.inbody: {shape: sample, unit: score, category: score, label: InBody visceral fat level, vendor: inbody}
+  # t is the beat that ends the interval; intervals are kept only within one reading, never across a gap between readings.
+  hr.beat_interval:    {shape: sample, unit: ms, category: beats, label: Beat-to-beat intervals, sensitive: true}
+  # t is the moment exercise stopped; value is how far heart rate fell in the minute after.
+  hr.recovery:         {shape: sample, unit: bpm, category: heart, label: Heart rate recovery}
+  cadence:             {shape: sample, unit: steps_min, category: activity, label: Cadence}
+  met:                 {shape: sample, unit: met, category: activity, label: Effort in METs}
+  eda:                 {shape: sample, unit: uS, category: body, label: Skin conductance (EDA)}
+
+  # --- intervals (value is the measured amount over the span, or null when the span itself is the fact) ---
+  sleep.session:       {shape: interval, unit: s, category: sleep, label: Sleep session}
+  sleep.stage.awake:   {shape: interval, unit: s, category: sleep, label: Awake}
+  sleep.stage.light:   {shape: interval, unit: s, category: sleep, label: Light sleep}
+  sleep.stage.deep:    {shape: interval, unit: s, category: sleep, label: Deep sleep}
+  sleep.stage.rem:     {shape: interval, unit: s, category: sleep, label: REM sleep}
+  sleep.stage.asleep:  {shape: interval, unit: s, category: sleep, label: "Asleep, stage not given"}
+  workout:             {shape: interval, unit: s, category: fitness, label: Workout}
+  steps:               {shape: interval, unit: count, category: activity, label: Steps}
+  active_energy:       {shape: interval, unit: kcal, category: activity, label: Active energy}
+  energy:              {shape: interval, unit: kcal, category: activity, label: "Energy burned, resting included"}
+  distance:            {shape: interval, unit: m, category: activity, label: Distance}
+  mindful:             {shape: interval, unit: s, category: mind, label: Mindful minutes}
+  route:               {shape: interval, unit: m, category: location, label: GPS route, sensitive: true}
+  # value is the recording's length; attrs: classification (as the device words it), sample_rate, symptoms.
+  ecg.recording:       {shape: interval, unit: s, category: ecg, label: ECG recording, sensitive: true}
+  # A span's heart rhythm as a device or a reader called it, one type per call, as sleep stages are.
+  rhythm.af:           {shape: interval, unit: s, category: ecg, label: Atrial fibrillation, sensitive: true}
+  rhythm.normal:       {shape: interval, unit: s, category: ecg, label: Normal rhythm, sensitive: true}
+  rhythm.other:        {shape: interval, unit: s, category: ecg, label: Another rhythm, sensitive: true}
+  rhythm.unreadable:   {shape: interval, unit: s, category: ecg, label: Rhythm not readable, sensitive: true}
+  rhythm.irregular_alert: {shape: interval, unit: s, category: ecg, label: Irregular rhythm notification, sensitive: true}
+  cycle.phase.menstrual:  {shape: interval, unit: s, category: reproductive, label: Menstrual phase, sensitive: true}
+  cycle.phase.follicular: {shape: interval, unit: s, category: reproductive, label: Follicular phase, sensitive: true}
+  cycle.phase.luteal:     {shape: interval, unit: s, category: reproductive, label: Luteal phase, sensitive: true}
+
+  # --- daily summaries (date is the LOCAL day; a night belongs to the day you wake up) ---
+  steps.total:                 {shape: daily, unit: count, category: activity, label: Steps}
+  active_energy.total:         {shape: daily, unit: kcal, category: activity, label: Active energy}
+  sleep.duration:              {shape: daily, unit: min, category: sleep, label: Total sleep}
+  sleep.stage.deep.duration:   {shape: daily, unit: min, category: sleep, label: Deep sleep}
+  sleep.stage.rem.duration:    {shape: daily, unit: min, category: sleep, label: REM sleep}
+  sleep.stage.light.duration:  {shape: daily, unit: min, category: sleep, label: Light sleep}
+  sleep.latency:               {shape: daily, unit: min, category: sleep, label: Time to fall asleep}
+  sleep.efficiency:            {shape: daily, unit: pct, category: sleep, label: Sleep efficiency}
+  sleep.midpoint:              {shape: daily, unit: min, category: sleep, label: Sleep midpoint}
+  hrv.rmssd.nightly:           {shape: daily, unit: ms, category: heart, label: Nightly HRV}
+  hr.resting:                  {shape: daily, unit: bpm, category: heart, label: Resting heart rate}
+  hr.lowest.nightly:           {shape: daily, unit: bpm, category: heart, label: Lowest heart rate at night}
+  # The share of the seven days ending on the date spent in AF, as Apple reports it.
+  rhythm.af_burden:            {shape: daily, unit: pct, category: ecg, label: AF burden, sensitive: true}
+  resp_rate.nightly:           {shape: daily, unit: breaths_min, category: respiratory, label: Nightly respiratory rate}
+  skin_temp.deviation:         {shape: daily, unit: degC, category: body, label: Skin temperature deviation}
+  readiness.oura:              {shape: daily, unit: score, category: score, label: Oura readiness, vendor: oura}
+  sleep_score.oura:            {shape: daily, unit: score, category: score, label: Oura sleep score, vendor: oura}
+  activity_score.oura:         {shape: daily, unit: score, category: score, label: Oura activity score, vendor: oura}
+  recovery.whoop:              {shape: daily, unit: pct, category: score, label: Whoop recovery, vendor: whoop}
+  strain.whoop:                {shape: daily, unit: score, category: score, label: Whoop strain, vendor: whoop}
+  sleep_performance.whoop:     {shape: daily, unit: pct, category: score, label: Whoop sleep performance, vendor: whoop}
+  body_battery.garmin:         {shape: daily, unit: score, category: score, label: Garmin body battery, vendor: garmin}
+  menstrual.flow:              {shape: daily, unit: level, category: reproductive, label: Menstrual flow, sensitive: true}
+  mood:                        {shape: daily, unit: level, category: mind, label: Mood, sensitive: true}
+  strength.volume:             {shape: daily, unit: kg, category: fitness, label: Strength volume}
+  energy.total:                {shape: daily, unit: kcal, category: activity, label: Energy burned}
+  # Minutes at 3 METs or more; each maker's own count by its own rule carries the maker's name.
+  active_minutes:              {shape: daily, unit: min, category: activity, label: Active minutes}
+  active_zone_minutes.fitbit:  {shape: daily, unit: min, category: activity, label: Fitbit Active Zone Minutes, vendor: fitbit}
+  intensity_minutes.garmin:    {shape: daily, unit: min, category: activity, label: Garmin intensity minutes, vendor: garmin}
+  exercise_minutes.apple:      {shape: daily, unit: min, category: activity, label: Apple exercise minutes, vendor: apple}
+  sleep.waso:                  {shape: daily, unit: min, category: sleep, label: Awake after first falling asleep}
+  sleep.in_bed:                {shape: daily, unit: min, category: sleep, label: Time in bed}
+  ahi:                         {shape: daily, unit: per_h, category: respiratory, label: Breathing pauses an hour (AHI)}
+  odi:                         {shape: daily, unit: per_h, category: respiratory, label: Oxygen dips an hour (ODI)}
+  # 0 negative or low, 1 high, 2 peak (the LH surge); a test that could not be read has no row. Ovulation day is 1.
+  ovulation.lh_test:           {shape: daily, unit: level, category: reproductive, label: LH test, sensitive: true}
+  ovulation.day:               {shape: daily, unit: level, category: reproductive, label: Ovulation day, sensitive: true}
+
+  # --- what a person ate and drank, summed over the local day from every entry a log holds ---
+  nutrition.energy:            {shape: daily, unit: kcal, category: nutrition, label: Food energy}
+  nutrition.protein:           {shape: daily, unit: g, category: nutrition, label: Protein}
+  nutrition.carbs:             {shape: daily, unit: g, category: nutrition, label: Carbohydrate}
+  nutrition.fat:               {shape: daily, unit: g, category: nutrition, label: Fat}
+  nutrition.fiber:             {shape: daily, unit: g, category: nutrition, label: Fibre}
+  nutrition.sugar:             {shape: daily, unit: g, category: nutrition, label: Sugar}
+  nutrition.alcohol:           {shape: daily, unit: g, category: nutrition, label: Alcohol, sensitive: true}
+  nutrition.sodium:            {shape: daily, unit: mg, category: nutrition, label: Sodium}
+  nutrition.caffeine:          {shape: daily, unit: mg, category: nutrition, label: Caffeine}
+  nutrition.water:             {shape: daily, unit: ml, category: nutrition, label: Water}
+
+  # --- ratings a person gives at the check-in, 1 (low) to 5 (high), so an outcome can be felt as well as measured ---
+  rating.energy:               {shape: daily, unit: level, category: mind, label: Energy}
+  rating.focus:                {shape: daily, unit: level, category: mind, label: Focus}
+  rating.soreness:             {shape: daily, unit: level, category: body, label: Soreness}
+  rating.stress:               {shape: daily, unit: level, category: mind, label: Stress, sensitive: true}
+  rating.sleep_quality:        {shape: daily, unit: level, category: sleep, label: Sleep quality}
+  # Symptoms run the other way: 1 is none, 5 is very bad, so lower is better.
+  rating.bloating:             {shape: daily, unit: level, category: symptoms, label: Bloating, sensitive: true}
+  rating.heartburn:            {shape: daily, unit: level, category: symptoms, label: Heartburn, sensitive: true}
+  rating.aches:                {shape: daily, unit: level, category: symptoms, label: Aches, sensitive: true}
+  rating.itch:                 {shape: daily, unit: level, category: symptoms, label: Itchy skin, sensitive: true}
+  # A complaint that comes on some days is asked as a yes or no instead, and its id ends in _day.
+  rating.headache_day:         {shape: daily, unit: yes_no, category: symptoms, label: Headache days, sensitive: true}
+
+  # --- nightly summaries some devices report directly ---
+  spo2.nightly:                {shape: daily, unit: pct, category: respiratory, label: Nightly blood oxygen}
+  skin_temp.nightly:           {shape: daily, unit: degC, category: body, label: Nightly skin temperature}
+  sleep_score.garmin:          {shape: daily, unit: score, category: score, label: Garmin sleep score, vendor: garmin}
+  sleep_score.polar:           {shape: daily, unit: score, category: score, label: Polar sleep score, vendor: polar}
+  nightly_recharge.polar:      {shape: daily, unit: score, category: score, label: Polar Nightly Recharge, vendor: polar}
+  ans_charge.polar:            {shape: daily, unit: score, category: score, label: Polar ANS charge, vendor: polar}
+  stress.garmin:               {shape: daily, unit: score, category: score, label: Garmin stress, vendor: garmin, sensitive: true}
+  stress.fitbit:               {shape: daily, unit: score, category: score, label: Fitbit Stress Management Score, vendor: fitbit, sensitive: true}
+  stress.samsung:              {shape: daily, unit: score, category: score, label: Samsung stress, vendor: samsung, sensitive: true}
+  stress.whoop:                {shape: daily, unit: score, category: score, label: Whoop stress, vendor: whoop, sensitive: true}
+  readiness.fitbit:            {shape: daily, unit: score, category: score, label: Fitbit Daily Readiness, vendor: fitbit}
+  energy_score.samsung:        {shape: daily, unit: score, category: score, label: Samsung Energy Score, vendor: samsung}
+  training_readiness.garmin:   {shape: daily, unit: score, category: score, label: Garmin Training Readiness, vendor: garmin}
+  training_load.garmin:        {shape: daily, unit: score, category: score, label: Garmin acute training load, vendor: garmin}
+  training_load.polar:         {shape: daily, unit: score, category: score, label: Polar cardio load, vendor: polar}
+
+# How each maker works out a nightly number where the type alone can't say (docs/bench-coverage/cardiac.md has the
+# sources). A row's source names its maker, so its window follows from this table.
+windows:
+  hrv.rmssd.nightly:
+    oura: The mean of the 5-minute values taken while asleep
+    whoop: During sleep, weighted toward the last slow-wave sleep, by WHOOP's research notes; no formula is published
+    garmin: An overnight value from wrist readings during sleep
+    polar: Over about the first four hours of sleep, as part of Nightly Recharge
+    fitbit: RMSSD over the night's sleep; the window is not stated
+  hr.resting:
+    oura: The average of values taken every 10 minutes during the night
+    whoop: Taken during sleep, weighted toward slow-wave sleep and later in the night; no formula is published
+    garmin: The lowest 30-minute average in 24 hours
+    fitbit: Taken while still and well rested; the window is not stated
+  hr.lowest.nightly:
+    oura: The lowest of the values taken every 10 minutes during the night
+
+# When two devices report one type on one day, the vendor earlier here wins; a stream named per app (`apple.watch`)
+# ranks as its vendor, and an unlisted one after all of these. A person may reorder vendors per type.
+sources: [oura, whoop, garmin, polar, fitbit, apple, withings, dexcom, nightscout, libre, lingo, bodyspec, inbody, omron, openscale,
+  cronometer, macrofactor, hevy, peloton, activity_files, manual]
+
+# Where each vendor's data may go beyond its owner's own screens; docs/vendor-terms.md has the clauses. A way out a vendor
+# doesn't list is open. `credit` is the name its terms ask for beside its data; {model} is the device model when known.
+# A vendor's own export files follow its rule too, since imports and live days share a stream: stricter than Garmin asks, by choice.
+source_rules:
+  withings: {publish: false, download: false, pool: false, api: false, model: false}
+  garmin:   {download: false, pool: false, api: false, credit: "Garmin {model}"}
+  polar:    {credit: "Polar"}
+
+# What selftrials reads from each source, as py/ingest writes it: the types its live connection (`connect`) and its export
+# file (`file`) put in a record, never what each model of a device records. tests/test_supplies.py holds it to the importers.
+# Any CSV or Open Wearables server carries whatever its person maps or wears; Eight Sleep and Stelo arrive in Apple Health's export.
+supplies:
+  oura:
+    connect: [hr, hrv.rmssd, sleep.session, sleep.stage.awake, sleep.stage.light, sleep.stage.deep, sleep.stage.rem, workout, steps.total, active_energy.total, sleep.duration, sleep.stage.deep.duration, sleep.stage.rem.duration, sleep.stage.light.duration, sleep.latency, sleep.efficiency, hrv.rmssd.nightly, hr.resting, resp_rate.nightly, skin_temp.deviation, readiness.oura, sleep_score.oura, activity_score.oura, spo2.nightly]
+    file: [hr, hrv.rmssd, skin_temp, vo2max, sleep.session, sleep.stage.awake, sleep.stage.light, sleep.stage.deep, sleep.stage.rem, workout, steps.total, active_energy.total, sleep.duration, sleep.stage.deep.duration, sleep.stage.rem.duration, sleep.stage.light.duration, sleep.latency, sleep.efficiency, hrv.rmssd.nightly, hr.resting, resp_rate.nightly, skin_temp.deviation, readiness.oura, sleep_score.oura, activity_score.oura, spo2.nightly]
+  whoop:
+    connect: [sleep.session, workout, steps.total, sleep.duration, sleep.stage.deep.duration, sleep.stage.rem.duration, sleep.stage.light.duration, sleep.efficiency, hrv.rmssd.nightly, hr.resting, resp_rate.nightly, recovery.whoop, strain.whoop, sleep_performance.whoop, spo2.nightly, skin_temp.nightly]
+    file: [sleep.session, workout, sleep.duration, sleep.stage.deep.duration, sleep.stage.rem.duration, sleep.stage.light.duration, sleep.efficiency, hrv.rmssd.nightly, hr.resting, resp_rate.nightly, recovery.whoop, strain.whoop, sleep_performance.whoop, spo2.nightly, skin_temp.nightly]
+  withings:
+    connect: [hr, weight, body_fat, bp.systolic, bp.diastolic, sleep.session, steps.total, active_energy.total, sleep.duration, sleep.stage.deep.duration, sleep.stage.rem.duration, sleep.stage.light.duration, sleep.latency, sleep.efficiency, hr.resting, resp_rate.nightly]
+  strava:
+    connect: [workout]
+  polar:
+    connect: [hr, sleep.session, sleep.stage.awake, sleep.stage.light, sleep.stage.deep, sleep.stage.rem, workout, steps.total, active_energy.total, sleep.duration, sleep.stage.deep.duration, sleep.stage.rem.duration, sleep.stage.light.duration, hrv.rmssd.nightly, resp_rate.nightly, sleep_score.polar, nightly_recharge.polar, ans_charge.polar]
+  garmin:
+    connect: [sleep.session, workout, steps.total, active_energy.total, sleep.duration, sleep.stage.deep.duration, sleep.stage.rem.duration, sleep.stage.light.duration, hr.resting, resp_rate.nightly, body_battery.garmin, sleep_score.garmin]
+    file: [hr, sleep.session, workout, steps.total, active_energy.total, sleep.duration, sleep.stage.deep.duration, sleep.stage.rem.duration, sleep.stage.light.duration, hr.resting, resp_rate.nightly, body_battery.garmin, sleep_score.garmin]
+  bodyspec:
+    connect: [weight, body_fat, lean_mass, fat_mass, bone_mass, bone_density, visceral_fat.mass]
+  nightscout:
+    connect: [glucose, nutrition.carbs]
+  wger:
+    connect: [weight, body_fat, lean_mass, hr, hr.resting, bp.systolic, bp.diastolic, spo2, workout, strength.volume, nutrition.energy, nutrition.protein, nutrition.carbs, nutrition.fat, nutrition.fiber, nutrition.sugar, nutrition.sodium]
+  sparkyfitness:
+    connect: [weight, body_fat, muscle_mass, bone_mass, body_water, workout, strength.volume, sleep.session, sleep.duration, nutrition.energy, nutrition.protein, nutrition.carbs, nutrition.fat, nutrition.fiber, nutrition.sugar, nutrition.sodium, nutrition.caffeine, nutrition.alcohol, nutrition.water]
+  apple:
+    file: [hr, hrv.sdnn, hr.beat_interval, spo2, resp_rate, skin_temp, body_temp, weight, body_fat, bp.systolic, bp.diastolic, vo2max, glucose, basal_body_temp, sleep.session, sleep.stage.awake, sleep.stage.light, sleep.stage.deep, sleep.stage.rem, workout, steps, active_energy, distance, mindful, steps.total, active_energy.total, sleep.duration, sleep.stage.deep.duration, sleep.stage.rem.duration, sleep.stage.light.duration, hr.resting, menstrual.flow, lean_mass, ecg.recording, nutrition.energy, nutrition.protein, nutrition.carbs, nutrition.fat, nutrition.fiber, nutrition.sugar, nutrition.sodium, nutrition.caffeine, nutrition.water]
+  lingo:
+    file: [glucose]
+  libre:
+    file: [glucose]
+  omron:
+    file: [hr, bp.systolic, bp.diastolic]
+  openscale:
+    file: [weight, body_fat, body_water, muscle_mass, lean_mass, bone_mass]
+  cronometer:
+    file: [nutrition.energy, nutrition.protein, nutrition.carbs, nutrition.fat, nutrition.fiber, nutrition.sugar, nutrition.alcohol, nutrition.sodium, nutrition.caffeine]
+  macrofactor:
+    file: [weight, nutrition.energy, nutrition.protein, nutrition.carbs, nutrition.fat, nutrition.fiber, nutrition.sugar, nutrition.alcohol, nutrition.sodium, nutrition.caffeine]
+  hevy:
+    file: [workout, strength.volume]
+  peloton:
+    file: [workout, mindful]
+  activity_files:
+    file: [hr, workout]
+  labreport:
+    file: [lab.cholesterol_total, lab.ldl_c, lab.hdl_c, lab.triglycerides, lab.non_hdl_c, lab.vldl_c,
+           lab.chol_hdl_ratio, lab.ldl_hdl_ratio, lab.tg_hdl_ratio, lab.apob, lab.apoa1, lab.apob_apoa1_ratio,
+           lab.lpa, lab.lpa_mass, lab.ldl_p, lab.small_ldl_p, lab.medium_ldl_p, lab.ldl_size, lab.glucose, lab.bun,
+           lab.creatinine, lab.egfr, lab.egfr_cystatin_c, lab.bun_creatinine_ratio, lab.sodium, lab.potassium,
+           lab.chloride, lab.co2, lab.anion_gap, lab.calcium, lab.calcium_ionized, lab.protein_total, lab.albumin,
+           lab.globulin, lab.ag_ratio, lab.magnesium, lab.magnesium_rbc, lab.phosphorus, lab.uric_acid,
+           lab.cystatin_c, lab.bilirubin_total, lab.bilirubin_direct, lab.bilirubin_indirect, lab.alp, lab.ast,
+           lab.alt, lab.ggt, lab.ldh, lab.ck, lab.amylase, lab.lipase, lab.wbc, lab.rbc, lab.hemoglobin,
+           lab.hematocrit, lab.mcv, lab.mch, lab.mchc, lab.rdw, lab.platelets, lab.mpv, lab.neutrophils_abs,
+           lab.neutrophils_pct, lab.lymphocytes_abs, lab.lymphocytes_pct, lab.monocytes_abs, lab.monocytes_pct,
+           lab.eosinophils_abs, lab.eosinophils_pct, lab.basophils_abs, lab.basophils_pct,
+           lab.immature_granulocytes_abs, lab.immature_granulocytes_pct, lab.hba1c, lab.eag, lab.insulin,
+           lab.c_peptide, lab.fructosamine, lab.tsh, lab.free_t4, lab.free_t3, lab.t4_total, lab.t3_total,
+           lab.reverse_t3, lab.t3_uptake, lab.tpo_ab, lab.tg_ab, lab.iron, lab.tibc, lab.uibc,
+           lab.transferrin_saturation, lab.ferritin, lab.transferrin, lab.vitamin_b12, lab.folate, lab.folate_rbc,
+           lab.vitamin_d_25oh, lab.vitamin_d3_25oh, lab.vitamin_d2_25oh, lab.vitamin_d_125, lab.mma,
+           lab.homocysteine, lab.zinc, lab.copper, lab.selenium, lab.vitamin_a, lab.vitamin_e, lab.vitamin_b6,
+           lab.vitamin_c, lab.omega3_index, lab.omega3_total, lab.omega6_omega3_ratio, lab.aa_epa_ratio, lab.hs_crp,
+           lab.crp, lab.esr, lab.fibrinogen, lab.ana, lab.rheumatoid_factor, lab.ccp_ab, lab.ttg_iga, lab.iga,
+           lab.ige, lab.testosterone_total, lab.testosterone_free, lab.testosterone_bioavailable, lab.shbg,
+           lab.dhea_s, lab.dht, lab.cortisol, lab.estradiol, lab.progesterone, lab.fsh, lab.lh, lab.prolactin,
+           lab.amh, lab.hcg, lab.hcg_qual, lab.igf1, lab.pth, lab.psa_total, lab.psa_free, lab.psa_free_pct,
+           lab.nt_probnp, lab.bnp, lab.troponin_i_hs, lab.troponin_t_hs, lab.leptin, lab.adiponectin, lab.pt,
+           lab.inr, lab.aptt, lab.urine_specific_gravity, lab.urine_ph, lab.urine_protein, lab.urine_glucose,
+           lab.urine_ketones, lab.urine_blood, lab.urine_leukocyte_esterase, lab.urine_nitrite, lab.urine_bilirubin,
+           lab.urine_urobilinogen, lab.urine_color, lab.urine_appearance, lab.urine_wbc, lab.urine_rbc,
+           lab.urine_albumin, lab.urine_creatinine, lab.urine_acr, lab.hiv, lab.rpr, lab.syphilis_tp_ab,
+           lab.chlamydia, lab.gonorrhea, lab.hsv1_igg, lab.hsv2_igg, lab.hpv_high_risk, lab.trichomonas,
+           lab.hep_b_sag, lab.hep_b_sab, lab.hep_c_ab, lab.blood_type, lab.abo, lab.rh, lab.lead, lab.mercury,
+           lab.apoe_genotype]
+  fhir:
+    connect: [body_fat, body_temp, bp.diastolic, bp.systolic, glucose, hr, resp_rate, spo2, weight,
+              lab.cholesterol_total, lab.ldl_c, lab.hdl_c, lab.triglycerides, lab.non_hdl_c, lab.vldl_c,
+              lab.chol_hdl_ratio, lab.ldl_hdl_ratio, lab.tg_hdl_ratio, lab.apob, lab.apoa1, lab.apob_apoa1_ratio,
+              lab.lpa, lab.lpa_mass, lab.ldl_p, lab.small_ldl_p, lab.medium_ldl_p, lab.ldl_size, lab.glucose, lab.bun,
+              lab.creatinine, lab.egfr, lab.egfr_cystatin_c, lab.bun_creatinine_ratio, lab.sodium, lab.potassium,
+              lab.chloride, lab.co2, lab.anion_gap, lab.calcium, lab.calcium_ionized, lab.protein_total, lab.albumin,
+              lab.globulin, lab.ag_ratio, lab.magnesium, lab.magnesium_rbc, lab.phosphorus, lab.uric_acid,
+              lab.cystatin_c, lab.bilirubin_total, lab.bilirubin_direct, lab.bilirubin_indirect, lab.alp, lab.ast,
+              lab.alt, lab.ggt, lab.ldh, lab.ck, lab.amylase, lab.lipase, lab.wbc, lab.rbc, lab.hemoglobin,
+              lab.hematocrit, lab.mcv, lab.mch, lab.mchc, lab.rdw, lab.platelets, lab.mpv, lab.neutrophils_abs,
+              lab.neutrophils_pct, lab.lymphocytes_abs, lab.lymphocytes_pct, lab.monocytes_abs, lab.monocytes_pct,
+              lab.eosinophils_abs, lab.eosinophils_pct, lab.basophils_abs, lab.basophils_pct,
+              lab.immature_granulocytes_abs, lab.immature_granulocytes_pct, lab.hba1c, lab.eag, lab.insulin,
+              lab.c_peptide, lab.fructosamine, lab.tsh, lab.free_t4, lab.free_t3, lab.t4_total, lab.t3_total,
+              lab.reverse_t3, lab.t3_uptake, lab.tpo_ab, lab.tg_ab, lab.iron, lab.tibc, lab.uibc,
+              lab.transferrin_saturation, lab.ferritin, lab.transferrin, lab.vitamin_b12, lab.folate, lab.folate_rbc,
+              lab.vitamin_d_25oh, lab.vitamin_d3_25oh, lab.vitamin_d2_25oh, lab.vitamin_d_125, lab.mma,
+              lab.homocysteine, lab.zinc, lab.copper, lab.selenium, lab.vitamin_a, lab.vitamin_e, lab.vitamin_b6,
+              lab.vitamin_c, lab.omega3_index, lab.omega3_total, lab.omega6_omega3_ratio, lab.aa_epa_ratio,
+              lab.hs_crp, lab.crp, lab.esr, lab.fibrinogen, lab.ana, lab.rheumatoid_factor, lab.ccp_ab, lab.ttg_iga,
+              lab.iga, lab.ige, lab.testosterone_total, lab.testosterone_free, lab.testosterone_bioavailable,
+              lab.shbg, lab.dhea_s, lab.dht, lab.cortisol, lab.estradiol, lab.progesterone, lab.fsh, lab.lh,
+              lab.prolactin, lab.amh, lab.hcg, lab.hcg_qual, lab.igf1, lab.pth, lab.psa_total, lab.psa_free,
+              lab.psa_free_pct, lab.nt_probnp, lab.bnp, lab.troponin_i_hs, lab.troponin_t_hs, lab.leptin,
+              lab.adiponectin, lab.pt, lab.inr, lab.aptt, lab.urine_specific_gravity, lab.urine_ph, lab.urine_protein,
+              lab.urine_glucose, lab.urine_ketones, lab.urine_blood, lab.urine_leukocyte_esterase, lab.urine_nitrite,
+              lab.urine_bilirubin, lab.urine_urobilinogen, lab.urine_color, lab.urine_appearance, lab.urine_wbc,
+              lab.urine_rbc, lab.urine_albumin, lab.urine_creatinine, lab.urine_acr, lab.hiv, lab.rpr,
+              lab.syphilis_tp_ab, lab.chlamydia, lab.gonorrhea, lab.hsv1_igg, lab.hsv2_igg, lab.hpv_high_risk,
+              lab.trichomonas, lab.hep_b_sag, lab.hep_b_sab, lab.hep_c_ab, lab.blood_type, lab.abo, lab.rh, lab.lead,
+              lab.mercury, lab.apoe_genotype]
+    file: [body_fat, body_temp, bp.diastolic, bp.systolic, glucose, hr, resp_rate, spo2, weight,
+           lab.cholesterol_total, lab.ldl_c, lab.hdl_c, lab.triglycerides, lab.non_hdl_c, lab.vldl_c,
+           lab.chol_hdl_ratio, lab.ldl_hdl_ratio, lab.tg_hdl_ratio, lab.apob, lab.apoa1, lab.apob_apoa1_ratio,
+           lab.lpa, lab.lpa_mass, lab.ldl_p, lab.small_ldl_p, lab.medium_ldl_p, lab.ldl_size, lab.glucose, lab.bun,
+           lab.creatinine, lab.egfr, lab.egfr_cystatin_c, lab.bun_creatinine_ratio, lab.sodium, lab.potassium,
+           lab.chloride, lab.co2, lab.anion_gap, lab.calcium, lab.calcium_ionized, lab.protein_total, lab.albumin,
+           lab.globulin, lab.ag_ratio, lab.magnesium, lab.magnesium_rbc, lab.phosphorus, lab.uric_acid,
+           lab.cystatin_c, lab.bilirubin_total, lab.bilirubin_direct, lab.bilirubin_indirect, lab.alp, lab.ast,
+           lab.alt, lab.ggt, lab.ldh, lab.ck, lab.amylase, lab.lipase, lab.wbc, lab.rbc, lab.hemoglobin,
+           lab.hematocrit, lab.mcv, lab.mch, lab.mchc, lab.rdw, lab.platelets, lab.mpv, lab.neutrophils_abs,
+           lab.neutrophils_pct, lab.lymphocytes_abs, lab.lymphocytes_pct, lab.monocytes_abs, lab.monocytes_pct,
+           lab.eosinophils_abs, lab.eosinophils_pct, lab.basophils_abs, lab.basophils_pct,
+           lab.immature_granulocytes_abs, lab.immature_granulocytes_pct, lab.hba1c, lab.eag, lab.insulin,
+           lab.c_peptide, lab.fructosamine, lab.tsh, lab.free_t4, lab.free_t3, lab.t4_total, lab.t3_total,
+           lab.reverse_t3, lab.t3_uptake, lab.tpo_ab, lab.tg_ab, lab.iron, lab.tibc, lab.uibc,
+           lab.transferrin_saturation, lab.ferritin, lab.transferrin, lab.vitamin_b12, lab.folate, lab.folate_rbc,
+           lab.vitamin_d_25oh, lab.vitamin_d3_25oh, lab.vitamin_d2_25oh, lab.vitamin_d_125, lab.mma, lab.homocysteine,
+           lab.zinc, lab.copper, lab.selenium, lab.vitamin_a, lab.vitamin_e, lab.vitamin_b6, lab.vitamin_c,
+           lab.omega3_index, lab.omega3_total, lab.omega6_omega3_ratio, lab.aa_epa_ratio, lab.hs_crp, lab.crp,
+           lab.esr, lab.fibrinogen, lab.ana, lab.rheumatoid_factor, lab.ccp_ab, lab.ttg_iga, lab.iga, lab.ige,
+           lab.testosterone_total, lab.testosterone_free, lab.testosterone_bioavailable, lab.shbg, lab.dhea_s,
+           lab.dht, lab.cortisol, lab.estradiol, lab.progesterone, lab.fsh, lab.lh, lab.prolactin, lab.amh, lab.hcg,
+           lab.hcg_qual, lab.igf1, lab.pth, lab.psa_total, lab.psa_free, lab.psa_free_pct, lab.nt_probnp, lab.bnp,
+           lab.troponin_i_hs, lab.troponin_t_hs, lab.leptin, lab.adiponectin, lab.pt, lab.inr, lab.aptt,
+           lab.urine_specific_gravity, lab.urine_ph, lab.urine_protein, lab.urine_glucose, lab.urine_ketones,
+           lab.urine_blood, lab.urine_leukocyte_esterase, lab.urine_nitrite, lab.urine_bilirubin,
+           lab.urine_urobilinogen, lab.urine_color, lab.urine_appearance, lab.urine_wbc, lab.urine_rbc,
+           lab.urine_albumin, lab.urine_creatinine, lab.urine_acr, lab.hiv, lab.rpr, lab.syphilis_tp_ab,
+           lab.chlamydia, lab.gonorrhea, lab.hsv1_igg, lab.hsv2_igg, lab.hpv_high_risk, lab.trichomonas,
+           lab.hep_b_sag, lab.hep_b_sab, lab.hep_c_ab, lab.blood_type, lab.abo, lab.rh, lab.lead, lab.mercury,
+           lab.apoe_genotype]
+  mirobody:
+    file: [hr, hrv.rmssd, hrv.sdnn, spo2, resp_rate, skin_temp, body_temp, weight, body_fat, bp.systolic,
+           bp.diastolic, vo2max, glucose, basal_body_temp, lean_mass, fat_mass, muscle_mass, bone_mass, body_water,
+           steps.total, active_energy.total, sleep.duration, sleep.stage.deep.duration, sleep.stage.rem.duration,
+           sleep.stage.light.duration, sleep.latency, sleep.efficiency, hr.resting, resp_rate.nightly, menstrual.flow,
+           nutrition.energy, nutrition.protein, nutrition.carbs, nutrition.fat, nutrition.fiber, nutrition.sugar,
+           nutrition.alcohol, nutrition.sodium, nutrition.caffeine, nutrition.water, lab.cholesterol_total, lab.ldl_c,
+           lab.hdl_c, lab.triglycerides, lab.non_hdl_c, lab.vldl_c, lab.chol_hdl_ratio, lab.ldl_hdl_ratio,
+           lab.tg_hdl_ratio, lab.apob, lab.apoa1, lab.apob_apoa1_ratio, lab.lpa, lab.lpa_mass, lab.ldl_p,
+           lab.small_ldl_p, lab.medium_ldl_p, lab.ldl_size, lab.glucose, lab.bun, lab.creatinine, lab.egfr,
+           lab.egfr_cystatin_c, lab.bun_creatinine_ratio, lab.sodium, lab.potassium, lab.chloride, lab.co2,
+           lab.anion_gap, lab.calcium, lab.calcium_ionized, lab.protein_total, lab.albumin, lab.globulin,
+           lab.ag_ratio, lab.magnesium, lab.magnesium_rbc, lab.phosphorus, lab.uric_acid, lab.cystatin_c,
+           lab.bilirubin_total, lab.bilirubin_direct, lab.bilirubin_indirect, lab.alp, lab.ast, lab.alt, lab.ggt,
+           lab.ldh, lab.ck, lab.amylase, lab.lipase, lab.wbc, lab.rbc, lab.hemoglobin, lab.hematocrit, lab.mcv,
+           lab.mch, lab.mchc, lab.rdw, lab.platelets, lab.mpv, lab.neutrophils_abs, lab.neutrophils_pct,
+           lab.lymphocytes_abs, lab.lymphocytes_pct, lab.monocytes_abs, lab.monocytes_pct, lab.eosinophils_abs,
+           lab.eosinophils_pct, lab.basophils_abs, lab.basophils_pct, lab.immature_granulocytes_abs,
+           lab.immature_granulocytes_pct, lab.hba1c, lab.eag, lab.insulin, lab.c_peptide, lab.fructosamine, lab.tsh,
+           lab.free_t4, lab.free_t3, lab.t4_total, lab.t3_total, lab.reverse_t3, lab.t3_uptake, lab.tpo_ab, lab.tg_ab,
+           lab.iron, lab.tibc, lab.uibc, lab.transferrin_saturation, lab.ferritin, lab.transferrin, lab.vitamin_b12,
+           lab.folate, lab.folate_rbc, lab.vitamin_d_25oh, lab.vitamin_d3_25oh, lab.vitamin_d2_25oh,
+           lab.vitamin_d_125, lab.mma, lab.homocysteine, lab.zinc, lab.copper, lab.selenium, lab.vitamin_a,
+           lab.vitamin_e, lab.vitamin_b6, lab.vitamin_c, lab.omega3_index, lab.omega3_total, lab.omega6_omega3_ratio,
+           lab.aa_epa_ratio, lab.hs_crp, lab.crp, lab.esr, lab.fibrinogen, lab.ana, lab.rheumatoid_factor, lab.ccp_ab,
+           lab.ttg_iga, lab.iga, lab.ige, lab.testosterone_total, lab.testosterone_free,
+           lab.testosterone_bioavailable, lab.shbg, lab.dhea_s, lab.dht, lab.cortisol, lab.estradiol,
+           lab.progesterone, lab.fsh, lab.lh, lab.prolactin, lab.amh, lab.hcg, lab.hcg_qual, lab.igf1, lab.pth,
+           lab.psa_total, lab.psa_free, lab.psa_free_pct, lab.nt_probnp, lab.bnp, lab.troponin_i_hs,
+           lab.troponin_t_hs, lab.leptin, lab.adiponectin, lab.pt, lab.inr, lab.aptt, lab.urine_specific_gravity,
+           lab.urine_ph, lab.urine_protein, lab.urine_glucose, lab.urine_ketones, lab.urine_blood,
+           lab.urine_leukocyte_esterase, lab.urine_nitrite, lab.urine_bilirubin, lab.urine_urobilinogen,
+           lab.urine_color, lab.urine_appearance, lab.urine_wbc, lab.urine_rbc, lab.urine_albumin,
+           lab.urine_creatinine, lab.urine_acr, lab.hiv, lab.rpr, lab.syphilis_tp_ab, lab.chlamydia, lab.gonorrhea,
+           lab.hsv1_igg, lab.hsv2_igg, lab.hpv_high_risk, lab.trichomonas, lab.hep_b_sag, lab.hep_b_sab, lab.hep_c_ab,
+           lab.blood_type, lab.abo, lab.rh, lab.lead, lab.mercury]

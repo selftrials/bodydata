@@ -1,0 +1,13 @@
+date,type,value,unit,source
+2026-02-02T06:58:00+01:00,HeartRate,61,count/min,Watch
+2026-02-02T06:58:00+01:00,HeartRateVariabilitySDNN,48,ms,Watch
+2026-02-02T07:05:00+01:00,BodyMass,80.6,kg,Scale
+2026-02-02T07:05:00+01:00,BodyFatPercentage,21.4,%,Scale
+2026-02-02T07:30:00+01:00,DietaryWater,250,mL,Phone
+2026-02-02T08:00:00+01:00,StepCount,812,count,Phone
+2026-02-02T23:40:00+01:00,OxygenSaturation,97,%,Watch
+2026-02-02T23:40:00+01:00,RespiratoryRate,14.5,count/min,Watch
+2026-02-03T07:10:00+01:00,BloodGlucose,5.4,mmol/L,Meter
+2026-02-03T07:12:00+01:00,HeartRate,58,count/min,Watch
+2026-02-03T07:12:00+01:00,BodyMass,80.4,kg,Scale
+2026-02-03T08:00:00+01:00,StepCount,1240,count,Phone

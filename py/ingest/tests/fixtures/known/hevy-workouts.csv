@@ -1,0 +1,9 @@
+"title","start_time","end_time","description","exercise_title","superset_id","exercise_notes","set_index","set_type","weight_kg","reps","distance_km","duration_seconds","rpe"
+"Upper A","1 Nov 2026, 07:30","1 Nov 2026, 08:31","","Bench Press (Barbell)",,"",0,"warmup",40,10,,,
+"Upper A","1 Nov 2026, 07:30","1 Nov 2026, 08:31","","Bench Press (Barbell)",,"",1,"normal",80,5,,,8
+"Upper A","1 Nov 2026, 07:30","1 Nov 2026, 08:31","","Bench Press (Barbell)",,"",2,"normal",80,5,,,8.5
+"Upper A","1 Nov 2026, 07:30","1 Nov 2026, 08:31","","Pull Up",,"",0,"normal",,8,,,
+"Upper A","1 Nov 2026, 07:30","1 Nov 2026, 08:31","","Lat Pulldown (Cable)",,"",0,"dropset",55,10,,,
+"Lower A","2 Nov 2026, 18:05","2 Nov 2026, 19:10","","Squat (Barbell)",,"",0,"normal",100,5,,,
+"Lower A","2 Nov 2026, 18:05","2 Nov 2026, 19:10","","Squat (Barbell)",,"",1,"failure",100,4,,,10
+"Lower A","2 Nov 2026, 18:05","2 Nov 2026, 19:10","","Treadmill",,"",0,"normal",,,1.2,600,

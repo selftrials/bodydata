@@ -1,0 +1,57 @@
+{
+  "dailies": [
+    {"userId": "4aacafe8-2c12-4b1c-9d7c-2b5e6c9f0a11", "summaryId": "x0c0ffee-695b6a50-15180-6", "calendarDate": "2026-01-05",
+     "startTimeInSeconds": 1767589200, "startTimeOffsetInSeconds": -18000, "durationInSeconds": 86400, "steps": 10234,
+     "distanceInMeters": 7800.2, "activeTimeInSeconds": 5400, "activeKilocalories": 512, "bmrKilocalories": 1690,
+     "minHeartRateInBeatsPerMinute": 46, "maxHeartRateInBeatsPerMinute": 171, "averageHeartRateInBeatsPerMinute": 64,
+     "restingHeartRateInBeatsPerMinute": 49, "averageStressLevel": 28, "bodyBatteryChargedValue": 62,
+     "bodyBatteryDrainedValue": 58, "bodyBatteryHighestValue": 83, "bodyBatteryLowestValue": 21},
+    {"userId": "4aacafe8-2c12-4b1c-9d7c-2b5e6c9f0a11", "summaryId": "x0c0ffee-695cbbd0-15180-6", "calendarDate": "2026-01-06",
+     "startTimeInSeconds": 1767675600, "startTimeOffsetInSeconds": -18000, "durationInSeconds": 86400, "steps": 8012,
+     "activeKilocalories": 455, "bmrKilocalories": 1690, "restingHeartRateInBeatsPerMinute": 51}
+  ],
+  "stressDetails": [
+    {"userId": "4aacafe8-2c12-4b1c-9d7c-2b5e6c9f0a11", "summaryId": "x0c0ffee-695b6a50-15180", "calendarDate": "2026-01-05",
+     "startTimeInSeconds": 1767589200, "startTimeOffsetInSeconds": -18000, "durationInSeconds": 86400,
+     "timeOffsetStressLevelValues": {"0": 18, "180": 22, "360": -1},
+     "timeOffsetBodyBatteryValues": {"0": 40, "180": 86, "360": -1, "540": 70}},
+    {"userId": "4aacafe8-2c12-4b1c-9d7c-2b5e6c9f0a11", "summaryId": "x0c0ffee-695cbbd0-15180",
+     "startTimeInSeconds": 1767675600, "startTimeOffsetInSeconds": -18000, "durationInSeconds": 86400,
+     "timeOffsetStressLevelValues": {"0": 25},
+     "timeOffsetBodyBatteryValues": {"0": 65, "300": 72, "600": -2}}
+  ],
+  "sleeps": [
+    {"userId": "4aacafe8-2c12-4b1c-9d7c-2b5e6c9f0a11", "summaryId": "x0c0ffee-695b3d10-6720", "calendarDate": "2026-01-05",
+     "startTimeInSeconds": 1767586320, "startTimeOffsetInSeconds": -18000, "durationInSeconds": 26400,
+     "unmeasurableSleepDurationInSeconds": 0, "deepSleepDurationInSeconds": 5400, "lightSleepDurationInSeconds": 15600,
+     "remSleepInSeconds": 5700, "awakeDurationInSeconds": 2160, "validation": "ENHANCED_FINAL",
+     "overallSleepScore": {"value": 81, "qualifierKey": "GOOD"},
+     "timeOffsetSleepRespiration": {"0": 13.5, "3600": 14.5, "7200": 14.0},
+     "sleepLevelsMap": {
+       "light": [{"startTimeInSeconds": 1767586320, "endTimeInSeconds": 1767587400},
+                 {"startTimeInSeconds": 1767592800, "endTimeInSeconds": 1767607200}],
+       "deep": [{"startTimeInSeconds": 1767587400, "endTimeInSeconds": 1767592800}],
+       "rem": [{"startTimeInSeconds": 1767607200, "endTimeInSeconds": 1767612000}],
+       "awake": [{"startTimeInSeconds": 1767612000, "endTimeInSeconds": 1767613200}]
+     }},
+    {"userId": "4aacafe8-2c12-4b1c-9d7c-2b5e6c9f0a11", "summaryId": "x0c0ffee-695c94c8-6cfc", "calendarDate": "2026-01-06",
+     "startTimeInSeconds": 1767673800, "startTimeOffsetInSeconds": -18000, "durationInSeconds": 27900,
+     "deepSleepDurationInSeconds": 6000, "lightSleepDurationInSeconds": 15000, "remSleepInSeconds": 6000,
+     "awakeDurationInSeconds": 900, "validation": "ENHANCED_FINAL", "respirationAvg": 15.2,
+     "overallSleepScore": {"value": 77, "qualifierKey": "FAIR"}},
+    {"userId": "4aacafe8-2c12-4b1c-9d7c-2b5e6c9f0a11", "summaryId": "x0c0ffee-695de640-6270", "calendarDate": "2026-01-07",
+     "startTimeInSeconds": 1767758400, "startTimeOffsetInSeconds": -18000, "durationInSeconds": 25200, "validation": "MANUAL"}
+  ],
+  "activities": [
+    {"userId": "4aacafe8-2c12-4b1c-9d7c-2b5e6c9f0a11", "summaryId": "21334112345", "activityId": 21334112345,
+     "activityType": "RUNNING", "activityName": "Lunch run with Sam", "startTimeInSeconds": 1767632400,
+     "startTimeOffsetInSeconds": -18000, "durationInSeconds": 1800, "distanceInMeters": 5012.34, "activeKilocalories": 410,
+     "averageHeartRateInBeatsPerMinute": 148, "maxHeartRateInBeatsPerMinute": 171, "totalElevationGainInMeters": 32.0,
+     "averageSpeedInMetersPerSecond": 2.78, "deviceName": "Forerunner 965", "manual": false},
+    {"userId": "4aacafe8-2c12-4b1c-9d7c-2b5e6c9f0a11", "summaryId": "21334167890", "activityId": 21334167890,
+     "activityType": "ROAD_BIKING", "activityName": "Evening ride", "startTimeInSeconds": 1767736800,
+     "startTimeOffsetInSeconds": -18000, "durationInSeconds": 3720, "distanceInMeters": 30120.0, "activeKilocalories": 640,
+     "averageHeartRateInBeatsPerMinute": 132, "maxHeartRateInBeatsPerMinute": 160, "elevationGainInMeters": 210.0,
+     "manual": false}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "measuregrps": [
+    {"grpid": 5501, "attrib": 0, "date": 1767610800, "created": 1767610820, "modified": 1767610820, "category": 1,
+     "deviceid": "a1b2", "model": "Body+", "timezone": "America/New_York",
+     "measures": [{"value": 72350, "type": 1, "unit": -3}, {"value": 1832, "type": 6, "unit": -2}]},
+    {"grpid": 5502, "attrib": 0, "date": 1767697500, "created": 1767697520, "modified": 1767697520, "category": 1,
+     "deviceid": "c3d4", "model": "BPM Connect", "timezone": "America/New_York",
+     "measures": [{"value": 118, "type": 10, "unit": 0}, {"value": 76, "type": 9, "unit": 0}, {"value": 61, "type": 11, "unit": 0}]},
+    {"grpid": 5503, "attrib": 0, "date": 1767697800, "created": 1767697820, "modified": 1767697820, "category": 2,
+     "deviceid": "a1b2", "model": "Body+", "timezone": "America/New_York",
+     "measures": [{"value": 70000, "type": 1, "unit": -3}]}
+  ],
+  "sleep": [
+    {"id": 2081804, "timezone": "America/New_York", "model": 32, "model_id": 63, "hash_deviceid": "e5f6",
+     "startdate": 1767582000, "enddate": 1767611400, "date": "2026-01-05", "created": 1767612000, "modified": 1767612000,
+     "completed": true,
+     "data": {"total_sleep_time": 25200, "total_timeinbed": 29400, "deepsleepduration": 5400, "lightsleepduration": 13800,
+              "remsleepduration": 6000, "sleep_latency": 720, "sleep_efficiency": 0.86, "hr_average": 58, "hr_min": 49,
+              "rr_average": 14, "sleep_score": 81, "wakeupduration": 2400}},
+    {"id": 2081805, "timezone": "America/New_York", "model": 32, "model_id": 63, "hash_deviceid": "e5f6",
+     "startdate": 1767641400, "enddate": 1767643200, "date": "2026-01-05", "created": 1767644000, "modified": 1767644000,
+     "completed": true,
+     "data": {"total_sleep_time": 1500, "total_timeinbed": 1800, "deepsleepduration": 0, "lightsleepduration": 1500,
+              "remsleepduration": 0, "sleep_efficiency": 0.83, "hr_min": 60}}
+  ],
+  "activity": [
+    {"date": "2026-01-05", "timezone": "America/New_York", "deviceid": "a1b2", "brand": 1, "is_tracker": true,
+     "steps": 8412, "distance": 6240.5, "calories": 412.6, "totalcalories": 2290.1, "modified": 1767700000}
+  ]
+}

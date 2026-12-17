@@ -1,0 +1,24 @@
+[project]
+name = "selftrials-core"
+version = "0.1.0"
+description = "selftrials canonical schema, chunk store and synthetic data"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "pyarrow>=18",
+  "pyyaml>=6",
+  "numpy>=2",
+  "duckdb>=1.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["selftrials_core"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

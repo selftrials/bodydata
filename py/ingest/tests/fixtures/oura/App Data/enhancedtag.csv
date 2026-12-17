@@ -1,0 +1,4 @@
+id;comment;custom_tag_name;end_day;end_time;start_day;start_time;tag_type_code
+2e3f4a5b-6c7d-4e8f-9a0b-1c2d3e4f5a61;;;;;2026-01-04;2026-01-04T20:00:00.000-05:00;tag_sleep_alcohol
+3f4a5b6c-7d8e-4f9a-8b0c-2d3e4f5a6b62;400mg;Magnesium Glycinate;;;2026-01-05;2026-01-05T21:30:00.000-05:00;custom
+4a5b6c7d-8e9f-4a0b-9c1d-3e4f5a6b7c63;;;2026-01-06;2026-01-06T10:00:00.000-08:00;2026-01-06;2026-01-06T09:00:00.000-08:00;tag_generic_caffeine

@@ -1,0 +1,27 @@
+{
+  "food_entries": [
+    {"id": "f1", "meal_type": "breakfast", "quantity": 2, "unit": "slice", "entry_date": "2026-12-04", "food_name": "Wholemeal bread", "serving_size": 1, "serving_unit": "slice", "calories": 95, "protein": 4.2, "carbs": 16.5, "fat": 1.2, "dietary_fiber": 2.8, "sugars": 1.4, "sodium": 170, "caffeine_mg": null, "alcohol_g": null, "water_ml": null, "food_entry_meal_id": null},
+    {"id": "f2", "meal_type": "lunch", "quantity": 150, "unit": "g", "entry_date": "2026-12-04", "food_name": "Chicken breast", "serving_size": 100, "serving_unit": "g", "calories": 165, "protein": 31, "carbs": 0, "fat": 3.6, "dietary_fiber": 0, "sugars": 0, "sodium": 74, "food_entry_meal_id": "m1"},
+    {"id": "f3", "meal_type": "snacks", "quantity": 1, "unit": "cup", "entry_date": "2026-12-04", "food_name": "Coffee", "serving_size": 1, "serving_unit": "cup", "calories": 2, "protein": 0.3, "carbs": 0, "fat": 0, "caffeine_mg": 95, "food_entry_meal_id": null},
+    {"id": "f4", "meal_type": "dinner", "quantity": 1, "unit": "glass", "entry_date": "2026-12-05", "food_name": "Red wine", "serving_size": 1, "serving_unit": "glass", "calories": 125, "carbs": 3.8, "alcohol_g": 14, "food_entry_meal_id": null},
+    {"id": "f5", "meal_type": "dinner", "quantity": 0, "unit": "g", "entry_date": "2026-12-06", "food_name": "Rice", "serving_size": 0, "serving_unit": "g", "calories": 130, "food_entry_meal_id": null}
+  ],
+  "water_intake": [{"entry_date": "2026-12-04", "water_ml": 1750}, {"entry_date": "2026-12-05", "water_ml": 0}],
+  "check_in": [
+    {"id": "ci1", "user_id": "u1", "entry_date": "2026-12-04", "weight": 72.4, "body_fat_percentage": 21.5, "muscle_mass_kg": 31.2, "bone_mass_kg": 2.9, "body_water_percentage": 55.1, "resting_heart_rate": 58, "steps": 9120, "waist": 78, "neck": null, "hips": null, "height": null, "bmr": null},
+    {"id": "ci2", "user_id": "u1", "entry_date": "2026-12-06", "weight": 72.1, "body_fat_percentage": null, "muscle_mass_kg": null, "bone_mass_kg": null, "body_water_percentage": null, "resting_heart_rate": null, "steps": null}
+  ],
+  "exercise_entries": [
+    {"id": "e6", "entry_date": "2026-12-07", "entry_time": null, "duration_minutes": 0, "calories_burned": 0, "exercise_name": "Squat", "exercise_category": "Strength", "exercise_source": "Workout Plan", "edited": false, "sets": [{"set_number": 1, "reps": 5, "weight": 82.5, "completed_at": null, "started_at": null}], "session": {"source": "workout plan", "finished_at": null, "edited": false, "has_plan_assignment": true, "sets": [{"completed_at": null, "started_at": null}]}},
+    {"id": "e5", "entry_date": "2026-12-06", "entry_time": null, "duration_minutes": 0, "calories_burned": 540, "exercise_name": "Active Calories", "exercise_category": "Cardio", "exercise_source": "HealthKit", "edited": false, "sets": [], "session": null},
+    {"id": "e4", "entry_date": "2026-12-06", "entry_time": "06:00:00", "duration_minutes": 45, "calories_burned": 400, "exercise_name": "Cycling", "exercise_category": "Cardio", "exercise_source": "garmin", "edited": false, "sets": [], "session": null},
+    {"id": "e3", "entry_date": "2026-12-05", "entry_time": "18:25:00", "duration_minutes": 15, "calories_burned": 90, "exercise_name": "Bench press", "exercise_category": "Strength", "exercise_source": "Manual", "edited": true, "sets": [{"set_number": 1, "reps": 8, "weight": 60, "completed_at": "2026-12-05T23:30:00.000Z", "started_at": null}], "session": {"source": "workout preset", "finished_at": "2026-12-05T23:45:00.000Z", "edited": true, "has_plan_assignment": false, "sets": [{"completed_at": "2026-12-05T23:30:00.000Z", "started_at": null}]}},
+    {"id": "e2", "entry_date": "2026-12-05", "entry_time": "18:00:00", "duration_minutes": 20, "calories_burned": 120, "exercise_name": "Squat", "exercise_category": "Strength", "exercise_source": "Manual", "edited": true, "sets": [{"set_number": 1, "reps": 5, "weight": 80, "completed_at": "2026-12-05T23:05:00.000Z", "started_at": null}, {"set_number": 2, "reps": 5, "weight": 80, "completed_at": "2026-12-05T23:10:00.000Z", "started_at": null}], "session": {"source": "workout preset", "finished_at": "2026-12-05T23:45:00.000Z", "edited": true, "has_plan_assignment": false, "sets": [{"completed_at": "2026-12-05T23:05:00.000Z", "started_at": null}]}},
+    {"id": "e1", "entry_date": "2026-12-04", "entry_time": "07:30:00", "duration_minutes": 30, "calories_burned": 310, "calories_applied": null, "distance": 5.2, "avg_heart_rate": 148, "exercise_name": "Running", "exercise_category": "Cardio", "exercise_source": "Manual", "edited": false, "sets": [], "session": null}
+  ],
+  "sleep_entries": [
+    {"id": "sl1", "entry_date": "2026-12-04", "bedtime": "2026-12-04T03:30:00.000Z", "wake_time": "2026-12-04T11:00:00.000Z", "duration_in_seconds": 25200, "record_timezone": "America/New_York", "record_utc_offset_minutes": -300, "source": "manual"},
+    {"id": "sl2", "entry_date": "2026-12-05", "bedtime": "2026-12-05T03:00:00.000Z", "wake_time": "2026-12-05T11:15:00.000Z", "duration_in_seconds": 27000, "record_timezone": "America/New_York", "record_utc_offset_minutes": -300, "source": "Health Connect"}
+  ],
+  "preferences": [{"timezone": "America/New_York"}]
+}

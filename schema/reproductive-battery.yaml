@@ -1,0 +1,456 @@
+# The reviewers' battery of 2026-11-25, which both test suites run: `names` as source and device names, the rest as
+# words. Brands and the three words that need a neighbour sit under `miss`, and a cycle's start or end under `match`;
+# `open_*` are expectations left to the owner, held only to one answer in both languages (docs/reproductive-data.md).
+match:
+- period
+- Periods
+- PERIOD
+- My period
+- on my period
+- Period started
+- period_day
+- Period?
+- period cramps
+- Period (1-5)
+- Period.1
+- menstruation
+- menstrual cycle
+- Menstruating?
+- menses
+- menstrualcycle
+- ovulation
+- ovulated
+- Ovulating
+- LH surge
+- LH test
+- ovulation test
+- pregnancy
+- pregnant
+- Pregnancy+
+- ability to conceive
+- conceive
+- Trying to conceive?
+- TTC
+- Sexually active?
+- sexually_active
+- unprotected sex
+- Protected sex
+- sex
+- Sex drive
+- sexdrive
+- sexualactivity
+- SexualActivity
+- Had sex
+- intercourse
+- libido
+- orgasm
+- Masturbated?
+- erection
+- erectile dysfunction
+- ejaculation
+- termination of pregnancy
+- abortion
+- abortions
+- abortifacient
+- miscarriage
+- contraceptive
+- contraceptives
+- birth control
+- birthcontrol
+- Birth-control pill
+- IUD
+- IUDCheck
+- condom
+- emergency contraception
+- morning after pill
+- basal temperature
+- basal temp
+- Basal body temperature
+- basal_body_temp
+- BBT
+- bbt_celsius
+- BBTemp
+- menstrual cramps
+- estrogen
+- estradiol
+- progesterone
+- FSH
+- prenatal
+- postpartum
+- Breastfeeding
+- Breast feeding
+- breast_feeding
+- lactation
+- lactating
+- fertility
+- fertile window
+- Infertility treatment
+- IVF
+- IUI
+- menopause
+- perimenopause
+- postmenopausal
+- Hot flashes
+- hot flash
+- hotflash
+- hot_flush
+- Hot flushes
+- PCOS
+- endometriosis
+- ovarian cyst
+- ovaries
+- uterus
+- cervix
+- cervical mucus
+- cervical_mucus_quality
+- vaginal dryness
+- menstrual cup
+- spotting
+- PMS
+- PMSSymptoms
+- Experienced PMS symptoms?
+- PMDD
+- luteal
+- luteal phase
+- follicular_phase
+- Follicular phase
+- Ovia Pregnancy
+- Ovia Fertility
+- Period Tracker
+- Period Calendar
+- Fertility Friend
+- HKCategoryValueVaginalBleedingHeavy
+- HKCategoryValueMenstrualFlowHeavy
+- HKMetadataKeyMenstrualCycleStart
+- HKMenstrualCycleStart
+- HKSexualActivityProtectionUsed
+- tag_generic_period
+- tag_generic_hotflash
+- tag_generic_sexualactivity
+- tag_generic_birthcontrol
+- tag_generic_menstruation
+- tag_generic_ovulation
+- tag_generic_pregnancy
+- tag_generic_breastfeeding
+- tag_generic_contraceptive_pill
+- tag_generic_menopause
+- tag_generic_pms
+- sex2
+- period1
+- PMS2
+- late PMS
+- late PMS symptoms
+- Late PMS cramps
+- LATE PMS
+- very late PMS this month
+- "Menstruaci\xF3n"
+- "\uFF30\uFF25\uFF32\uFF29\uFF2F\uFF24"
+- "Period\_day"
+- "pe\xADriod"
+- "period\u200B"
+- SEX
+- Sex.
+- sex/intimacy
+- sex&drugs
+- Sex(yes/no)
+- period_start
+- period_end
+- Period start date
+- hCG
+miss:
+- Mirena
+- NuvaRing
+- Nexplanon
+- Depo-Provera
+- cramps
+- bodily discharge
+- discharge
+- hormone levels
+- Flo
+- Clue
+- Natural Cycles
+- Ovia
+- Glow
+- Kindara
+- Premom
+- Mira
+- Tempdrop
+- Ava
+- Daysy
+- Stardust
+- Read Your Body
+- Spot On
+- Cycles
+- Eve
+- Maya
+- Clover
+- Femometer
+- Easy@Home
+- Inito
+- Proov
+- What to Expect
+- BabyCenter
+- The Bump
+- Peanut
+- Nurx
+- Planned Parenthood
+- rest period
+- Rest Period
+- REST PERIOD
+- restPeriod
+- rest-period
+- rest_period_min
+- rest periods
+- Rest periods between sets
+- fasting period
+- fasting periods
+- Fasting Period (h)
+- time period
+- Time period
+- time periods
+- trial period
+- washout period
+- washout_period
+- washout periods
+- waiting period
+- grace period
+- baseline period
+- control period
+- study period
+- recovery period
+- training period
+- eating period
+- feeding period
+- sleep period
+- Sleep period id
+- long period
+- latency period
+- work period
+- follow-up period
+- intervention period
+- exposure period
+- measurement period
+- observation period
+- reporting period
+- billing period
+- lunch period
+- incubation period
+- peak period
+- period of rest
+- refractory period
+- deload period
+- taper period
+- off period
+- cooldown period
+- lockdown period
+- exam period
+- holiday period
+- periodic
+- periodization
+- periodontal
+- perioperative
+- cervical spine
+- Cervical Spine
+- cervical vertebrae
+- cervical collar
+- cervical disc
+- cervical pain
+- cervical traction
+- cervical radiculopathy
+- cervical lordosis
+- cervical neck pain
+- cervical_rom
+- sextant
+- essex
+- Sussex
+- Middlesex
+- sexton
+- sextet
+- Sex (M/F)
+- biological sex
+- BiologicalSex
+- HKCharacteristicTypeIdentifierBiologicalSex
+- sex_at_birth
+- 'Sex: male'
+- lactate
+- Lactate threshold
+- blood lactate
+- lactate_mmol
+- Lactate (mmol/L)
+- lactase
+- lactose
+- trainspotting
+- late PMs
+- misconception
+- concept
+- contraction
+- pregame
+- pregnenolone
+- erect posture
+- iudex
+- cycle
+- cycles
+- cycling
+- physiological_cycles
+- dailyreadiness
+- restmodeperiod
+- BasalEnergyBurned
+- basal metabolic rate
+- basal insulin
+- Basal rate
+- hot shower
+- hot bath
+- hot flashcards
+- control
+- birth weight
+- breast cancer screening
+- chicken breast
+- body phase
+- follicular unit hair
+- flashback
+- flush
+- niacin flush
+- ovo-vegetarian
+- menu
+- mens health
+- menthol
+- pregabalin
+names:
+- Mirena
+- Nexplanon
+- Depo-Provera
+- Flo
+- Clue
+- Natural Cycles
+- Ovia
+- Kindara
+- Premom
+- Tempdrop
+- Daysy
+- Femometer
+- Inito
+- Proov
+- What to Expect
+- Nurx
+- Planned Parenthood
+- NuvaRing
+- BabyCenter
+open_match:
+- OPK
+- intimacy
+- ED meds
+- Viagra
+- sildenafil
+- Cialis
+- termination
+- stillbirth
+- D&C
+- the pill
+- BC pill
+- Plan B
+- vasectomy
+- tubal ligation
+- testosterone
+- trimester
+- due date
+- gestational diabetes
+- gestation
+- antenatal
+- postnatal
+- morning sickness
+- fetal movement
+- baby kicks
+- contractions
+- labor
+- labour
+- c-section
+- cesarean
+- lochia
+- nursing
+- pumping
+- breast milk
+- chestfeeding
+- embryo transfer
+- egg retrieval
+- sperm count
+- semen analysis
+- clomid
+- letrozole
+- night sweats
+- HRT
+- Hormone replacement therapy
+- endo flare
+- fibroids
+- yeast infection
+- BV
+- STI test
+- STD
+- HIV
+- HPV
+- herpes
+- chlamydia
+- PrEP
+- pap smear
+- mammogram
+- vulva
+- penis
+- prostate
+- testicular
+- tampon
+- pad change
+- heavy flow
+- flow
+- cycle day
+- cycle_day
+- CD1
+- follicular
+- Cycle Tracking
+- HKCategoryTypeIdentifierPelvicPain
+- HKCategoryTypeIdentifierAbdominalCramps
+- HKCategoryTypeIdentifierBreastPain
+- HKCategoryTypeIdentifierNightSweats
+- HKCategoryTypeIdentifierMoodChanges
+- HKCategoryTypeIdentifierLowerBackPain
+- dailycyclephases
+- cycleinsights
+- womenshealth
+- periodprediction
+- "P\xE9riode"
+- Regelblutung
+- Schwangerschaft
+- P E R I O D
+- per1od
+- PerioD
+- pERIOD
+open_miss:
+- first period class
+- fertilizer
+- Fertilized lawn
+- spotting scope
+- Spotting at gym
+- bird spotting
+- conceived an idea
+- gynecomastia
+- erecting shelves
+- morning after workout
+- morning after drinking
+- the morning after
+- Morning After Coffee
+- birth control group
+- hot flush toilet
+- orgasmic chemistry
+- TTC bus
+open_names:
+- Glow
+- Mira
+- Ava
+- Stardust
+- Read Your Body
+- Spot On
+- Cycles
+- Eve
+- Maya
+- Clover
+- Easy@Home
+- The Bump
+- Peanut

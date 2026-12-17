@@ -1,0 +1,15 @@
+{
+  "activities": [
+    {"id": 900000000000001, "name": "Lunch run with Sam", "sport_type": "Run", "type": "Run",
+     "distance": 8046.7, "moving_time": 2580, "elapsed_time": 2700, "total_elevation_gain": 41.2,
+     "start_date": "2026-01-05T17:15:00Z", "start_date_local": "2026-01-05T12:15:00Z",
+     "timezone": "(GMT-05:00) America/New_York", "utc_offset": -18000,
+     "has_heartrate": true, "average_heartrate": 151.3, "max_heartrate": 178, "device_name": "Garmin Forerunner 265",
+     "map": {"id": "a900000000000001", "summary_polyline": "_c`|@_gayB_XgEoKg^vQwQvQfw@"}},
+    {"id": 154504250376824, "name": "Evening ride", "sport_type": "Ride", "type": "Ride",
+     "distance": 30120.0, "moving_time": 3600, "elapsed_time": 3720, "total_elevation_gain": 210.0,
+     "start_date": "2026-01-06T22:00:00Z", "start_date_local": "2026-01-06T17:00:00Z",
+     "timezone": "(GMT-05:00) America/New_York", "kilojoules": 742.1, "trainer": false,
+     "map": {"id": "a154504250376824", "summary_polyline": null}}
+  ]
+}
